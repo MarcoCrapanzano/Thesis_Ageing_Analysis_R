@@ -37,12 +37,46 @@ The repository is organized logically to allow for clear tracing of the data flo
 
 ## Setup and Installation
 
-This repository requires the R environment to execute the contained code.
+This repository relies on the R programming environment for all statistical analysis, data manipulation, and visualization.
+
+#### **1. Software Environment**
+
+*   **Operating System:** macOS (Recommended)
+*   **Programming Environment:** R (Version 4.x or newer)
+*   **IDE:** RStudio Desktop (or RStudio Server)
+*   **Code Editor:** VSCodium (for advanced scripting and file management)
+
+#### **2. Essential R Packages**
+
+The following packages are essential for handling the diverse data sources, conducting statistical tests, and producing the required visualizations for this thesis. They are organized by their function:
+
+| Category | Package Name | Primary Function | Relevance to Thesis |
+| :--- | :--- | :--- | :--- |
+| **Data Wrangling** | `tidyverse` (includes `dplyr`, `tidyr`) | Data manipulation, filtering, reshaping, and cleaning of diverse data sources. | Essential for consolidating data from World Bank, Eurostat, and Istat. |
+| **Visualization** | `ggplot2` | Creation of high-quality, publication-ready statistical graphics. | Crucial for demonstrating the findings across all three dimensions. |
+| **Statistical Modeling** | `lm` / `lme4` | Running linear models, generalized linear models, and mixed-effects models. | Necessary for testing relationships (e.g., GDP vs. Ageing). |
+| **Time Series Analysis** | `forecast` / `tseries` | Analyzing trends, forecasting future demographic and economic data. | Critical for assessing the sustainability of pension systems (Pillar 1). |
+| **Data Handling** | `readr` | Efficient and flexible reading of various data file formats. | Streamlines the process of importing large datasets. |
+
+#### **3. Repository Structure**
+
+The repository is organized logically to ensure transparency and reproducibility of the analytical workflow. All code and output should be managed within the defined folder structure:
+
+*   **`01_Data/`**: Contains all raw, downloaded, and external source files.
+*   **`02_Data_Wrangle/`**: Contains the cleaned, merged, and prepared data frames ready for statistical testing.
+*   **`03_Models/`**: Contains all R scripts and saved objects (.RData/.rda) used for statistical analysis.
+*   **`04_Outputs/`**: Contains all final visualizations (plots), statistical tables, and exported results.
+*   **`05_Scripts/`**: Contains the modular R scripts for specific analytical tasks (e.g., workforce retention, fiscal analysis).
+
+#### **4. Execution Guide**
+
+To begin the analysis:
 
 1.  **Clone the Repository:** Clone the repository to your local machine.
-2.  **Open in RStudio:** Open the project folder within RStudio.
-3.  **Install Packages:** Ensure all necessary packages are installed (e.g., `tidyverse`, `ggplot2`, `lm`).
-4.  **Load Data:** Execute the data loading scripts within the `05_Scripts/` folder to load the data into the workspace.
+2.  **Open in RStudio:** Open the main project folder within RStudio.
+3.  **Load Data:** Execute the data loading scripts within the `05_Scripts/` folder to load the data into the R workspace.
+4.  **Execute Analysis:** Run the scripts in the `05_Scripts/` folder sequentially to perform analysis on the Economic, Workforce, and Technological dimensions.
+5.  **Review Outputs:** Examine the final results in the `04_Outputs/` folder for comprehensive evidence.
 
 ## How to Use This Repository
 
