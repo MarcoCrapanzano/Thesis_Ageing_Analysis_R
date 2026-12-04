@@ -199,3 +199,14 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
 * **Strict Language Separation:** Python (`05_Scripts/`) owns API ingestion, wrangling, and provenance metadata; R (`03_Models/`) owns panel econometrics and CoreText-rendered publication graphics.
 * **Chapter 3 Closure & Readiness for Chapter 2:** With Chapter 3's data pipeline, econometric models, provenance codebooks, and standalone World Bank-standard figures finalized and archived cleanly, development now proceeds to **Chapter 2 (Italy Regional Micro-Perspective: ISTAT, INAIL, and Ministry of Health)**.
 
+### Phase 12: Ultra-HD 600-DPI Print-Grade Rendering Upgrade (`2026-12-04`)
+
+#### 1. Repository Artifacts Updated & Regenerated
+* **R Visualization Style Theme (`03_Models/wb_style_theme.R`):**
+  * Upgraded `save_wb_plot()` default export resolution from `300 DPI` to **600 DPI Ultra-HD** (`scaling = 1.0`) via `ragg::agg_png`, doubling pixel density (`~6840 × 4500 px` on standard landscape figures and `~6360 × 7920 px` on the 43-nation ranked dumbbell chart) while preserving exact proportional stroke weights, CoreText kerning, and World Bank margins.
+* **Chapter 3 Publication Figures (`04_Outputs/ch3_eu_oecd/`):**
+  * Regenerated all five standalone Chapter 3 PNG figures at `600 DPI` (`fig_ch3_dependency_vs_debt.png`, `fig_ch3_old_age_dependency_trajectory.png`, `fig_ch3_sovereign_debt_trajectory.png`, `fig_ch3_le_vs_hale_gap.png`, and `fig_ch3_ncd_vs_healthy_share.png`) via `/usr/local/bin/Rscript 03_Models/03_ch3_eu_oecd_visualizations_1.0.0.R` and verified pixel dimensions and DPI metadata with macOS `sips`.
+
+#### 2. Readiness for Chapter 2
+* All Chapter 3 data pipelines, econometric specifications, provenance codebooks, and `600 DPI` World Bank-styled figures are complete and archived. Next phase initiates the **Chapter 2 Italy Regional Micro-Perspective** (`05_Scripts/03_ch2_italy_regional_ingestion_1.0.0.py`).
+

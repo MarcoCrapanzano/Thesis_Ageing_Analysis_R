@@ -2,6 +2,9 @@
 # Shared Visualization Style Module — World Bank DECDG & macOS CoreText Standards
 # Script: 03_Models/wb_style_theme.R
 # Author: Marco Crapanzano
+# Purpose: Register project-bundled static fonts (`assets/fonts/`), enforce
+#          World Bank colorblind-safe palettes, crisp 600-DPI Ultra-HD CoreText
+#          rendering via ragg, and standardized institutional source captions.
 # ==============================================================================
 
 required_viz_pkgs <- c("ggplot2", "ggrepel", "ragg", "systemfonts", "scales")
@@ -17,12 +20,15 @@ library(ragg)
 library(systemfonts)
 library(scales)
 
+# ------------------------------------------------------------------------------
+# 1. REGISTER PROJECT-BUNDLED STATIC FONTS (`assets/fonts/`)
+# ------------------------------------------------------------------------------
 register_project_fonts_r <- function(base_dir = getwd()) {
-  fonts_dir <- file.path(base_dir, "assets", "fonts")
-  inter_reg <- file.path(fonts_dir, "Inter-Regular.ttf")
+  fonts_dir  <- file.path(base_dir, "assets", "fonts")
+  inter_reg  <- file.path(fonts_dir, "Inter-Regular.ttf")
   inter_semi <- file.path(fonts_dir, "Inter-SemiBold.ttf")
   inter_bold <- file.path(fonts_dir, "Inter-Bold.ttf")
-  jb_bold <- file.path(fonts_dir, "JetBrainsMono-Bold.ttf")
+  jb_bold    <- file.path(fonts_dir, "JetBrainsMono-Bold.ttf")
 
   if (file.exists(inter_reg) && file.exists(inter_bold)) {
     systemfonts::register_font(
@@ -51,17 +57,22 @@ register_project_fonts_r <- function(base_dir = getwd()) {
   return("Helvetica")
 }
 
+# ------------------------------------------------------------------------------
+# 2. LOCKED WORLD BANK DECDG COLORBLIND-SAFE PALETTE
+# ------------------------------------------------------------------------------
 WB_COLORS <- list(
-  eu_oecd      = "#002244",
-  oecd_only    = "#0071BC",
-  eu_only      = "#009CA6",
-  italy        = "#C8102E",
+  eu_oecd      = "#002244", # World Bank Deep Navy
+  oecd_only    = "#0071BC", # World Bank Cerulean Blue
+  eu_only      = "#009CA6", # World Bank Teal
+  italy        = "#C8102E", # High-Contrast Crimson Highlight
+
   ITA          = "#C8102E",
   JPN          = "#0071BC",
   DEU          = "#009CA6",
   FRA          = "#6A3D9A",
   USA          = "#D97706",
   EU27         = "#1F2937",
+
   ref_line     = "#94A3B8",
   grid_gray    = "#E2E8F0",
   axis_gray    = "#64748B",
@@ -75,12 +86,16 @@ MAJOR_NATIONS <- c(
   "FIN", "DNK", "KOR", "AUS", "CHE", "ISR"
 )
 
+# ------------------------------------------------------------------------------
+# 3. WORLD BANK GGPLOT2 THEME (CORE-TEXT SUBPIXEL SHAPING, TOP LEGEND)
+# ------------------------------------------------------------------------------
 theme_wb <- function(base_family = "ThesisInter", base_size = 10.5, grid_axis = "y") {
   theme_minimal(base_family = base_family, base_size = base_size) +
     theme(
       plot.background   = element_rect(fill = "white", color = NA),
       panel.background  = element_rect(fill = "white", color = NA),
       panel.border      = element_blank(),
+
       plot.title.position   = "plot",
       plot.caption.position = "plot",
       plot.title = element_text(
@@ -95,6 +110,7 @@ theme_wb <- function(base_family = "ThesisInter", base_size = 10.5, grid_axis = 
         size = 8.3, face = "plain", color = WB_COLORS$text_muted,
         hjust = 0, margin = margin(t = 12)
       ),
+
       axis.line.x       = element_line(color = WB_COLORS$axis_gray, linewidth = 0.45),
       axis.line.y       = element_line(color = WB_COLORS$axis_gray, linewidth = 0.45),
       axis.ticks        = element_line(color = WB_COLORS$axis_gray, linewidth = 0.45),
@@ -102,9 +118,11 @@ theme_wb <- function(base_family = "ThesisInter", base_size = 10.5, grid_axis = 
       axis.title.x      = element_text(size = 10.5, face = "bold", color = WB_COLORS$text_dark, margin = margin(t = 9)),
       axis.title.y      = element_text(size = 10.5, face = "bold", color = WB_COLORS$text_dark, margin = margin(r = 9)),
       axis.text         = element_text(size = 9.5, color = WB_COLORS$text_muted),
-      panel.grid.minor  = element_blank(),
+
+      panel.grid.minor   = element_blank(),
       panel.grid.major.y = if (grepl("y", grid_axis)) element_line(color = WB_COLORS$grid_gray, linewidth = 0.45) else element_blank(),
       panel.grid.major.x = if (grepl("x", grid_axis)) element_line(color = WB_COLORS$grid_gray, linewidth = 0.45) else element_blank(),
+
       legend.position      = "top",
       legend.justification = "left",
       legend.direction     = "horizontal",
@@ -114,6 +132,7 @@ theme_wb <- function(base_family = "ThesisInter", base_size = 10.5, grid_axis = 
       legend.key           = element_blank(),
       legend.margin        = margin(t = 0, r = 0, b = 8, l = -4),
       legend.spacing.x     = unit(10, "pt"),
+
       plot.margin = margin(t = 16, r = 20, b = 14, l = 16)
     )
 }
@@ -122,14 +141,18 @@ wb_source_caption <- function(source_detail) {
   paste0("Source: Marco Crapanzano's elaboration on ", source_detail)
 }
 
-save_wb_plot <- function(plot_obj, output_png_path, width = 11.2, height = 7.2, dpi = 300) {
+# ------------------------------------------------------------------------------
+# 4. ULTRA-HD 600-DPI RAGG / CORETEXT PNG-ONLY EXPORT HELPER
+# ------------------------------------------------------------------------------
+save_wb_plot <- function(plot_obj, output_png_path, width = 11.2, height = 7.2, dpi = 600) {
   dir.create(dirname(output_png_path), recursive = TRUE, showWarnings = FALSE)
   ragg::agg_png(
-    filename = output_png_path,
-    width = width,
-    height = height,
-    units = "in",
-    res = dpi,
+    filename   = output_png_path,
+    width      = width,
+    height     = height,
+    units      = "in",
+    res        = dpi,
+    scaling    = 1.0,
     background = "white"
   )
   print(plot_obj)
