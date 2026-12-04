@@ -14,23 +14,23 @@ column{2-6}={}{halign=c},
 column{1}={}{halign=l},
 }                     %% tabularray inner close
 & (1) Log GDP pc (All) & (2) Log GDP pc + Health & (3) Log GDP pc (EU Health) & (4) Debt/GDP (All) & (5) Debt/GDP Interaction \\
-dependency\_ratio\_old\_age & \num{-0.010} & \num{0.001} & \num{-0.007} & \num{1.169} & \num{2.351} \\
-& (\num{0.008}) & (\num{0.007}) & (\num{0.012}) & (\num{2.541}) & (\num{4.736}) \\
-log\_pop & \num{-0.724}** & \num{-0.355} & \num{-0.909}** &  &  \\
-& (\num{0.286}) & (\num{0.283}) & (\num{0.408}) &  &  \\
-chronic\_ncd\_mortality\_30\_70\_pct &  & \num{-0.029}** &  &  & \num{3.018} \\
-&  & (\num{0.014}) &  &  & (\num{5.614}) \\
+dependency\_ratio\_old\_age & \num{-0.010} & \num{0.001} & \num{0.005} & \num{2.690}*** & \num{4.073}*** \\
+& (\num{0.008}) & (\num{0.007}) & (\num{0.012}) & (\num{0.909}) & (\num{1.032}) \\
+log\_pop & \num{-0.724}** & \num{-0.355} & \num{-0.298} &  &  \\
+& (\num{0.286}) & (\num{0.283}) & (\num{0.488}) &  &  \\
+chronic\_ncd\_mortality\_30\_70\_pct &  & \num{-0.029}** &  &  & \num{5.079}*** \\
+&  & (\num{0.014}) &  &  & (\num{1.844}) \\
 infant\_mortality\_rate &  & \num{-0.035}*** &  &  &  \\
 &  & (\num{0.006}) &  &  &  \\
-years\_lived\_with\_morbidity\_proxy &  &  & \num{-0.011} &  &  \\
-&  &  & (\num{0.036}) &  &  \\
-gdp\_pc\_growth\_pct &  &  &  & \num{-0.917} & \num{-0.893} \\
-&  &  &  & (\num{0.739}) & (\num{0.645}) \\
-dependency\_ratio\_old\_age × chronic\_ncd\_mortality\_30\_70\_pct &  &  &  &  & \num{-0.140} \\
-&  &  &  &  & (\num{0.303}) \\
-Num.Obs. & \num{1032} & \num{946} & \num{648} & \num{255} & \num{230} \\
-R2 & \num{0.962} & \num{0.976} & \num{0.947} & \num{0.828} & \num{0.829} \\
-R2 Within & \num{0.123} & \num{0.383} & \num{0.195} & \num{0.013} & \num{0.021} \\
+eu\_chronic\_morbidity\_pct &  &  & \num{0.001} &  &  \\
+&  &  & (\num{0.004}) &  &  \\
+gdp\_pc\_growth\_pct &  &  &  & \num{-0.478}* & \num{-0.681}** \\
+&  &  &  & (\num{0.255}) & (\num{0.257}) \\
+dependency\_ratio\_old\_age × chronic\_ncd\_mortality\_30\_70\_pct &  &  &  &  & \num{-0.141}* \\
+&  &  &  &  & (\num{0.075}) \\
+Num.Obs. & \num{1032} & \num{946} & \num{428} & \num{978} & \num{892} \\
+R2 & \num{0.962} & \num{0.976} & \num{0.961} & \num{0.891} & \num{0.897} \\
+R2 Within & \num{0.123} & \num{0.383} & \num{0.037} & \num{0.084} & \num{0.126} \\
 FE: iso3 & X & X & X & X & X \\
 FE: year & X & X & X & X & X \\
 \end{talltblr}

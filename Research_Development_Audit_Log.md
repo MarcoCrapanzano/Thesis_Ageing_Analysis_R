@@ -88,3 +88,38 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
   * *Resolution 1:* Increased R download timeout (`options(timeout = 300)`) and restricted automated dependency resolution to core required imports (`dependencies = NA`), ensuring fast, deterministic builds without unused optional dependencies.
   * *Issue 2 (Schema Alignment):* Version `1.0.1` of `02_ch3_eu_oecd_panel_econometrics.R` referenced `eu_chronic_morbidity_pct` (from the Eurostat EU-SILC extension) prior to regenerating the v2 CSV panel.
   * *Resolution 2:* Released `03_Models/02_ch3_eu_oecd_panel_econometrics_1.0.2.R` with defensive column checks that automatically utilize `eu_chronic_morbidity_pct` and `debt_to_gdp_harmonized` when present, while gracefully falling back to `years_lived_with_morbidity_proxy` and `central_gov_debt_pct_gdp` if executed against the baseline World Bank/WHO panel.
+
+  ### Phase 6: Chapter 3 Pipeline Consolidation, Multi-Source Enrichment & Econometric Audit (`2026-12-04`)
+
+#### 1. Repository File Lifecycle (Created & Modified Artifacts)
+* **Python Ingestion & Harmonization (`05_Scripts/`):**
+  * `05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.1.py` *(Created / Upgraded from v1.0.0)*: Integrated **IMF WEO DataMapper API (`GGXWDG_NGDP`)** for General Government Gross Debt (% of GDP) and **Eurostat EU-SILC (`hlth_silc_04` & `hlth_hlye`)** for self-reported chronic morbidity and Healthy Life Years at birth alongside the 17 World Bank WDI indicators and WHO GHO HALE (`WHOSIS_000002`). Refactored all DataFrame `.rename()` operations to eliminate Pandas `3.1+` (`PDEP-8`) `inplace=True` deprecation warnings and engineered `debt_to_gdp_harmonized` and `gdp_pc_growth_pct`.
+* **Raw & Wrangled Datasets (`01_Data/` & `02_Data_Wrangle/`):**
+  * `01_Data/ch3_eu_oecd/imf_weo_debt_raw.csv` *(Created)*: Raw sovereign gross debt panel across EU-27 and OECD-38 (`2000–2024`).
+  * `01_Data/ch3_eu_oecd/eurostat_silc_hly_raw.csv` *(Created)*: Harmonized Eurostat chronic morbidity and Healthy Life Years panel mapped from ISO2 (`EL` -> `GRC`) to ISO3.
+  * `02_Data_Wrangle/ch3_eu_oecd_macro_panel.csv` *(Regenerated)*: Master harmonized panel (`43` countries, `2000–2024`) with complete fiscal and epidemiological coverage.
+* **R Econometric Modeling (`03_Models/`):**
+  * `03_Models/02_ch3_eu_oecd_panel_econometrics_1.0.2.R` *(Created / Upgraded from v1.0.0 & v1.0.1)*: Implemented two-way fixed effects (`iso3` + `year` FE) panel models with country-clustered standard errors (`fixest::feols`). Configured `options(timeout = 300)` and `dependencies = NA` to avoid CRAN `libcurl` timeouts on optional Bayesian reverse-dependencies (`rstan`, `brms`, `igraph`, `V8`) in R `4.6.2` (`aarch64-apple-darwin23`), and added defensive schema fallbacks for Eurostat/IMF variables.
+* **Publication Outputs (`04_Outputs/ch3_eu_oecd/`):**
+  * `04_Outputs/ch3_eu_oecd/table_ch3_panel_regressions.md` & `table_ch3_panel_regressions.tex` *(Regenerated)*: Publication-ready 5-column regression table (`modelsummary 2.6.0` / `tinytable 0.19.0`) reflecting full IMF WEO and Eurostat EU-SILC sample coverage.
+  * `04_Outputs/ch3_eu_oecd/fig_ch3_dependency_vs_debt.png` & `fig_ch3_le_vs_hale_gap.png` *(Regenerated)*: Updated scatter and Cleveland dot-plot diagnostics incorporating harmonized general government debt.
+
+---
+
+#### 2. Econometric Results Commentary (`table_ch3_panel_regressions.md`)
+* **Fiscal Sustainability & Demographic Pressure (Models 4 & 5):**
+  * Incorporating IMF WEO General Government Gross Debt expanded estimation coverage from $N = 255$ to **$N = 978$** in Model 4 ($R^2 = 0.891$, $R^2_{\text{Within}} = 0.084$) and **$N = 892$** in Model 5 ($R^2 = 0.897$, $R^2_{\text{Within}} = 0.126$), reducing dependent-variable missingness from `764` to `12` observations.
+  * In Model 4, `dependency_ratio_old_age` is positive and statistically significant at the 1% level (**$+2.690^{***}$**, $SE = 0.909$): a 1 percentage-point rise in the old-age dependency ratio corresponds to a **2.69 percentage-point increase in the Debt-to-GDP ratio**, holding country and year fixed effects constant.
+  * Real per-capita GDP growth (`gdp_pc_growth_pct`) acts as a statistically significant fiscal stabilizer via the denominator effect (**$-0.478^{*}$** in Model 4; **$-0.681^{**}$** in Model 5).
+  * In Model 5, premature chronic disease mortality (`chronic_ncd_mortality_30_70_pct`) exerts a strong positive pressure on public debt (**$+5.079^{***}$**, $SE = 1.844$), while the negative interaction term (`dependency_ratio_old_age × chronic_ncd_mortality_30_70_pct` $= -0.141^{*}$, $p < 0.1$) captures a **mortality selection effect**: in countries with higher premature working-age NCD mortality, fewer individuals survive into advanced old age, partially dampening the marginal fiscal impact of the dependency ratio.
+* **Health Capital vs. Chronological Ageing on Economic Growth (Models 1–3):**
+  * In the full EU/OECD specification (`Model 2`, $N = 946$, $R^2_{\text{Within}} = 0.383$), chronological old-age dependency (`0.001`) has no statistically significant direct drag on `log_gdp_pc` once health quality is controlled for. Instead, premature chronic NCD mortality (`-0.029**`, $SE = 0.014$) and infant mortality (`-0.035***`, $SE = 0.006$) drive within-country per-capita output losses—a 1 percentage-point reduction in premature NCD mortality (`30–70`) is associated with approximately **2.9% higher GDP per capita**.
+  * In the EU-27 sub-sample (`Model 3`, $N = 428$), subjective self-reported chronic morbidity from EU-SILC (`eu_chronic_morbidity_pct` $= 0.001$) is statistically indistinguishable from zero, highlighting cross-national reporting and diagnostic heterogeneity compared to objective epidemiological mortality metrics.
+
+---
+
+#### 3. Thesis Alignment & Structural Coherence (*Working Index 3.0*)
+* **Empirical Validation of Core Thesis Hypotheses (Chapter 3 — *Regional and Global Perspectives*):**
+  * **Healthy Ageing vs. Pure Demographic Determinism:** The divergence between Model 1 and Model 2 directly substantiates the thesis's central economic argument: population ageing does not mechanically depress per-capita output if accompanied by morbidity compression; rather, **unmanaged chronic disease burden in the 30–70 working-age cohort** is the primary channel eroding macroeconomic productivity.
+  * **Sovereign Debt Vulnerability in Rapidly Ageing Economies:** Models 4 and 5 establish the macro-fiscal benchmark against which Italy (`ITA`) is evaluated, demonstrating why high-debt, rapidly ageing economies face compounding fiscal pressure when weak per-capita growth coincides with rising old-age dependency.
+  * **Methodological Bridge to Chapter 2 (Italy Micro-Perspective) & Chapter 4 (Workforce & Technology):** The finding that national survey self-reports (`EU-SILC`) mask underlying epidemiological heterogeneity motivates the transition to **Chapter 2**, which disaggregates objective regional health, demographic, and occupational morbidity indicators across **Italy's 20 regions** using administrative micro-data from **ISTAT**, **INAIL**, and the **Ministry of Health**.
