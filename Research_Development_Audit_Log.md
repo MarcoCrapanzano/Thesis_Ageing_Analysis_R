@@ -75,3 +75,16 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
 * **Separation of Concerns:** Raw institutional data (`01_Data/`) is never overwritten; all transformations occur programmatically via version-controlled scripts into `02_Data_Wrangle/`.
 * **Cross-Language Interoperability:** Python handles API ingestion, JSON/OData parsing, and multi-source merging, while R executes panel econometrics and publication-grade statistical reporting.
 * **Version Control Discipline:** Iterative development is isolated within feature branches (`dev`) with atomic commits documenting each structural and analytical milestone.
+
+### Phase 5: R Econometric Environment Provisioning & Troubleshooting (`2026-12-04`)
+
+* **Runtime Environment:** R `4.6.2` (`2026-10-29`, *"Diversified Portfolio"*) on `aarch64-apple-darwin23` (Apple Silicon macOS) via RStudio Desktop.
+* **Primary Econometric Packages Installed:**
+  * `tidyverse` (`2.0.0`, attaching `dplyr 1.2.1`, `readr 2.2.0`, `ggplot2 4.0.3`, `tidyr 1.3.2`, `purrr 1.2.2`, `stringr 1.6.0`, `tibble 3.3.1`, `lubridate 1.9.5`, `forcats 1.0.1`)
+  * `fixest` (high-dimensional two-way fixed effects and clustered standard errors)
+  * `modelsummary` (`2.6.0`, with core table rendering engines `tinytable 0.19.0`, `insight 1.7.0`, `parameters 0.31.0`, `performance 0.20.0`)
+* **Dependency Resolution & Troubleshooting Notes:**
+  * *Issue 1 (CRAN Download Timeout):* Initial automated installation with `dependencies = TRUE` triggered recursive downloads of heavy optional Bayesian/network suites (`rstan`, `brms`, `igraph`, `V8`), resulting in a 60-second `libcurl` timeout on 4 optional packages (`igraph 2.3.4`, `V8 8.3.0`, `fastglm 0.1.4`, `RTMB 2.0`).
+  * *Resolution 1:* Increased R download timeout (`options(timeout = 300)`) and restricted automated dependency resolution to core required imports (`dependencies = NA`), ensuring fast, deterministic builds without unused optional dependencies.
+  * *Issue 2 (Schema Alignment):* Version `1.0.1` of `02_ch3_eu_oecd_panel_econometrics.R` referenced `eu_chronic_morbidity_pct` (from the Eurostat EU-SILC extension) prior to regenerating the v2 CSV panel.
+  * *Resolution 2:* Released `03_Models/02_ch3_eu_oecd_panel_econometrics_1.0.2.R` with defensive column checks that automatically utilize `eu_chronic_morbidity_pct` and `debt_to_gdp_harmonized` when present, while gracefully falling back to `years_lived_with_morbidity_proxy` and `central_gov_debt_pct_gdp` if executed against the baseline World Bank/WHO panel.
