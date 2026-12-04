@@ -166,3 +166,20 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
 * **International Best-Practice Alignment:** Eliminated legend overlap, raw variable names, and label collisions, ensuring every figure meets World Bank publication standards for visual clarity, accessibility, and institutional source traceability (`Source: Marco Crapanzano's elaboration on ...`).
 * **Review Efficiency:** Generating two complementary visual perspectives per empirical theme (cross-sectional positioning + longitudinal trajectory / structural mechanism) provides direct visual triangulation for thesis defense and peer review, establishing the visual template for **Chapter 2 (Italy Regional Micro-Perspective)**.
 
+### Phase 10: Standalone Figure Decomposition, Major-Economy Scatter Filtering & Complete Morbidity Annotations (`2026-12-04`)
+
+#### 1. Repository Artifacts Created & Modified
+* **Python Ingestion & Dual-Chart Pipeline (`05_Scripts/`):**
+  * `05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.4.py` *(Created / Upgraded from v1.0.3)*: Filtered cross-sectional scatter plots (`fig_ch3_dependency_vs_debt.png` and `fig_ch3_ncd_vs_healthy_share.png`) exclusively to the 20 benchmark economies (`MAJOR_NATIONS`) to eliminate unlabeled background bubble clutter and text collisions; added `+XX.Xy` morbidity-gap annotations across all 43 rows in `fig_ch3_le_vs_hale_gap.png`; and decomposed the combined longitudinal trajectory panel into two standalone full-width figures with direct end-of-line country labels.
+* **Standalone Publication Figures (`04_Outputs/ch3_eu_oecd/`):**
+  * `fig_ch3_dependency_vs_debt.png` *(Regenerated)*: Major-economies cross-sectional bubble scatter (`2020–2023`) with zero unlabeled points, leader lines for tight European clusters (`BEL`, `PRT`, `GBR`, `NLD`, `CHE`), and clean median quadrant guides.
+  * `fig_ch3_old_age_dependency_trajectory.png` *(Created — replaces combined Panel A)*: Standalone longitudinal time series (`2000–2023`) tracking `ITA` against `JPN`, `DEU`, `FRA`, `USA`, and the `EU-27 Average` for the old-age dependency ratio (`SP.POP.DPND.OL`).
+  * `fig_ch3_sovereign_debt_trajectory.png` *(Created — replaces combined Panel B)*: Standalone longitudinal time series (`2000–2023`) tracking `ITA` against G7 peers and the `EU-27 Average` for general government gross debt (`GGXWDG_NGDP` / `GC.DOD.TOTL.GD.ZS`).
+  * `fig_ch3_le_vs_hale_gap.png` *(Regenerated)*: Ranked World Bank-style dumbbell chart displaying `+XX.Xy` (`LE - HALE`) gap values on all 43 EU-27 and OECD economies with `Italy (ITA)` highlighted in crimson.
+  * `fig_ch3_ncd_vs_healthy_share.png` *(Regenerated)*: Major-economies scatter plot of premature chronic NCD mortality (`30–70`) against healthy life share (`HALE / LE %`) with zero overlapping labels.
+  * `fig_ch3_dependency_vs_debt_trajectories.png` *(Removed)*: Deprecated combined two-panel figure superseded by standalone trajectory exports.
+
+#### 2. Visual Audit & Modularity Alignment
+* **Modular Reusability Across Chapters:** Splitting the longitudinal trajectories into independent figures enables single-variable citation across Chapter 1 (macro-fiscal background), Chapter 3 (international comparison), and defense slides without cropping or layout distortion.
+* **Complete Visual Traceability:** Every chart enforces World Bank colorblind-safe styling, zero unlabeled scatter clutter, 100% numeric annotation coverage on ranked dumbbell bars, and explicit provenance credited to **Marco Crapanzano**.
+
