@@ -132,3 +132,19 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
 * **Adopted Local-First Worktree Protocol:**
   * **Offline Development (`Thesis_Ageing_Analysis_R_dev`):** Designated as the primary local `dev` sandbox for iterative script development, data ingestion, and econometric modeling without requiring a persistent remote `dev` branch.
   * **Controlled Remote Sync:** Remote `origin/dev` is instantiated on demand exclusively when opening a Pull Request (`git push -u origin dev`) and pruned immediately post-merge into `main`.
+
+  ### Phase 8: Chapter 3 Institutional Source Provenance, Codebook & Attribution Standard (`2026-12-04`)
+
+#### 1. Repository Artifacts Created & Modified
+* **Python Ingestion & Metadata Pipeline (`05_Scripts/`):**
+  * `05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.2.py` *(Created / Upgraded from v1.0.1)*: Embedded row-level debt provenance tracking (`debt_source_provenance` distinguishing `IMF WEO (GGXWDG_NGDP)` vs. `World Bank WDI (GC.DOD.TOTL.GD.ZS)`), automated machine-readable variable codebook generation, and bottom institutional source captions credited to **Marco Crapanzano** across all exported figures.
+  * Rebuilt local Python virtual environment (`.venv`, Python `3.14` / Pandas `3.1.2` / `wbgapi 1.0.14` / `eurostat 1.1.1`) inside the consolidated `Thesis_Ageing_Analysis_R` repository directory on the external Samsung 990 Pro SSD.
+* **Provenance Codebooks (`02_Data_Wrangle/`):**
+  * `02_Data_Wrangle/ch3_eu_oecd_codebook.csv` & `02_Data_Wrangle/ch3_eu_oecd_codebook.md` *(Created)*: Full variable-level registry mapping all 32 panel columns to exact institutional databases (*World Bank WDI*, *WHO GHO*, *IMF WEO*, *Eurostat EU-SILC*), indicator codes, units of measurement, and UTC retrieval timestamps.
+* **R Econometric Script & Tables (`03_Models/` & `04_Outputs/ch3_eu_oecd/`):**
+  * `03_Models/02_ch3_eu_oecd_panel_econometrics_1.0.3.R` *(Created / Upgraded from v1.0.2)*: Added publication-ready variable labels (`coef_map`), plain LaTeX numeric formatting (`options("modelsummary_format_numeric_latex" = "plain")`), and explicit institutional source footnotes attributed to **Marco Crapanzano** in `table_ch3_panel_regressions.md` and `table_ch3_panel_regressions.tex`.
+  * `04_Outputs/ch3_eu_oecd/fig_ch3_dependency_vs_debt.png` & `fig_ch3_le_vs_hale_gap.png` *(Regenerated & Visually Verified)*: Confirmed clean layout and bottom source attribution (`Source: Marco Crapanzano's elaboration on World Bank WDI ... and IMF WEO ...`).
+
+#### 2. Visual & Empirical Verification (`fig_ch3_dependency_vs_debt.png`)
+* **Cross-Sectional Positioning (2020–2023):** Visually confirmed the positive structural gradient between total age dependency and general government gross debt across EU-27 and OECD economies, highlighting Japan (`JPN`, ~70% dependency, ~220% debt/GDP) at the upper extreme and positioning Italy (`ITA`, ~57% dependency, ~134% debt/GDP) alongside Greece (`GRC`) and France (`FRA`) in the high-debt, rapidly ageing cluster, contrasted against lower-debt high-dependency peers such as Sweden (`SWE`) and Germany (`DEU`).
+* **Standard Established for Subsequent Chapters:** All future ingestion pipelines, codebooks, regression tables, and figures (starting with Chapter 2 regional micro-data) will enforce row-level source provenance and explicit attribution to **Marco Crapanzano**.
