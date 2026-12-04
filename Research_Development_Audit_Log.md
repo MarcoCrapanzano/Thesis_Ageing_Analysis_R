@@ -123,3 +123,12 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
   * **Healthy Ageing vs. Pure Demographic Determinism:** The divergence between Model 1 and Model 2 directly substantiates the thesis's central economic argument: population ageing does not mechanically depress per-capita output if accompanied by morbidity compression; rather, **unmanaged chronic disease burden in the 30–70 working-age cohort** is the primary channel eroding macroeconomic productivity.
   * **Sovereign Debt Vulnerability in Rapidly Ageing Economies:** Models 4 and 5 establish the macro-fiscal benchmark against which Italy (`ITA`) is evaluated, demonstrating why high-debt, rapidly ageing economies face compounding fiscal pressure when weak per-capita growth coincides with rising old-age dependency.
   * **Methodological Bridge to Chapter 2 (Italy Micro-Perspective) & Chapter 4 (Workforce & Technology):** The finding that national survey self-reports (`EU-SILC`) mask underlying epidemiological heterogeneity motivates the transition to **Chapter 2**, which disaggregates objective regional health, demographic, and occupational morbidity indicators across **Italy's 20 regions** using administrative micro-data from **ISTAT**, **INAIL**, and the **Ministry of Health**.
+
+  ### Phase 7: Git Branch Topology & Offline Development Worktree Standard (`2026-12-04`)
+
+* **Repository State Synchronization:**
+  * Merged Chapter 3 pull request (`PR #2`, commit `77b2787`) into `main` on GitHub and deleted the remote `origin/dev` branch to enforce a clean trunk-based remote repository (`main` only between active PR cycles).
+  * Executed `git fetch --prune origin` and `git reset --hard origin/main` across both local worktrees (`Thesis_Ageing_Analysis_R` on `main` and `Thesis_Ageing_Analysis_R_dev` on `dev`), followed by `git branch --unset-upstream` in the development worktree to eliminate stale `refs/remotes/origin/dev` tracking warnings.
+* **Adopted Local-First Worktree Protocol:**
+  * **Offline Development (`Thesis_Ageing_Analysis_R_dev`):** Designated as the primary local `dev` sandbox for iterative script development, data ingestion, and econometric modeling without requiring a persistent remote `dev` branch.
+  * **Controlled Remote Sync:** Remote `origin/dev` is instantiated on demand exclusively when opening a Pull Request (`git push -u origin dev`) and pruned immediately post-merge into `main`.
