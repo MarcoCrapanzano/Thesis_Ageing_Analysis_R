@@ -129,7 +129,7 @@ To maintain strict traceability between your R environment and your thesis chapt
 
 ## Execution Checklist & Master Script Workflow
 
-To ensure full reproducibility when someone clones your repository, create a master execution script (`05_Scripts/00_run_all.R`) that runs your pipeline in order:
+To ensure full reproducibility, at the final development stage, when someone clones this repository, I will create a master execution script (`05_Scripts/00_run_all.R`) that runs your pipeline in order:
 
 1. [ ] **Environment Check:** Verify `tidyverse`, `ggplot2`, `lme4`, `forecast`, `tseries`, and `readr` are installed.
 2. [ ] **Data Ingestion (`01_Data/` $\rightarrow$ `02_Data_Wrangle/`):** Run cleaning scripts for Istat, Eurostat, OECD, World Bank, and Eurofound.
