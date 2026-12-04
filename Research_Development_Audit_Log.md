@@ -1,4 +1,4 @@
-# Research & Development Audit Log (`Review.md`)
+# Research & Development Audit Log (`Research_Development_Audit_Log.md`)
 
 **Project Title:** *Addressing the Challenges of Ageing Populations: Economic, Workforce, and Technological Perspectives*  
 **Author:** Marco Crapanzano  
@@ -148,3 +148,21 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
 #### 2. Visual & Empirical Verification (`fig_ch3_dependency_vs_debt.png`)
 * **Cross-Sectional Positioning (2020–2023):** Visually confirmed the positive structural gradient between total age dependency and general government gross debt across EU-27 and OECD economies, highlighting Japan (`JPN`, ~70% dependency, ~220% debt/GDP) at the upper extreme and positioning Italy (`ITA`, ~57% dependency, ~134% debt/GDP) alongside Greece (`GRC`) and France (`FRA`) in the high-debt, rapidly ageing cluster, contrasted against lower-debt high-dependency peers such as Sweden (`SWE`) and Germany (`DEU`).
 * **Standard Established for Subsequent Chapters:** All future ingestion pipelines, codebooks, regression tables, and figures (starting with Chapter 2 regional micro-data) will enforce row-level source provenance and explicit attribution to **Marco Crapanzano**.
+
+### Phase 9: World Bank Data Visualization Standards, Dual-Chart Architecture & Major Nation Readability (`2026-12-04`)
+
+#### 1. Repository Artifacts Created & Modified
+* **Shared Visualization Style Module (`05_Scripts/`):**
+  * `05_Scripts/wb_style_viz.py` *(Created)*: Enshrined official World Bank Data Visualization Style Guidelines as a repository-wide standard across all thesis chapters. Configured a colorblind-safe institutional palette (`#002244` Deep Navy for EU & OECD, `#0071BC` Cerulean Blue for OECD Only, `#009CA6` Teal for EU Only, and `#C8102E` High-Contrast Crimson for Italy Benchmark), clean sans-serif typography, spine removal (`top`/`right` disabled), horizontal-only gridlines, left-aligned title/subtitle hierarchy, and standardized footer attribution credited to **Marco Crapanzano**.
+* **Python Ingestion & Dual-Chart Pipeline (`05_Scripts/`):**
+  * `05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.3.py` *(Created / Upgraded from v1.0.2)*: Integrated `wb_style_viz.py`, replaced raw snake_case legend titles (`bloc_group`, `pop_retired_65plus_pct`) with a clean horizontal top-aligned legend outside the plot area, expanded non-overlapping country annotations to cover all 20 major G7/EU/benchmark nations (`ITA`, `JPN`, `DEU`, `FRA`, `GBR`, `USA`, `CAN`, `ESP`, `GRC`, `PRT`, `NLD`, `BEL`, `POL`, `SWE`, `FIN`, `DNK`, `KOR`, `AUS`, `CHE`, `ISR`), and implemented a **dual-chart standard (2 complementary chart types per analytical theme)**.
+* **Publication Figures (`04_Outputs/ch3_eu_oecd/`):**
+  * `fig_ch3_dependency_vs_debt.png` *(Regenerated)*: Cross-sectional bubble scatter (`2020–2023`) with sample median quadrant guides, non-overlapping major-nation labels, and unified top legend.
+  * `fig_ch3_dependency_vs_debt_trajectories.png` *(Created)*: Two-panel longitudinal trajectory chart (`2000–2023`) comparing **Italy (`ITA`)** against G7 peers (`JPN`, `DEU`, `FRA`, `USA`) and the `EU-27 Average` across both old-age dependency and sovereign debt-to-GDP.
+  * `fig_ch3_le_vs_hale_gap.png` *(Regenerated)*: Ranked World Bank-style dumbbell chart of Total Life Expectancy (`LE`) vs. Healthy Life Expectancy (`HALE`) across all 43 countries with morbidity-gap year annotations for major economies and Italy highlighted.
+  * `fig_ch3_ncd_vs_healthy_share.png` *(Created)*: Cross-sectional scatter plotting premature chronic NCD mortality (`ages 30–70`) against healthy life share (`HALE / LE %`), visually substantiating Model 2's econometric findings.
+
+#### 2. Methodological & Visual Audit Compliance
+* **International Best-Practice Alignment:** Eliminated legend overlap, raw variable names, and label collisions, ensuring every figure meets World Bank publication standards for visual clarity, accessibility, and institutional source traceability (`Source: Marco Crapanzano's elaboration on ...`).
+* **Review Efficiency:** Generating two complementary visual perspectives per empirical theme (cross-sectional positioning + longitudinal trajectory / structural mechanism) provides direct visual triangulation for thesis defense and peer review, establishing the visual template for **Chapter 2 (Italy Regional Micro-Perspective)**.
+
