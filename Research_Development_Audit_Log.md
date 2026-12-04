@@ -183,3 +183,19 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
 * **Modular Reusability Across Chapters:** Splitting the longitudinal trajectories into independent figures enables single-variable citation across Chapter 1 (macro-fiscal background), Chapter 3 (international comparison), and defense slides without cropping or layout distortion.
 * **Complete Visual Traceability:** Every chart enforces World Bank colorblind-safe styling, zero unlabeled scatter clutter, 100% numeric annotation coverage on ranked dumbbell bars, and explicit provenance credited to **Marco Crapanzano**.
 
+### Phase 11: Project-Bundled Open-Source Typography (`assets/fonts/`), R/CoreText Plotting Migration & Repository Archiving (`2026-12-04`)
+
+#### 1. Repository Artifacts Created, Migrated & Archived
+* **Typography Assets (`assets/fonts/`):**
+  * Bundled static TrueType font masters directly inside the repository root (`Inter-Regular.ttf`, `Inter-SemiBold.ttf`, `Inter-Bold.ttf`, `JetBrainsMono-Bold.ttf`) to eliminate OS-level font fallback discrepancies and guarantee deterministic kerning across environments.
+* **R Visualization Architecture (`03_Models/`):**
+  * `03_Models/wb_style_theme.R` *(Created)*: Established the shared R `ggplot2` + `ragg` + `systemfonts` visual standard powered by macOS CoreText/HarfBuzz glyph shaping (`ragg::agg_png`, `300 DPI`, PNG-only exports), locked World Bank DECDG colorblind-safe palettes (`#002244` Deep Navy, `#0071BC` Cerulean Blue, `#009CA6` Teal, `#C8102E` High-Contrast Crimson), top-aligned horizontal legends, and standardized institutional attribution to **Marco Crapanzano**.
+  * `03_Models/03_ch3_eu_oecd_visualizations_1.0.0.R` *(Created)*: Migrated all five Chapter 3 publication figures (`fig_ch3_dependency_vs_debt.png`, `fig_ch3_old_age_dependency_trajectory.png`, `fig_ch3_sovereign_debt_trajectory.png`, `fig_ch3_le_vs_hale_gap.png`, `fig_ch3_ncd_vs_healthy_share.png`) to R/`ragg` with physics-based `ggrepel` label collision avoidance, completely eliminating subpixel text wobble and label overlap.
+* **Streamlined Python Data Pipeline & Version Archiving (`05_Scripts/` & `03_Models/`):**
+  * `05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.5.py` *(Created / Upgraded from v1.0.4)*: Removed redundant Matplotlib plotting code so Python remains strictly dedicated to multi-source API ingestion, harmonization, summary CSV exports, and provenance codebooks.
+  * `05_Scripts/past_versions/` & `03_Models/past_versions/` *(Created)*: Archived superseded script iterations (`01_ch3_eu_oecd_macro_ingestion_1.0.0..py` through `1.0.4.py`, `wb_style_viz.py`, and `02_ch3_eu_oecd_panel_econometrics_1.0.0.R` through `1.0.2.R`) to maintain a clean, single-source-of-truth workspace.
+
+#### 2. Architectural & Quality Assurance Summary
+* **Strict Language Separation:** Python (`05_Scripts/`) owns API ingestion, wrangling, and provenance metadata; R (`03_Models/`) owns panel econometrics and CoreText-rendered publication graphics.
+* **Chapter 3 Closure & Readiness for Chapter 2:** With Chapter 3's data pipeline, econometric models, provenance codebooks, and standalone World Bank-standard figures finalized and archived cleanly, development now proceeds to **Chapter 2 (Italy Regional Micro-Perspective: ISTAT, INAIL, and Ministry of Health)**.
+

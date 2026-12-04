@@ -1,10 +1,11 @@
 """
 Chapter 3: Ageing Populations - Regional and Global Perspectives (EU & OECD)
 Script: 05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.4.py
+Author: Marco Crapanzano
 Purpose: Ingest, harmonize, and compare demographic, fiscal, quality-of-life,
          mortality, and chronic morbidity indicators across EU-27 and OECD nations.
-         Exports standalone World Bank-standard figures with complete annotations
-         and full institutional source provenance credited to Marco Crapanzano.
+         Exports standalone World Bank-standard PNG figures using project-bundled
+         Inter typography and full institutional source provenance.
 """
 
 from datetime import datetime, timezone
@@ -16,7 +17,14 @@ import wbgapi as wb
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-from wb_style_viz import WB_PALETTE, MAJOR_NATIONS, apply_wb_theme, add_wb_header_and_footer
+from wb_style_viz import (
+    WB_PALETTE,
+    MAJOR_NATIONS,
+    apply_wb_theme,
+    add_wb_header_and_footer,
+    place_non_overlapping_labels,
+    save_wb_figure,
+)
 
 try:
     import eurostat
@@ -322,10 +330,12 @@ def export_provenance_codebook(df: pd.DataFrame):
 
 
 def generate_comparative_outputs(df: pd.DataFrame):
-    """Generate standalone World Bank-standard figures with complete annotations."""
-    apply_wb_theme()
+    """Generate standalone World Bank-standard PNG figures with Inter typography."""
+    apply_wb_theme(dpi=300)
 
-    # Remove deprecated dual-panel trajectory file if present from v1.0.3
+    # Remove any leftover PDFs or deprecated combined panels
+    for stale in DIR_OUTPUTS.glob("*.pdf"):
+        stale.unlink()
     old_combined_traj = DIR_OUTPUTS / "fig_ch3_dependency_vs_debt_trajectories.png"
     if old_combined_traj.exists():
         old_combined_traj.unlink()
@@ -356,10 +366,12 @@ def generate_comparative_outputs(df: pd.DataFrame):
 
     med_dep = sub_debt["dependency_ratio_total"].median()
     med_debt = sub_debt["debt_to_gdp_harmonized"].median()
-    ax.axvline(med_dep, color="#CBD5E0", linestyle=":", linewidth=1.1, zorder=1)
-    ax.axhline(med_debt, color="#CBD5E0", linestyle=":", linewidth=1.1, zorder=1)
-    ax.text(med_dep + 0.3, 224, f"Major-Nations Median Dependency ({med_dep:.1f}%)", fontsize=8.5, color="#718096")
-    ax.text(40.5, med_debt + 3.0, f"Median Debt ({med_debt:.1f}% GDP)", fontsize=8.5, color="#718096")
+    ax.axvline(med_dep, color=WB_PALETTE["Reference Line"], linestyle=":", linewidth=1.1, zorder=1)
+    ax.axhline(med_debt, color=WB_PALETTE["Reference Line"], linestyle=":", linewidth=1.1, zorder=1)
+    ax.text(med_dep + 0.3, 224, f"Major-Nations Median Dependency ({med_dep:.1f}%)",
+            fontsize=8.5, color=WB_PALETTE["Text Muted"])
+    ax.text(40.5, med_debt + 3.0, f"Median Debt ({med_debt:.1f}% GDP)",
+            fontsize=8.5, color=WB_PALETTE["Text Muted"])
 
     for bloc in ["EU & OECD", "OECD Only (Non-EU)", "EU Only (Non-OECD)"]:
         grp = sub_debt[(sub_debt["bloc_group"] == bloc) & (sub_debt["iso3"] != "ITA")]
@@ -369,7 +381,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
                 grp["debt_to_gdp_harmonized"],
                 s=grp["pop_retired_65plus_pct"] * 13,
                 c=WB_PALETTE[bloc],
-                alpha=0.85,
+                alpha=0.88,
                 edgecolors="white",
                 linewidth=0.9,
                 zorder=3
@@ -382,45 +394,33 @@ def generate_comparative_outputs(df: pd.DataFrame):
             ita_row["debt_to_gdp_harmonized"],
             s=ita_row["pop_retired_65plus_pct"] * 15,
             c=WB_PALETTE["Italy Benchmark"],
-            edgecolors="#1A202C",
+            edgecolors=WB_PALETTE["Text Dark"],
             linewidth=1.5,
             zorder=5
         )
 
-    # Zero-collision curated offsets for the 20 major nations
     label_offsets = {
-        "JPN": (-8, -15), "GRC": (7, 4), "ITA": (8, 4), "USA": (7, 4),
-        "FRA": (7, 4), "ESP": (-20, 6), "BEL": (-22, 6), "PRT": (8, 6),
-        "GBR": (8, -10), "CAN": (7, 4), "DEU": (7, 5), "NLD": (-22, -10),
-        "FIN": (7, -5), "SWE": (7, -5), "POL": (-18, 6), "AUS": (7, 5),
-        "KOR": (7, -4), "ISR": (6, 5), "CHE": (-20, -10), "DNK": (7, -6)
+        "JPN": (-8, -16), "GRC": (8, 4), "ITA": (11, 5), "USA": (8, 4),
+        "FRA": (8, 4), "ESP": (-22, 6), "BEL": (-24, 11), "PRT": (13, 13),
+        "GBR": (13, -17), "CAN": (8, 4), "DEU": (8, 5), "NLD": (-24, -12),
+        "FIN": (8, -5), "SWE": (8, -5), "POL": (-20, 7), "AUS": (9, 8),
+        "KOR": (8, -4), "ISR": (7, 5), "CHE": (-22, -11), "DNK": (8, -6)
     }
-
-    for _, row in sub_debt.iterrows():
-        iso = row["iso3"]
-        dx, dy = label_offsets.get(iso, (6, 4))
-        is_ita = (iso == "ITA")
-        ax.annotate(
-            iso,
-            xy=(row["dependency_ratio_total"], row["debt_to_gdp_harmonized"]),
-            xytext=(dx, dy),
-            textcoords="offset points",
-            fontsize=9.5 if is_ita else 8.8,
-            fontweight="bold",
-            color=WB_PALETTE["Italy Benchmark"] if is_ita else WB_PALETTE["Text Dark"],
-            arrowprops=dict(arrowstyle="-", color="#A0AEC0", lw=0.6) if abs(dx) > 12 or abs(dy) > 9 else None,
-            zorder=6
-        )
+    pts_debt = [
+        (r["dependency_ratio_total"], r["debt_to_gdp_harmonized"], r["iso3"], r["iso3"] == "ITA")
+        for _, r in sub_debt.iterrows()
+    ]
+    place_non_overlapping_labels(ax, pts_debt, label_offsets)
 
     legend_handles = [
         Line2D([0], [0], marker="o", color="w", label="Italy (Benchmark)",
-               markerfacecolor=WB_PALETTE["Italy Benchmark"], markeredgecolor="#1A202C", markersize=9),
+               markerfacecolor=WB_PALETTE["Italy Benchmark"], markeredgecolor=WB_PALETTE["Text Dark"], markersize=9),
         Line2D([0], [0], marker="o", color="w", label="EU & OECD",
                markerfacecolor=WB_PALETTE["EU & OECD"], markersize=8.5),
         Line2D([0], [0], marker="o", color="w", label="OECD Only (Non-EU)",
                markerfacecolor=WB_PALETTE["OECD Only (Non-EU)"], markersize=8.5),
         Line2D([0], [0], marker="o", color="w", label="Bubble Size = Share Pop. 65+ (10% vs. 25%)",
-               markerfacecolor="#CBD5E0", markeredgecolor="#718096", markersize=10),
+               markerfacecolor="#CBD5E0", markeredgecolor=WB_PALETTE["Axis Gray"], markersize=10),
     ]
     ax.legend(handles=legend_handles, loc="upper left", bbox_to_anchor=(0.0, 1.065), ncol=2, columnspacing=1.5)
 
@@ -428,7 +428,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
     ax.set_ylabel("General Government Gross Debt (% of GDP)")
     ax.set_xlim(40, 72.5)
     ax.set_ylim(20, 236)
-    ax.grid(axis="y", color=WB_PALETTE["Grid Gray"], linestyle="-", linewidth=0.7)
+    ax.grid(axis="y")
 
     add_wb_header_and_footer(
         fig, ax,
@@ -437,8 +437,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
         source_text="World Bank WDI (SP.POP.DPND, SP.POP.65UP.TO.ZS, GC.DOD.TOTL.GD.ZS) and IMF WEO (GGXWDG_NGDP)."
     )
     plt.subplots_adjust(left=0.07, right=0.97, top=0.82, bottom=0.10)
-    plt.savefig(DIR_OUTPUTS / "fig_ch3_dependency_vs_debt.png")
-    plt.close()
+    save_wb_figure(fig, DIR_OUTPUTS / "fig_ch3_dependency_vs_debt.png")
 
     # =========================================================================
     # FIGURE 2A (STANDALONE): OLD-AGE DEPENDENCY TRAJECTORY (2000-2023)
@@ -447,11 +446,11 @@ def generate_comparative_outputs(df: pd.DataFrame):
     eu_mean = ts_df[ts_df["is_eu27"]].groupby("year", as_index=False)[["dependency_ratio_old_age", "debt_to_gdp_harmonized"]].mean()
 
     peers = {
-        "ITA": ("Italy", WB_PALETTE["Italy Benchmark"], 2.8, "-"),
-        "JPN": ("Japan", "#2B6CB0", 1.9, "-"),
-        "DEU": ("Germany", "#2F855A", 1.9, "-"),
-        "FRA": ("France", "#805AD5", 1.7, "--"),
-        "USA": ("United States", "#D69E2E", 1.7, "--"),
+        "ITA": ("Italy", WB_PALETTE["ITA"], 2.8, "-"),
+        "JPN": ("Japan", WB_PALETTE["JPN"], 2.0, "-"),
+        "DEU": ("Germany", WB_PALETTE["DEU"], 2.0, "-"),
+        "FRA": ("France", WB_PALETTE["FRA"], 1.9, "--"),
+        "USA": ("United States", WB_PALETTE["USA"], 1.9, "--"),
     }
 
     fig, ax = plt.subplots(figsize=(11, 6.8))
@@ -462,15 +461,16 @@ def generate_comparative_outputs(df: pd.DataFrame):
         ax.text(last_pt["year"] + 0.25, last_pt["dependency_ratio_old_age"], iso,
                 fontsize=8.5, fontweight="bold", color=color, va="center")
 
-    ax.plot(eu_mean["year"], eu_mean["dependency_ratio_old_age"], label="EU-27 Average", color="#1A202C", linewidth=2.1, linestyle=":")
+    ax.plot(eu_mean["year"], eu_mean["dependency_ratio_old_age"], label="EU-27 Average",
+            color=WB_PALETTE["EU27"], linewidth=2.1, linestyle=":")
     last_eu = eu_mean.iloc[-1]
     ax.text(last_eu["year"] + 0.25, last_eu["dependency_ratio_old_age"], "EU-27",
-            fontsize=8.5, fontweight="bold", color="#1A202C", va="center")
+            fontsize=8.5, fontweight="bold", color=WB_PALETTE["EU27"], va="center")
 
     ax.set_ylabel("Old-Age Dependency Ratio (% Population 65+ / Working-Age 15–64)")
     ax.set_xlabel("Year")
     ax.set_xlim(2000, 2024.3)
-    ax.grid(axis="y", color=WB_PALETTE["Grid Gray"], linewidth=0.7)
+    ax.grid(axis="y")
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.06), ncol=6)
 
     add_wb_header_and_footer(
@@ -480,8 +480,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
         source_text="World Bank World Development Indicators (SP.POP.DPND.OL)."
     )
     plt.subplots_adjust(left=0.07, right=0.95, top=0.83, bottom=0.10)
-    plt.savefig(DIR_OUTPUTS / "fig_ch3_old_age_dependency_trajectory.png")
-    plt.close()
+    save_wb_figure(fig, DIR_OUTPUTS / "fig_ch3_old_age_dependency_trajectory.png")
 
     # =========================================================================
     # FIGURE 2B (STANDALONE): SOVEREIGN DEBT-TO-GDP TRAJECTORY (2000-2023)
@@ -494,15 +493,16 @@ def generate_comparative_outputs(df: pd.DataFrame):
         ax.text(last_pt["year"] + 0.25, last_pt["debt_to_gdp_harmonized"], iso,
                 fontsize=8.5, fontweight="bold", color=color, va="center")
 
-    ax.plot(eu_mean["year"], eu_mean["debt_to_gdp_harmonized"], label="EU-27 Average", color="#1A202C", linewidth=2.1, linestyle=":")
+    ax.plot(eu_mean["year"], eu_mean["debt_to_gdp_harmonized"], label="EU-27 Average",
+            color=WB_PALETTE["EU27"], linewidth=2.1, linestyle=":")
     last_eu_d = eu_mean.iloc[-1]
     ax.text(last_eu_d["year"] + 0.25, last_eu_d["debt_to_gdp_harmonized"], "EU-27",
-            fontsize=8.5, fontweight="bold", color="#1A202C", va="center")
+            fontsize=8.5, fontweight="bold", color=WB_PALETTE["EU27"], va="center")
 
     ax.set_ylabel("General Government Gross Debt (% of GDP)")
     ax.set_xlabel("Year")
     ax.set_xlim(2000, 2024.3)
-    ax.grid(axis="y", color=WB_PALETTE["Grid Gray"], linewidth=0.7)
+    ax.grid(axis="y")
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.06), ncol=6)
 
     add_wb_header_and_footer(
@@ -512,8 +512,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
         source_text="IMF World Economic Outlook (GGXWDG_NGDP) and World Bank WDI (GC.DOD.TOTL.GD.ZS)."
     )
     plt.subplots_adjust(left=0.07, right=0.95, top=0.83, bottom=0.10)
-    plt.savefig(DIR_OUTPUTS / "fig_ch3_sovereign_debt_trajectory.png")
-    plt.close()
+    save_wb_figure(fig, DIR_OUTPUTS / "fig_ch3_sovereign_debt_trajectory.png")
 
     # =========================================================================
     # FIGURE 3: DUMBBELL CHART WITH COMPLETE MORBIDITY GAP LABELS ON ALL 43 ROWS
@@ -528,12 +527,11 @@ def generate_comparative_outputs(df: pd.DataFrame):
 
         for idx, row in hale_subset.iterrows():
             is_ita = (row["iso3"] == "ITA")
-            line_col = WB_PALETTE["Italy Benchmark"] if is_ita else "#A0AEC0"
+            line_col = WB_PALETTE["Italy Benchmark"] if is_ita else WB_PALETTE["Reference Line"]
             lw = 2.8 if is_ita else 1.5
             ax.hlines(y=idx, xmin=row["healthy_life_expectancy_hale"], xmax=row["life_expectancy_birth"],
                       color=line_col, linewidth=lw, zorder=2)
 
-            # Annotate ALL 43 countries with their exact morbidity gap (+XX.Xy)
             gap = row["years_lived_with_morbidity_proxy"]
             ax.text(
                 row["life_expectancy_birth"] + 0.30, idx,
@@ -566,7 +564,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
 
         ax.set_xlabel("Years at Birth")
         ax.set_xlim(60, 87.5)
-        ax.grid(axis="x", color=WB_PALETTE["Grid Gray"], linewidth=0.7)
+        ax.grid(axis="x")
         ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.035), ncol=2)
 
         add_wb_header_and_footer(
@@ -576,8 +574,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
             source_text="WHO Global Health Observatory (WHOSIS_000002) and World Bank WDI (SP.DYN.LE00.IN)."
         )
         plt.subplots_adjust(left=0.22, right=0.96, top=0.88, bottom=0.06)
-        plt.savefig(DIR_OUTPUTS / "fig_ch3_le_vs_hale_gap.png")
-        plt.close()
+        save_wb_figure(fig, DIR_OUTPUTS / "fig_ch3_le_vs_hale_gap.png")
 
     # =========================================================================
     # FIGURE 4: HEALTHY LIFE SHARE VS. PREMATURE NCD MORTALITY (MAJOR NATIONS)
@@ -596,7 +593,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
                     grp["healthy_life_share_pct"],
                     s=80,
                     c=WB_PALETTE[bloc],
-                    alpha=0.85,
+                    alpha=0.88,
                     edgecolors="white",
                     linewidth=0.8,
                     label=bloc,
@@ -610,37 +607,28 @@ def generate_comparative_outputs(df: pd.DataFrame):
                 ita_sh["healthy_life_share_pct"],
                 s=120,
                 c=WB_PALETTE["Italy Benchmark"],
-                edgecolors="#1A202C",
+                edgecolors=WB_PALETTE["Text Dark"],
                 linewidth=1.4,
                 label="Italy (Benchmark)",
                 zorder=5
             )
 
         ncd_offsets = {
-            "ITA": (6, 4), "JPN": (6, 4), "KOR": (6, -3), "ISR": (6, 4),
-            "DNK": (6, 4), "GRC": (6, 4), "DEU": (6, -8), "FIN": (6, 4),
-            "ESP": (6, -3), "BEL": (-20, -2), "PRT": (6, 4), "SWE": (6, 4),
-            "CHE": (6, -8), "FRA": (6, -4), "NLD": (6, 4), "GBR": (6, -4),
-            "AUS": (6, 4), "CAN": (6, 4), "POL": (6, 4), "USA": (6, 4)
+            "ITA": (7, 4), "JPN": (7, 4), "KOR": (7, -3), "ISR": (7, 4),
+            "DNK": (7, 4), "GRC": (7, 4), "DEU": (7, -8), "FIN": (7, 4),
+            "ESP": (7, -3), "BEL": (-24, 0), "PRT": (7, 4), "SWE": (7, 4),
+            "CHE": (7, -8), "FRA": (7, -4), "NLD": (7, 4), "GBR": (7, -4),
+            "AUS": (7, 4), "CAN": (7, 4), "POL": (7, 4), "USA": (7, 4)
         }
-
-        for _, row in sub_health.iterrows():
-            iso = row["iso3"]
-            dx, dy = ncd_offsets.get(iso, (5, 4))
-            is_ita = (iso == "ITA")
-            ax.annotate(
-                iso,
-                xy=(row["chronic_ncd_mortality_30_70_pct"], row["healthy_life_share_pct"]),
-                xytext=(dx, dy),
-                textcoords="offset points",
-                fontsize=9 if is_ita else 8.4,
-                fontweight="bold",
-                color=WB_PALETTE["Italy Benchmark"] if is_ita else WB_PALETTE["Text Dark"]
-            )
+        pts_health = [
+            (r["chronic_ncd_mortality_30_70_pct"], r["healthy_life_share_pct"], r["iso3"], r["iso3"] == "ITA")
+            for _, r in sub_health.iterrows()
+        ]
+        place_non_overlapping_labels(ax, pts_health, ncd_offsets)
 
         ax.set_xlabel("Premature Chronic NCD Mortality Rate, Ages 30–70 (%)")
         ax.set_ylabel("Healthy Life Expectancy Share (% of Total Life Expectancy)")
-        ax.grid(axis="y", color=WB_PALETTE["Grid Gray"], linewidth=0.7)
+        ax.grid(axis="y")
         ax.legend(loc="upper left", bbox_to_anchor=(0.0, 1.06), ncol=3)
 
         add_wb_header_and_footer(
@@ -650,8 +638,7 @@ def generate_comparative_outputs(df: pd.DataFrame):
             source_text="World Bank WDI (SH.DYN.NCOM.ZS, SP.DYN.LE00.IN) and WHO Global Health Observatory (WHOSIS_000002)."
         )
         plt.subplots_adjust(left=0.07, right=0.97, top=0.83, bottom=0.10)
-        plt.savefig(DIR_OUTPUTS / "fig_ch3_ncd_vs_healthy_share.png")
-        plt.close()
+        save_wb_figure(fig, DIR_OUTPUTS / "fig_ch3_ncd_vs_healthy_share.png")
 
 
 if __name__ == "__main__":
@@ -673,4 +660,4 @@ if __name__ == "__main__":
 
     export_provenance_codebook(panel_clean)
     generate_comparative_outputs(panel_clean)
-    print(f"Pipeline complete. 5 standalone World Bank-styled figures saved to: {DIR_OUTPUTS}")
+    print(f"Pipeline complete. 5 standalone World Bank-styled PNG figures (Inter typography) saved to: {DIR_OUTPUTS}")
