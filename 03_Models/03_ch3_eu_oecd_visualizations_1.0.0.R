@@ -27,6 +27,16 @@ if (file.exists(smoke_file)) file.remove(smoke_file)
 
 panel <- read_csv(file.path(DIR_WRANGLE, "ch3_eu_oecd_macro_panel.csv"), show_col_types = FALSE)
 
+# Helper to extract exact observed year span for a given column within a window
+get_year_span <- function(df, col_name, yr_min = 2000, yr_max = 2024) {
+  yrs <- df %>%
+    filter(year >= yr_min, year <= yr_max, !is.na(.data[[col_name]])) %>%
+    pull(year)
+  if (length(yrs) == 0) return(sprintf("%d–%d", yr_min, yr_max))
+  if (min(yrs) == max(yrs)) return(as.character(min(yrs)))
+  sprintf("%d–%d", min(yrs), max(yrs))
+}
+
 latest_df <- panel %>%
   filter(year >= 2020, year <= 2023) %>%
   arrange(iso3, year) %>%
@@ -47,6 +57,7 @@ sub_debt <- latest_df %>%
     )
   )
 
+yr_span_p1 <- get_year_span(panel %>% filter(iso3 %in% MAJOR_NATIONS), "debt_to_gdp_harmonized", 2020, 2023)
 med_dep <- median(sub_debt$dependency_ratio_total, na.rm = TRUE)
 med_debt <- median(sub_debt$debt_to_gdp_harmonized, na.rm = TRUE)
 
@@ -112,10 +123,10 @@ p1 <- ggplot(sub_debt, aes(x = dependency_ratio_total, y = debt_to_gdp_harmonize
   scale_y_continuous(limits = c(20, 236), breaks = seq(25, 225, 25)) +
   labs(
     title    = "Demographic Dependency and Sovereign Debt Burden (Major EU & OECD Economies)",
-    subtitle = "Total age dependency ratio vs. general government gross debt (% GDP), latest available 2020–2023; bubble size = share aged 65+",
+    subtitle = sprintf("Total age dependency ratio vs. general government gross debt (%% GDP), latest available %s; bubble size = share aged 65+", yr_span_p1),
     x        = "Total Age Dependency Ratio (% of Working-Age Population 15–64)",
     y        = "General Government Gross Debt (% of GDP)",
-    caption  = wb_source_caption("World Bank WDI (SP.POP.DPND, SP.POP.65UP.TO.ZS, GC.DOD.TOTL.GD.ZS) and IMF WEO (GGXWDG_NGDP).")
+    caption  = wb_source_caption(sprintf("World Bank WDI (SP.POP.DPND, SP.POP.65UP.TO.ZS, GC.DOD.TOTL.GD.ZS) and IMF WEO (GGXWDG_NGDP), %s.", yr_span_p1))
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "y")
 
@@ -200,7 +211,7 @@ p2a <- ggplot(traj_df, aes(x = year, y = dependency_ratio_old_age, color = serie
     subtitle = "Ratio of population aged 65 and older to working-age population aged 15–64 (%)",
     x        = "Calendar Year",
     y        = "Old-Age Dependency Ratio (% Pop. 65+ / Working-Age 15–64)",
-    caption  = wb_source_caption("World Bank World Development Indicators (SP.POP.DPND.OL).")
+    caption  = wb_source_caption("World Bank World Development Indicators (SP.POP.DPND.OL), 2000–2023.")
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "y")
 
@@ -254,7 +265,7 @@ p2b <- ggplot(traj_df, aes(x = year, y = debt_to_gdp_harmonized, color = series_
     subtitle = "General government gross debt as a percentage of Gross Domestic Product (%)",
     x        = "Calendar Year",
     y        = "General Government Gross Debt (% of GDP)",
-    caption  = wb_source_caption("IMF World Economic Outlook (GGXWDG_NGDP) and World Bank WDI (GC.DOD.TOTL.GD.ZS).")
+    caption  = wb_source_caption("IMF World Economic Outlook (GGXWDG_NGDP) and World Bank WDI (GC.DOD.TOTL.GD.ZS), 2000–2023.")
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "y")
 
@@ -263,6 +274,9 @@ save_wb_plot(p2b, file.path(DIR_OUTPUTS, "fig_ch3_sovereign_debt_trajectory.png"
 # ==============================================================================
 # FIGURE 3: DUMBBELL CHART (LONGEVITY VS. HALE MORBIDITY GAP — ALL 43 NATIONS)
 # ==============================================================================
+yr_span_hale <- get_year_span(panel, "healthy_life_expectancy_hale", 2020, 2023)
+yr_span_le   <- get_year_span(panel, "life_expectancy_birth", 2020, 2023)
+
 hale_df <- latest_df %>%
   drop_na(life_expectancy_birth, healthy_life_expectancy_hale) %>%
   arrange(life_expectancy_birth) %>%
@@ -323,10 +337,10 @@ p3 <- ggplot(hale_df) +
   scale_x_continuous(limits = c(61, 87.5), breaks = seq(65, 85, 5)) +
   labs(
     title    = "Longevity vs. Years Lived in Suboptimal Health Across EU-27 & OECD",
-    subtitle = "Gap between Total Life Expectancy (LE) and Healthy Life Expectancy (HALE) at birth (latest available; all 43 economies annotated)",
+    subtitle = sprintf("Gap between Total Life Expectancy (LE, %s) and Healthy Life Expectancy (HALE, %s) at birth; all 43 economies annotated", yr_span_le, yr_span_hale),
     x        = "Years at Birth",
     y        = NULL,
-    caption  = wb_source_caption("WHO Global Health Observatory (WHOSIS_000002) and World Bank WDI (SP.DYN.LE00.IN).")
+    caption  = wb_source_caption(sprintf("WHO Global Health Observatory (WHOSIS_000002, %s) and World Bank WDI (SP.DYN.LE00.IN, %s).", yr_span_hale, yr_span_le))
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "x") +
   theme(
@@ -342,6 +356,8 @@ save_wb_plot(p3, file.path(DIR_OUTPUTS, "fig_ch3_le_vs_hale_gap.png"), width = 1
 # ==============================================================================
 # FIGURE 4: HEALTHY LIFE SHARE VS. PREMATURE NCD MORTALITY (MAJOR NATIONS)
 # ==============================================================================
+yr_span_ncd <- get_year_span(panel %>% filter(iso3 %in% MAJOR_NATIONS), "chronic_ncd_mortality_30_70_pct", 2020, 2023)
+
 sub_health <- latest_df %>%
   filter(iso3 %in% MAJOR_NATIONS) %>%
   drop_na(healthy_life_share_pct, chronic_ncd_mortality_30_70_pct) %>%
@@ -394,13 +410,13 @@ p4 <- ggplot(sub_health, aes(x = chronic_ncd_mortality_30_70_pct, y = healthy_li
   ) +
   labs(
     title    = "Working-Age Chronic Disease Burden and Healthy Longevity Share (Major Economies)",
-    subtitle = "Premature mortality from cardiovascular, cancer, diabetes, or CRD (ages 30–70) vs. HALE as % of total life expectancy",
+    subtitle = sprintf("Premature mortality from cardiovascular, cancer, diabetes, or CRD (ages 30–70, %s) vs. HALE share of LE (%s)", yr_span_ncd, yr_span_hale),
     x        = "Premature Chronic NCD Mortality Rate, Ages 30–70 (%)",
     y        = "Healthy Life Expectancy Share (% of Total Life Expectancy)",
-    caption  = wb_source_caption("World Bank WDI (SH.DYN.NCOM.ZS, SP.DYN.LE00.IN) and WHO Global Health Observatory (WHOSIS_000002).")
+    caption  = wb_source_caption(sprintf("World Bank WDI (SH.DYN.NCOM.ZS, %s; SP.DYN.LE00.IN, %s) and WHO GHO (WHOSIS_000002, %s).", yr_span_ncd, yr_span_le, yr_span_hale))
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "y")
 
 save_wb_plot(p4, file.path(DIR_OUTPUTS, "fig_ch3_ncd_vs_healthy_share.png"), width = 11.2, height = 7.0)
 
-message("SUCCESS: Rendered all 5 Chapter 3 figures via R/ragg.")
+message("SUCCESS: Rendered all 5 Chapter 3 figures via R/ragg with explicit source years.")

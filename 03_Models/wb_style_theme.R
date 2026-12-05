@@ -3,8 +3,9 @@
 # Script: 03_Models/wb_style_theme.R
 # Author: Marco Crapanzano
 # Purpose: Register project-bundled static fonts (`assets/fonts/`), enforce
-#          World Bank colorblind-safe palettes, crisp 600-DPI Ultra-HD CoreText
-#          rendering via ragg, and standardized institutional source captions.
+#          World Bank colorblind-safe palettes, 600-DPI Ultra-HD CoreText
+#          rendering via ragg, and standardized institutional source captions
+#          with mandatory observation/source year spans.
 # ==============================================================================
 
 required_viz_pkgs <- c("ggplot2", "ggrepel", "ragg", "systemfonts", "scales")
@@ -137,12 +138,33 @@ theme_wb <- function(base_family = "ThesisInter", base_size = 10.5, grid_axis = 
     )
 }
 
-wb_source_caption <- function(source_detail) {
-  paste0("Source: Marco Crapanzano's elaboration on ", source_detail)
+# ------------------------------------------------------------------------------
+# 4. STANDARDIZED SOURCE PROVENANCE & YEAR-SPAN HELPERS
+# ------------------------------------------------------------------------------
+wb_year_span <- function(df, col_name, yr_min = NULL, yr_max = NULL, time_col = "year") {
+  sub_df <- df
+  if (!is.null(yr_min)) sub_df <- sub_df[sub_df[[time_col]] >= yr_min, , drop = FALSE]
+  if (!is.null(yr_max)) sub_df <- sub_df[sub_df[[time_col]] <= yr_max, , drop = FALSE]
+
+  yrs <- sub_df[[time_col]][!is.na(sub_df[[col_name]])]
+  if (length(yrs) == 0) {
+    if (!is.null(yr_min) && !is.null(yr_max)) return(sprintf("%d–%d", yr_min, yr_max))
+    return("N/A")
+  }
+  if (min(yrs) == max(yrs)) return(as.character(min(yrs)))
+  sprintf("%d–%d", min(yrs), max(yrs))
+}
+
+wb_source_caption <- function(source_detail, year_span = NULL) {
+  clean_detail <- sub("\\.$", "", trimws(source_detail))
+  if (!is.null(year_span) && nzchar(trimws(year_span))) {
+    return(sprintf("Source: Marco Crapanzano's elaboration on %s (%s).", clean_detail, trimws(year_span)))
+  }
+  sprintf("Source: Marco Crapanzano's elaboration on %s.", clean_detail)
 }
 
 # ------------------------------------------------------------------------------
-# 4. ULTRA-HD 600-DPI RAGG / CORETEXT PNG-ONLY EXPORT HELPER
+# 5. ULTRA-HD 600-DPI RAGG / CORETEXT PNG-ONLY EXPORT HELPER
 # ------------------------------------------------------------------------------
 save_wb_plot <- function(plot_obj, output_png_path, width = 11.2, height = 7.2, dpi = 600) {
   dir.create(dirname(output_png_path), recursive = TRUE, showWarnings = FALSE)
