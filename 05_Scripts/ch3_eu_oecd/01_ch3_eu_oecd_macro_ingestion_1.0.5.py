@@ -1,10 +1,10 @@
 """
 Chapter 3: Ageing Populations - Regional and Global Perspectives (EU & OECD)
-Script: 05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.5.py
+Script: 05_Scripts/ch3_eu_oecd/01_ch3_eu_oecd_macro_ingestion_1.0.5.py
 Author: Marco Crapanzano
 Purpose: Pure data ingestion, harmonization, and institutional provenance tracking
          across EU-27 and OECD nations (2000–2024). All visualization is delegated
-         to R (`03_Models/03_ch3_eu_oecd_visualizations_1.0.0.R`).
+         to R (`03_Models/ch3_eu_oecd/03_ch3_eu_oecd_visualizations_1.0.0.R`).
 """
 
 from datetime import datetime, timezone
@@ -23,9 +23,9 @@ except ImportError:
 # -------------------------------------------------------------------------
 # 1. REPOSITORY DIRECTORY SETUP
 # -------------------------------------------------------------------------
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DIR_RAW = BASE_DIR / "01_Data" / "ch3_eu_oecd"
-DIR_WRANGLE = BASE_DIR / "02_Data_Wrangle"
+DIR_WRANGLE = BASE_DIR / "02_Data_Wrangle" / "ch3_eu_oecd"
 DIR_OUTPUTS = BASE_DIR / "04_Outputs" / "ch3_eu_oecd"
 
 for d in [DIR_RAW, DIR_WRANGLE, DIR_OUTPUTS]:
@@ -302,8 +302,8 @@ def export_provenance_codebook_and_summaries(df: pd.DataFrame):
     md_lines = [
         "# Chapter 3 Macro-Panel Variable & Source Provenance Codebook",
         "",
-        "- **Dataset:** `02_Data_Wrangle/ch3_eu_oecd_macro_panel.csv`",
-        "- **Generator Script:** `05_Scripts/01_ch3_eu_oecd_macro_ingestion_1.0.5.py`",
+        "- **Dataset:** `02_Data_Wrangle/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv`",
+        "- **Generator Script:** `05_Scripts/ch3_eu_oecd/01_ch3_eu_oecd_macro_ingestion_1.0.5.py`",
         f"- **Retrieval Timestamp (UTC):** `{RETRIEVAL_TIMESTAMP}`",
         "- **Coverage:** 43 EU-27 and OECD-38 economies, 2000–2024",
         "",

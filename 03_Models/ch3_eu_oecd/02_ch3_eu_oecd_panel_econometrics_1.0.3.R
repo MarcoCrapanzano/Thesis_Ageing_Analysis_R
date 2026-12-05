@@ -1,6 +1,6 @@
 # ==============================================================================
 # Chapter 3: Ageing Populations - Regional and Global Perspectives (EU & OECD)
-# Script: 03_Models/02_ch3_eu_oecd_panel_econometrics_1.0.3.R
+# Script: 03_Models/ch3_eu_oecd/02_ch3_eu_oecd_panel_econometrics_1.0.3.R
 # Purpose: Estimate two-way fixed effects (Country + Year FE) panel regressions
 #          examining the impact of demographic ageing and chronic morbidity on
 #          economic growth (GDP per capita) and sovereign debt ratios, with
@@ -22,8 +22,7 @@ if (length(missing_packages) > 0) {
 invisible(lapply(required_packages, library, character.only = TRUE))
 
 # 1. Load Harmonized Panel Data from Python Ingestion Pipeline
-panel_path <- "02_Data_Wrangle/ch3_eu_oecd_macro_panel.csv"
-df <- read_csv(panel_path, show_col_types = FALSE) %>%
+df <- read_csv("02_Data_Wrangle/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv", show_col_types = FALSE) %>%
   filter(year >= 2000, year <= 2023) %>%
   mutate(
     log_gdp_pc = log(gdp_per_capita_ppp_const),
