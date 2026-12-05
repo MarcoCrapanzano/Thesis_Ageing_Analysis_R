@@ -1,6 +1,6 @@
 # Table 6.1: Chapter 6 Synthesis — Empirical Benchmarks & Draghi Competitiveness Parallel
 
-- **Generated (UTC):** `2026-12-05T15:31:49Z`
+- **Generated (UTC):** `2026-12-05T18:56:14Z`
 - **Sources:** Marco Crapanzano's elaboration on Eurostat LFS, Adult Learning, Digital Society, and Health Care Resources (latest available 2021–2024) mapped to Mario Draghi (2024), *The Future of European Competitiveness*.
 
 | Pillar | Indicator | Italy | EU & OECD Mean | All Peers Mean | Top Quartile (P75) | Italy − Peers | Benchmark Note |

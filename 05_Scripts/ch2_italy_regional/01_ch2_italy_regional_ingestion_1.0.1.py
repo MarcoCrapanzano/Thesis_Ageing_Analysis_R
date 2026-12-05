@@ -35,6 +35,7 @@ for d in [DIR_RAW, DIR_WRANGLE, DIR_OUTPUTS]:
 RETRIEVAL_TIMESTAMP = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 START_YEAR = 2002
 END_YEAR = 2024
+_EUROSTAT_CACHE: dict[str, pd.DataFrame] = {}
 
 # -------------------------------------------------------------------------
 # 2. MASTER REGISTRY OF ITALY'S 20 REGIONS (NUTS-2 & ISTAT CODES)
@@ -89,7 +90,7 @@ CODEBOOK_ENTRIES = [
     ("median_age_years", "Eurostat Regional / ISTAT Demo", "demo_r_pjanind2 (MEDAGEPOP)", "Median age of regional population", "Years"),
     ("life_expectancy_birth", "Eurostat Regional / ISTAT Demo", "demo_r_mlifexp (YR, T, Y_LT1)", "Regional life expectancy at birth, both sexes", "Years"),
     ("lf_15_24_ths", "Eurostat Regional LFS / ISTAT", "lfst_r_lfp2act (Y15-24, T, THS_PER)", "Active labor force aged 15–24 (youth entry cohort)", "Thousand persons"),
-    ("lf_25_54_ths", "Eurostat Regional LFS / ISTAT", "lfst_r_lfp2act (Y25-54, T, THS_PER)", "Active labor force aged 25–54 (prime-age cohort)", "Thousand persons"),
+    ("lf_25_54_ths", "Derived (Eurostat Regional LFS / ISTAT)", "sum(lfst_r_lfp2act Y25-34, Y35-44, Y45-54; T, THS_PER)", "Active labor force aged 25–54 (prime-age cohort)", "Thousand persons"),
     ("lf_55_64_ths", "Eurostat Regional LFS / ISTAT", "lfst_r_lfp2act (Y55-64, T, THS_PER)", "Active labor force aged 55–64 (pre-retirement cohort)", "Thousand persons"),
     ("lf_65plus_ths", "Eurostat Regional LFS / ISTAT", "lfst_r_lfp2act (Y_GE65, T, THS_PER)", "Active labor force aged 65+ (post-retirement active cohort)", "Thousand persons"),
     ("lf_total_15plus_ths", "Derived (Eurostat Regional LFS / ISTAT)", "sum(lf_15_24_ths:lf_65plus_ths)", "Total active labor force aged 15+ summed across disjoint cohorts", "Thousand persons"),
@@ -110,6 +111,13 @@ CODEBOOK_ENTRIES = [
 ]
 
 
+def _get_cached_eurostat_df(dataset_code: str) -> pd.DataFrame:
+    if dataset_code not in _EUROSTAT_CACHE:
+        df = eurostat.get_data_df(dataset_code, flags=False)
+        _EUROSTAT_CACHE[dataset_code] = df if df is not None else pd.DataFrame()
+    return _EUROSTAT_CACHE[dataset_code]
+
+
 def _extract_eurostat_nuts2_series(
     dataset_code: str, filters: dict, value_col: str, start_yr: int, end_yr: int, agg_func: str = "mean"
 ) -> pd.DataFrame:
@@ -118,7 +126,7 @@ def _extract_eurostat_nuts2_series(
         return pd.DataFrame(columns=["istat_code", "year", value_col])
 
     try:
-        df = eurostat.get_data_df(dataset_code, flags=False)
+        df = _get_cached_eurostat_df(dataset_code)
         if df is None or df.empty:
             return pd.DataFrame(columns=["istat_code", "year", value_col])
 
@@ -156,7 +164,9 @@ def fetch_italy_regional_panel(start_yr: int, end_yr: int) -> pd.DataFrame:
 
     # 2. Workforce Age-Cohort Headcounts (Thousand Persons — summed for Trentino-Alto Adige ITH1+ITH2)
     df_lf_15_24 = _extract_eurostat_nuts2_series("lfst_r_lfp2act", {"sex": "T", "age": "Y15-24", "unit": "THS_PER"}, "lf_15_24_ths", start_yr, end_yr, agg_func="sum")
-    df_lf_25_54 = _extract_eurostat_nuts2_series("lfst_r_lfp2act", {"sex": "T", "age": "Y25-54", "unit": "THS_PER"}, "lf_25_54_ths", start_yr, end_yr, agg_func="sum")
+    df_lf_25_34 = _extract_eurostat_nuts2_series("lfst_r_lfp2act", {"sex": "T", "age": "Y25-34", "unit": "THS_PER"}, "c_25_34", start_yr, end_yr, agg_func="sum")
+    df_lf_35_44 = _extract_eurostat_nuts2_series("lfst_r_lfp2act", {"sex": "T", "age": "Y35-44", "unit": "THS_PER"}, "c_35_44", start_yr, end_yr, agg_func="sum")
+    df_lf_45_54 = _extract_eurostat_nuts2_series("lfst_r_lfp2act", {"sex": "T", "age": "Y45-54", "unit": "THS_PER"}, "c_45_54", start_yr, end_yr, agg_func="sum")
     df_lf_55_64 = _extract_eurostat_nuts2_series("lfst_r_lfp2act", {"sex": "T", "age": "Y55-64", "unit": "THS_PER"}, "lf_55_64_ths", start_yr, end_yr, agg_func="sum")
     df_lf_65p   = _extract_eurostat_nuts2_series("lfst_r_lfp2act", {"sex": "T", "age": "Y_GE65", "unit": "THS_PER"}, "lf_65plus_ths", start_yr, end_yr, agg_func="sum")
 
@@ -180,7 +190,7 @@ def fetch_italy_regional_panel(start_yr: int, end_yr: int) -> pd.DataFrame:
 
     all_series = [
         df_p65, df_p0_14, df_dep_old, df_med_age, df_le,
-        df_lf_15_24, df_lf_25_54, df_lf_55_64, df_lf_65p,
+        df_lf_15_24, df_lf_25_34, df_lf_35_44, df_lf_45_54, df_lf_55_64, df_lf_65p,
         df_act_55_64, df_act_65p, df_emp_55_64, df_emp_55_m, df_emp_55_f, df_emp_65p, df_emp_20_64,
         df_trng, df_gdp, df_beds
     ]
@@ -188,7 +198,13 @@ def fetch_italy_regional_panel(start_yr: int, end_yr: int) -> pd.DataFrame:
         if not sub.empty:
             scaffold = pd.merge(scaffold, sub, on=["istat_code", "year"], how="left")
 
-    # Guarantee every cohort column exists before computing derived workforce metrics
+    prime_parts = [c for c in ["c_25_34", "c_35_44", "c_45_54"] if c in scaffold.columns]
+    if prime_parts:
+        scaffold["lf_25_54_ths"] = scaffold[prime_parts].sum(axis=1, min_count=1)
+        scaffold = scaffold.drop(columns=prime_parts)
+    else:
+        scaffold["lf_25_54_ths"] = np.nan
+
     for col in ["lf_15_24_ths", "lf_25_54_ths", "lf_55_64_ths", "lf_65plus_ths"]:
         if col not in scaffold.columns:
             scaffold[col] = np.nan

@@ -263,3 +263,11 @@ pip install pandas numpy wbgapi requests pycountry matplotlib seaborn
 
 - **6.1–6.3 Integrated Policy & Implementation Matrix**: Structured multi-horizon policy recommendations across **Short-Term (1–2y)**, **Medium-Term (3–5y)**, and **Long-Term (5–10y)** horizons aligned to **Fiscal Stabilization**, **Workforce Retention & Wellbeing**, and **Age-Tech Scaling** alongside empirical thesis findings and Mario Draghi's competitiveness report.
 - **Policy Roadmap Visualization (`03_Models/ch6_conclusions/02_ch6_policy_roadmap_visualization_1.0.0.R`)**: Authored script to render `fig_ch6_integrated_policy_roadmap.png` *(Scheduled — Author's synthesis)* at 600 DPI via `wb_style_theme.R` and `ragg`.
+
+## Phase 20: End-to-End Pipeline Verification (Chapters 2–6), Cohort Aggregation Fix & Command Reference (`2026-12-05`)
+
+- **Chapter 2 Prime-Age Cohort Fix (`05_Scripts/ch2_italy_regional/01_ch2_italy_regional_ingestion_1.0.1.py`)**: Diagnosed zero non-null values in `lf_25_54_ths`, `lf_total_15plus_ths`, and `mature_workforce_share_55plus_pct` caused by `Y25-54` not existing as a single age code in Eurostat `lfst_r_lfp2act`; added in-memory dataset caching (`_EUROSTAT_CACHE`) and derived `lf_25_54_ths` by summing `Y25-34 + Y35-44 + Y45-54` (`min_count=1`), restoring full population across Chapter 2 econometrics and 600-DPI visualizations.
+- **Python Environment Provisioning**: Installed `wbgapi` and `requests` into `.venv` to enable `05_Scripts/ch3_eu_oecd/01_ch3_eu_oecd_macro_ingestion_1.0.5.py`.
+- **Full Multi-Chapter Pipeline Run (Chapters 2–6)**: Executed ingestion, panel econometrics, and 600-DPI `ragg` visualization scripts across Chapters 2, 3, 4, 5, and 6 without halting errors.
+- **Repository Commands Reference (`assets/repository_commands_reference.md`)**: Documented grouped inspection (`ls`/`find`), environment, execution, diagnostic, and Git maintenance commands for quick repository upkeep.
+

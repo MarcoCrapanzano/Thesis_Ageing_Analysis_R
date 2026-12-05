@@ -2,7 +2,7 @@
 
 - **Dataset:** `02_Data_Wrangle/ch5_tech_health_workforce/ch5_tech_health_panel.csv`
 - **Generator Script:** `05_Scripts/ch5_tech_health_workforce/01_ch5_tech_health_workforce_ingestion_1.0.0.py`
-- **Retrieval Timestamp (UTC):** `2026-12-05T15:14:24Z`
+- **Retrieval Timestamp (UTC):** `2026-12-05T18:55:10Z`
 - **Coverage:** Italy, EU-27/EEA & OECD Comparators, 2010–2024
 
 | Variable Name | Institution / Database | Exact Indicator Code | Description | Unit |

@@ -2,7 +2,7 @@
 
 - **Dataset:** `02_Data_Wrangle/ch2_italy_regional/ch2_italy_regional_panel.csv`
 - **Generator Script:** `05_Scripts/ch2_italy_regional/01_ch2_italy_regional_ingestion_1.0.1.py`
-- **Retrieval Timestamp (UTC):** `2026-12-05T10:18:05Z`
+- **Retrieval Timestamp (UTC):** `2026-12-05T18:48:24Z`
 - **Coverage:** 20 Italian Regions (`ISTAT 01–20` / `NUTS-2`), 2002–2024
 
 | Variable Name | Institution / Database | Exact Indicator Code | Description | Unit |
@@ -19,15 +19,18 @@
 | `median_age_years` | Eurostat Regional / ISTAT Demo | `demo_r_pjanind2 (MEDAGEPOP)` | Median age of regional population | Years |
 | `life_expectancy_birth` | Eurostat Regional / ISTAT Demo | `demo_r_mlifexp (YR, T, Y_LT1)` | Regional life expectancy at birth, both sexes | Years |
 | `lf_15_24_ths` | Eurostat Regional LFS / ISTAT | `lfst_r_lfp2act (Y15-24, T, THS_PER)` | Active labor force aged 15–24 (youth entry cohort) | Thousand persons |
-| `lf_25_54_ths` | Eurostat Regional LFS / ISTAT | `lfst_r_lfp2act (Y25-54, T, THS_PER)` | Active labor force aged 25–54 (prime-age cohort) | Thousand persons |
+| `lf_25_54_ths` | Derived (Eurostat Regional LFS / ISTAT) | `sum(lfst_r_lfp2act Y25-34, Y35-44, Y45-54; T, THS_PER)` | Active labor force aged 25–54 (prime-age cohort) | Thousand persons |
 | `lf_55_64_ths` | Eurostat Regional LFS / ISTAT | `lfst_r_lfp2act (Y55-64, T, THS_PER)` | Active labor force aged 55–64 (pre-retirement cohort) | Thousand persons |
-| `lf_15_64_ths` | Eurostat Regional LFS / ISTAT | `lfst_r_lfp2act (Y15-64, T, THS_PER)` | Working-age active labor force aged 15–64 | Thousand persons |
-| `mature_workforce_share_55plus_pct` | Derived (Eurostat Regional LFS / ISTAT) | `(lf_55_64_ths / lf_15_64_ths) * 100` | Share of working-age labor force (15–64) aged 55–64 | Percent (%) |
+| `lf_65plus_ths` | Eurostat Regional LFS / ISTAT | `lfst_r_lfp2act (Y_GE65, T, THS_PER)` | Active labor force aged 65+ (post-retirement active cohort) | Thousand persons |
+| `lf_total_15plus_ths` | Derived (Eurostat Regional LFS / ISTAT) | `sum(lf_15_24_ths:lf_65plus_ths)` | Total active labor force aged 15+ summed across disjoint cohorts | Thousand persons |
+| `mature_workforce_share_55plus_pct` | Derived (Eurostat Regional LFS / ISTAT) | `((lf_55_64_ths + lf_65plus_ths) / lf_total_15plus_ths) * 100` | Share of total regional labor force aged 55 and older | Percent (%) |
 | `workforce_replacement_ratio` | Derived (Eurostat Regional LFS / ISTAT) | `(lf_15_24_ths / lf_55_64_ths) * 100` | Youth labor-force entrants (15–24) per 100 pre-retirement workers (55–64) | Ratio (per 100) |
 | `act_rate_55_64_pct` | Eurostat Regional LFS / ISTAT | `lfst_r_lfp2actrt (Y55-64, T, PC)` | Labor force participation (activity) rate aged 55–64 | Percent (%) |
+| `act_rate_65plus_pct` | Eurostat Regional LFS / ISTAT | `lfst_r_lfp2actrt (Y_GE65, T, PC)` | Labor force participation (activity) rate aged 65+ | Percent (%) |
 | `emp_rate_55_64_pct` | Eurostat Regional LFS / ISTAT | `lfst_r_lfe2emprt (Y55-64, T, PC)` | Employment rate of older workers aged 55–64, total | Percent (%) |
 | `emp_rate_55_64_male_pct` | Eurostat Regional LFS / ISTAT | `lfst_r_lfe2emprt (Y55-64, M, PC)` | Employment rate of older male workers aged 55–64 | Percent (%) |
 | `emp_rate_55_64_female_pct` | Eurostat Regional LFS / ISTAT | `lfst_r_lfe2emprt (Y55-64, F, PC)` | Employment rate of older female workers aged 55–64 | Percent (%) |
+| `emp_rate_65plus_pct` | Eurostat Regional LFS / ISTAT | `lfst_r_lfe2emprt (Y_GE65, T, PC)` | Employment rate of seniors aged 65 and older | Percent (%) |
 | `emp_rate_20_64_pct` | Eurostat Regional LFS / ISTAT | `lfst_r_lfe2emprt (Y20-64, T, PC)` | Headline regional employment rate aged 20–64 | Percent (%) |
 | `older_worker_gender_gap_pct` | Derived (Eurostat Regional LFS / ISTAT) | `emp_rate_55_64_male_pct - emp_rate_55_64_female_pct` | Male minus female employment rate gap among older workers (55–64) | Percentage points |
 | `older_worker_emp_gap_pct` | Derived (Eurostat Regional LFS / ISTAT) | `emp_rate_20_64_pct - emp_rate_55_64_pct` | Employment rate gap between core working age (20–64) and older cohort (55–64) | Percentage points |
