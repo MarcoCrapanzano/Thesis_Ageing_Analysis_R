@@ -1,0 +1,37 @@
+\begin{table}
+\centering
+\begin{talltblr}[         %% tabularray outer open
+caption={Table 4.1: Sectoral Workforce Ageing, Older-Worker Employment, and Adult Training Across European \& OECD Economies (2005–2024)},
+note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
+note{ }={Standard errors clustered by country in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.},
+note{  }={Sample: Italy, EU-27/EEA, and OECD comparators across NACE Rev. 2 sectors (C, F, G, J, O, P, Q), 2005–2024.},
+note{   }={Sources: Marco Crapanzano's elaboration on Eurostat LFS and Adult Learning statistics (lfsa\_egan2, lfsi\_emp\_a, trng\_lfse\_01).},
+]                     %% tabularray outer close
+{                     %% tabularray inner open
+colspec={Q[]Q[]Q[]Q[]Q[]},
+hline{2}={1-5}{solid, black, 0.05em},
+hline{12}={1-5}{solid, black, 0.05em},
+hline{1}={1-5}{solid, black, 0.08em},
+hline{18}={1-5}{solid, black, 0.08em},
+column{2-5}={}{halign=c},
+column{1}={}{halign=l},
+}                     %% tabularray inner close
+& (1) Mature Share (\%) & (2) Mature \& Training & (3) Emp. Rate 55–64 & (4) Senior 65+ Share \\
+Log Sectoral Employment (Thousands) & -5.709*** &  &  &  \\
+& (1.137) &  &  &  \\
+Older-Worker Employment Rate 55–64 (\%) & 0.284*** & 0.261*** &  &  \\
+& (0.081) & (0.076) &  &  \\
+Pre-Retirement Cohort Share 55–64 (\%) &  &  &  & -0.005 \\
+&  &  &  & (0.015) \\
+Adult Training Participation 55–64 (\%) &  & -0.038 & 0.060 & 0.032** \\
+&  & (0.065) & (0.173) & (0.012) \\
+Mature Workforce Share 55+ (\%) &  &  & 1.074** &  \\
+&  &  & (0.505) &  \\
+Num.Obs. & 1907 & 1907 & 273 & 1806 \\
+R2 & 0.915 & 0.909 & 0.961 & 0.865 \\
+R2 Within & 0.193 & 0.128 & 0.151 & 0.029 \\
+FE: year & X & X & X & X \\
+FE: geo\_code\textasciicircum{}nace\_r2 & X & X &  & X \\
+FE: geo\_code &  &  & X &  \\
+\end{talltblr}
+\end{table}

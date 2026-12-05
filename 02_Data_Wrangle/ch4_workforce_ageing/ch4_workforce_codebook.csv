@@ -1,0 +1,18 @@
+variable_name,institution_database,indicator_code,description,unit,retrieved_utc,present_in_panel
+geo_code,Eurostat / Master Registry,ISO-2 / Eurostat geo,2-letter country / territory code,Identifier,2026-12-05T11:39:15Z,True
+iso3_code,Master Country Registry,ISO-3166 alpha-3,3-letter country code,Identifier,2026-12-05T11:39:15Z,True
+country_name,Master Country Registry,Country Name,Standardized country name,String,2026-12-05T11:39:15Z,True
+group_category,Marco Crapanzano Classification,Policy Cohort,"Country group (Italy, EU & OECD, OECD Only)",Category,2026-12-05T11:39:15Z,True
+nace_r2,Eurostat NACE Rev. 2,NACE_R2,"Economic activity code (TOTAL, C, F, G, J, O, P, Q)",Code,2026-12-05T11:39:15Z,True
+sector_name,Eurostat NACE Rev. 2 Label,Sector Label,Human-readable NACE Rev. 2 sector name,String,2026-12-05T11:39:15Z,True
+year,Panel Time Index,2005–2024,Calendar observation year,Year,2026-12-05T11:39:15Z,True
+emp_total_ths,Eurostat LFS,"lfsa_egan2 (TOTAL, Y15-74, THS_PER)",Total employment in sector/country (ages 15–74),Thousand persons,2026-12-05T11:39:15Z,True
+emp_55_64_ths,Eurostat LFS,"lfsa_egan2 (Y55-64, THS_PER)",Older-worker employment aged 55–64 in sector/country,Thousand persons,2026-12-05T11:39:15Z,True
+emp_65plus_ths,Eurostat LFS,"lfsa_egan2 (Y_GE65, THS_PER)",Senior employment aged 65+ in sector/country,Thousand persons,2026-12-05T11:39:15Z,True
+mature_workforce_share_pct,Derived (Eurostat LFS),((emp_55_64_ths + emp_65plus_ths) / emp_total_ths) * 100,Share of sectoral/national employment aged 55 and older,Percent (%),2026-12-05T11:39:15Z,True
+senior_65plus_share_pct,Derived (Eurostat LFS),(emp_65plus_ths / emp_total_ths) * 100,Share of sectoral/national employment aged 65 and older,Percent (%),2026-12-05T11:39:15Z,True
+older_emp_rate_55_64_pct,Eurostat LFS,"lfsi_emp_a (Y55-64, TOTAL, PC_POP)",National employment rate of older workers aged 55–64,Percent (%),2026-12-05T11:39:15Z,True
+older_emp_rate_60_64_pct,Eurostat LFS,"lfsa_ergan (Y60-64, TOTAL, PC_POP)",National employment rate of late-career workers aged 60–64,Percent (%),2026-12-05T11:39:15Z,False
+training_rate_55_64_pct,Eurostat Adult Learning,"trng_lfse_01 (Y55-64, TOTAL, PC)","Participation rate in education & training (last 4 weeks), ages 55–64",Percent (%),2026-12-05T11:39:15Z,True
+training_rate_25_54_pct,Eurostat Adult Learning,"trng_lfse_01 (Y25-54, TOTAL, PC)","Participation rate in education & training (last 4 weeks), ages 25–54",Percent (%),2026-12-05T11:39:15Z,True
+older_training_gap_pp,Derived (Eurostat),training_rate_25_54_pct - training_rate_55_64_pct,Prime-age minus older-worker (55–64) training participation gap,Percentage points,2026-12-05T11:39:15Z,True
