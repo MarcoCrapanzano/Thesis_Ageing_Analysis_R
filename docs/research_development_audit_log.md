@@ -17,9 +17,9 @@ This document provides thesis supervisors and the examination commission with a 
   - `03_models/` — Econometric specifications (`fixest`) and publication visualization scripts (`ggplot2`/`ragg`).
   - `04_outputs/` — Final regression tables (`.md`, `.tex`) and 600-DPI figures (`.png`).
   - `05_scripts/` — Modular PEP 8 `snake_case` API ingestion and synthesis pipelines (with superseded iterations isolated in `past_versions/`).
-  - `docs/` & `assets/` — Commission-facing methodological documentation (`docs/working_index_3.0.md`, `docs/research_development_audit_log.md`, `docs/thesis_coding_analysis_roadmap.md`), static typography (`assets/fonts/`), and operational references (`assets/repository_commands_pipeline_reference.md`, `assets/snippet.md`).
-- **Cross-Language Specialization & Packaging:** Python (`3.14`, `.venv`, declared in `pyproject.toml` with `ruff` PEP 8 linting) executes institutional API extraction, harmonization, synthesis, and metadata provenance logging; R (`4.6.2`) executes panel econometrics and macOS CoreText-rendered publication graphics.
-- **Version Control & Provenance:** Developed under a trunk-based Git workflow (`main` with isolated `dev` and `refactor/pep8-naming` branches), with every dataset, regression table, and figure carrying row-level institutional source tracking and explicit attribution to **Marco Crapanzano**.
+  - `docs/` & `assets/` — Commission-facing methodological documentation (`docs/working_index_3.0.md`, `docs/research_development_audit_log.md`, `docs/thesis_coding_analysis_roadmap.md`, `docs/methodological_audit.md`), static typography (`assets/fonts/`), and operational references (`assets/repository_commands_pipeline_reference.md`, `assets/snippet.md`).
+- **Cross-Language Specialization & Packaging:** Python (`3.14`, `.venv` managed via `pip`, declared in `pyproject.toml` with `ruff` PEP 8 linting) executes institutional API extraction, harmonization, synthesis, and metadata provenance logging; R (`4.6.2`) executes panel econometrics and macOS CoreText-rendered publication graphics.
+- **Version Control & Provenance:** Developed under a trunk-based Git workflow (`main` synced with `origin/main`, with completed `dev` and `refactor/pep8-naming` branches merged via `--no-ff` and cleaned up, and macOS `.DS_Store` metadata permanently excluded via `.gitignore`), with every dataset, regression table, and figure carrying row-level institutional source tracking and explicit attribution to **Marco Crapanzano**.
 
 ---
 
@@ -114,3 +114,4 @@ This document provides thesis supervisors and the examination commission with a 
 | **Phases 9–14** | World Bank DECDG visual standards, `assets/fonts/` typography bundling, R/`ragg` 600-DPI migration, source-year captions, and `past_versions/` archiving | Completed |
 | **Phases 15–19** | Chapters 2, 4, 5, and 6 ingestion, econometrics, 600-DPI visualizations, Draghi–Thesis synthesis, and `fig_ch6_integrated_policy_roadmap.png` | Completed |
 | **Phases 20–21** | Chapter 2 prime-age cohort aggregation fix (`Y25-34 + Y35-44 + Y45-54`), full Chapters 2–6 end-to-end verification, PEP 8 `snake_case` refactor (`01_data_raw/`–`05_scripts/`, `docs/`), and `pyproject.toml` standardization | Completed |
+| **Phases 22–23** | Merged `refactor/pep8-naming` into `main` (`6a04191`), untracked macOS `.DS_Store` metadata (`ce59338`), synchronized `origin/main`, and authored the comprehensive commission/peer-review audit (`docs/methodological_audit.md`) | Completed |
