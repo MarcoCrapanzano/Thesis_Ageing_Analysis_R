@@ -1,0 +1,7 @@
+
+# OS & R/Python local artifacts
+.DS_Store
+.Rhistory
+__pycache__/
+*.py[cod]
+.venv/

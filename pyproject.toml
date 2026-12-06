@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thesis-ageing-analysis"
+version = "1.0.0"
+description = "Reproducible data ingestion, econometrics, and visualization pipeline for ageing populations research."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "eurostat>=1.1.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "requests>=2.31.0",
+    "wbgapi>=1.0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.6.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"05_scripts/archive/**" = ["ALL"]
