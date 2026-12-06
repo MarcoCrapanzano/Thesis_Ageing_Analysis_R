@@ -7,7 +7,7 @@
 
 ---
 
-## 1. Master Letter & Symbol Decoder (First-Year Guide)
+## 1. Master Letter & Symbol Decoder
 
 Every formula in this thesis turns raw institutional data into **rates, ratios, gaps, or panel regression specifications** so we can compare Italian regions, economic sectors, and countries consistently. Below is the complete letter-by-letter key to the mathematical notation used in this document:
 
