@@ -29,11 +29,11 @@ The repository integrates data from a wide range of international and national s
 
 The repository is organized logically to allow for clear tracing of the data flow from raw input to final conclusion.
 
-*   **`01_Data/`**: Contains all raw, downloaded, and external data files.
-*   **`02_Data_Wrangle/`**: Contains cleaned, merged, and prepared data frames used for analysis.
-*   **`03_Models/`**: Contains all R scripts and saved objects used to run statistical tests and predictive models.
-*   **`04_Outputs/`**: Contains all final visualizations (plots), statistical tables, and exported results.
-*   **`05_Scripts/`**: Contains the modular R scripts for specific analytical tasks (e.g., workforce retention, fiscal analysis).
+*   **`01_data_raw/`**: Contains all raw, downloaded, and external data files.
+*   **`02_data_processed/`**: Contains cleaned, merged, and prepared data frames used for analysis.
+*   **`03_models/`**: Contains all R scripts and saved objects used to run statistical tests and predictive models.
+*   **`04_outputs/`**: Contains all final visualizations (plots), statistical tables, and exported results.
+*   **`05_scripts/`**: Contains the modular R scripts for specific analytical tasks (e.g., workforce retention, fiscal analysis).
 
 ## Setup and Installation
 
@@ -62,11 +62,11 @@ The following packages are essential for handling the diverse data sources, cond
 
 The repository is organized logically to ensure transparency and reproducibility of the analytical workflow. All code and output should be managed within the defined folder structure:
 
-*   **`01_Data/`**: Contains all raw, downloaded, and external source files.
-*   **`02_Data_Wrangle/`**: Contains the cleaned, merged, and prepared data frames ready for statistical testing.
-*   **`03_Models/`**: Contains all R scripts and saved objects (.RData/.rda) used for statistical analysis.
-*   **`04_Outputs/`**: Contains all final visualizations (plots), statistical tables, and exported results.
-*   **`05_Scripts/`**: Contains the modular R scripts for specific analytical tasks (e.g., workforce retention, fiscal analysis).
+*   **`01_data_raw/`**: Contains all raw, downloaded, and external source files.
+*   **`02_data_processed/`**: Contains the cleaned, merged, and prepared data frames ready for statistical testing.
+*   **`03_models/`**: Contains all R scripts and saved objects (.RData/.rda) used for statistical analysis.
+*   **`04_outputs/`**: Contains all final visualizations (plots), statistical tables, and exported results.
+*   **`05_scripts/`**: Contains the modular R scripts for specific analytical tasks (e.g., workforce retention, fiscal analysis).
 
 #### **4. Execution Guide**
 
@@ -74,21 +74,21 @@ To begin the analysis:
 
 1.  **Clone the Repository:** Clone the repository to your local machine.
 2.  **Open in RStudio:** Open the main project folder within RStudio.
-3.  **Load Data:** Execute the data loading scripts within the `05_Scripts/` folder to load the data into the R workspace.
-4.  **Execute Analysis:** Run the scripts in the `05_Scripts/` folder sequentially to perform analysis on the Economic, Workforce, and Technological dimensions.
-5.  **Review Outputs:** Examine the final results in the `04_Outputs/` folder for comprehensive evidence.
+3.  **Load Data:** Execute the data loading scripts within the `05_scripts/` folder to load the data into the R workspace.
+4.  **Execute Analysis:** Run the scripts in the `05_scripts/` folder sequentially to perform analysis on the Economic, Workforce, and Technological dimensions.
+5.  **Review Outputs:** Examine the final results in the `04_outputs/` folder for comprehensive evidence.
 
 ## How to Use This Repository
 
 This repository is designed for both internal thesis review and external scholarly engagement.
 
-*   **For Thesis Review:** Review the `04_Outputs/` folder for the final visualizations and `03_Models/` for the statistical evidence.
+*   **For Thesis Review:** Review the `04_outputs/` folder for the final visualizations and `03_models/` for the statistical evidence.
 *   **For External Research:** Researchers interested in the intersection of demographics, economics, and technology can use the code to replicate the analytical process and test alternative hypotheses.
 
 ---
 
 **Next Steps:**
 
-1.  **Commit the Structure:** Create the folders (`01_Data`, `02_Data_Wrangle`, etc.) immediately.
+1.  **Commit the Structure:** Create the folders (`01_data_raw`, `02_data_processed`, etc.) immediately.
 2.  **Start the Data Pull:** Begin downloading the data identified in the previous step.
-3.  **Start the First Script:** Begin with a simple script in `05_Scripts/` to load one small data source and confirm that your environment is working correctly.
+3.  **Start the First Script:** Begin with a simple script in `05_scripts/` to load one small data source and confirm that your environment is working correctly.
