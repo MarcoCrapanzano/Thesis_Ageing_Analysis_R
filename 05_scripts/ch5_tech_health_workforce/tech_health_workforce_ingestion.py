@@ -10,6 +10,7 @@ Purpose: Ingest and harmonize cross-national indicators (2010–2024) across Ita
 """
 
 from datetime import datetime, timezone
+import logging
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -20,19 +21,19 @@ try:
 except ImportError:
     HAS_EUROSTAT = False
 
+logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
+logger = logging.getLogger(__name__)
+
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DIR_RAW = BASE_DIR / "01_data_raw" / "ch5_tech_health_workforce"
 DIR_WRANGLE = BASE_DIR / "02_data_processed" / "ch5_tech_health_workforce"
 DIR_OUTPUTS = BASE_DIR / "04_outputs" / "ch5_tech_health_workforce"
 
-for d in [DIR_RAW, DIR_WRANGLE, DIR_OUTPUTS]:
-    d.mkdir(parents=True, exist_ok=True)
-
 RETRIEVAL_TIMESTAMP = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 START_YEAR = 2010
 END_YEAR = 2024
 
-COUNTRIES = {
+COUNTRIES: dict[str, tuple[str, str, str]] = {
     "IT": ("ITA", "Italy", "Italy"),
     "DE": ("DEU", "Germany", "EU & OECD"),
     "FR": ("FRA", "France", "EU & OECD"),
@@ -53,6 +54,16 @@ COUNTRIES = {
     "UK": ("GBR", "United Kingdom", "OECD Only"),
 }
 
+EXPECTED_VALUE_COLS = [
+    "dig_skills_55_74_pct",
+    "dig_skills_25_54_pct",
+    "digital_age_gap_pp",
+    "nurses_per_100k",
+    "hospital_beds_per_100k",
+    "older_emp_rate_55_64_pct",
+    "training_rate_55_64_pct",
+]
+
 CODEBOOK_ENTRIES = [
     ("geo_code", "Eurostat / Master Registry", "ISO-2 / Eurostat geo", "2-letter country / territory code", "Identifier"),
     ("iso3_code", "Master Country Registry", "ISO-3166 alpha-3", "3-letter country code", "Identifier"),
@@ -69,30 +80,55 @@ CODEBOOK_ENTRIES = [
 ]
 
 
-def _fetch_eurostat_series(dataset_code: str, filters: dict, value_col: str, start_yr: int, end_yr: int) -> pd.DataFrame:
+def ensure_directories() -> None:
+    """Create required raw, processed, and output directories if absent."""
+    for directory in (DIR_RAW, DIR_WRANGLE, DIR_OUTPUTS):
+        directory.mkdir(parents=True, exist_ok=True)
+
+
+def _fetch_eurostat_series(
+    dataset_code: str,
+    filters: dict[str, str],
+    value_col: str,
+    start_yr: int,
+    end_yr: int,
+) -> pd.DataFrame:
+    """Fetch, filter, reshape, and aggregate a single Eurostat indicator series."""
+    empty_df = pd.DataFrame(columns=["geo_code", "year", value_col])
     if not HAS_EUROSTAT:
-        return pd.DataFrame(columns=["geo_code", "year", value_col])
+        logger.warning("Package 'eurostat' not installed; skipping fetch for %s.", value_col)
+        return empty_df
+
     try:
-        df = eurostat.get_data_df(dataset_code, flags=False)
-        if df is None or df.empty:
-            return pd.DataFrame(columns=["geo_code", "year", value_col])
+        raw_df = eurostat.get_data_df(dataset_code, flags=False)
+        if raw_df is None or raw_df.empty:
+            logger.warning("Empty response for dataset %s (%s).", dataset_code, value_col)
+            return empty_df
 
-        geo_col = [c for c in df.columns if "geo" in c.lower()][0]
-        filtered = df[df[geo_col].astype(str).str.strip().isin(COUNTRIES.keys())].copy()
+        geo_cols = [c for c in raw_df.columns if "geo" in c.lower()]
+        if not geo_cols:
+            logger.warning("No geo column found in %s for %s.", dataset_code, value_col)
+            return empty_df
+        geo_col = geo_cols[0]
 
+        filtered = raw_df[raw_df[geo_col].astype(str).str.strip().isin(COUNTRIES.keys())].copy()
         for col, val in filters.items():
             if col not in filtered.columns:
-                print(f"Warning: column '{col}' missing in {dataset_code} for {value_col}")
-                return pd.DataFrame(columns=["geo_code", "year", value_col])
+                logger.warning("Filter column '%s' missing in %s for %s.", col, dataset_code, value_col)
+                return empty_df
             filtered = filtered[filtered[col].astype(str).str.strip() == str(val)]
 
         if filtered.empty:
-            print(f"Warning: 0 rows matched filters {filters} in {dataset_code} for {value_col}")
-            return pd.DataFrame(columns=["geo_code", "year", value_col])
+            logger.warning("Zero rows matched filters %s in %s for %s.", filters, dataset_code, value_col)
+            return empty_df
 
-        year_cols = [c for c in filtered.columns if str(c).strip().isdigit() and start_yr <= int(str(c).strip()) <= end_yr]
+        year_cols = [
+            c for c in filtered.columns
+            if str(c).strip().isdigit() and start_yr <= int(str(c).strip()) <= end_yr
+        ]
         if not year_cols:
-            return pd.DataFrame(columns=["geo_code", "year", value_col])
+            logger.warning("No matching year columns in %d–%d for %s.", start_yr, end_yr, value_col)
+            return empty_df
 
         long_df = filtered.melt(
             id_vars=[geo_col],
@@ -110,58 +146,61 @@ def _fetch_eurostat_series(dataset_code: str, filters: dict, value_col: str, sta
             .groupby(["geo_code", "year"], as_index=False)[value_col]
             .mean()
         )
-        print(f"  -> {value_col}: {len(out)} country-year observations")
+        logger.info("Fetched %s: %d country-year observations.", value_col, len(out))
         return out
     except Exception as exc:
-        print(f"Warning: Eurostat fetch failed for {dataset_code} ({value_col}): {exc}")
-        return pd.DataFrame(columns=["geo_code", "year", value_col])
+        logger.warning("Eurostat fetch failed for %s (%s): %s", dataset_code, value_col, exc)
+        return empty_df
 
 
 def build_ch5_panel(start_yr: int = START_YEAR, end_yr: int = END_YEAR) -> pd.DataFrame:
-    print("Ingesting Chapter 5 technological skills & healthcare workforce data...")
+    """Construct the balanced country-year scaffold and merge Chapter 5 series."""
+    logger.info("Building Chapter 5 technological skills & healthcare workforce panel...")
 
-    df_dig_55 = _fetch_eurostat_series(
-        "isoc_sk_dskl_i21",
-        {"ind_type": "Y55_74", "indic_is": "I_DSK2_BAB", "unit": "PC_IND"},
-        "dig_skills_55_74_pct",
-        start_yr,
-        end_yr,
-    )
-    df_dig_25 = _fetch_eurostat_series(
-        "isoc_sk_dskl_i21",
-        {"ind_type": "Y25_54", "indic_is": "I_DSK2_BAB", "unit": "PC_IND"},
-        "dig_skills_25_54_pct",
-        start_yr,
-        end_yr,
-    )
-    df_nurs = _fetch_eurostat_series(
-        "hlth_rs_prsns",
-        {"unit": "P_HTHAB"},
-        "nurses_per_100k",
-        start_yr,
-        end_yr,
-    )
-    df_beds = _fetch_eurostat_series(
-        "hlth_rs_bdsrg",
-        {"unit": "P_HTHAB", "facility": "HBEDT"},
-        "hospital_beds_per_100k",
-        start_yr,
-        end_yr,
-    )
-    df_emp_55 = _fetch_eurostat_series(
-        "lfsi_emp_a",
-        {"sex": "T", "age": "Y55-64", "unit": "PC_POP"},
-        "older_emp_rate_55_64_pct",
-        start_yr,
-        end_yr,
-    )
-    df_trng_55 = _fetch_eurostat_series(
-        "trng_lfse_01",
-        {"sex": "T", "age": "Y55-64", "unit": "PC"},
-        "training_rate_55_64_pct",
-        start_yr,
-        end_yr,
-    )
+    series_frames = [
+        _fetch_eurostat_series(
+            "isoc_sk_dskl_i21",
+            {"ind_type": "Y55_74", "indic_is": "I_DSK2_BAB", "unit": "PC_IND"},
+            "dig_skills_55_74_pct",
+            start_yr,
+            end_yr,
+        ),
+        _fetch_eurostat_series(
+            "isoc_sk_dskl_i21",
+            {"ind_type": "Y25_54", "indic_is": "I_DSK2_BAB", "unit": "PC_IND"},
+            "dig_skills_25_54_pct",
+            start_yr,
+            end_yr,
+        ),
+        _fetch_eurostat_series(
+            "hlth_rs_prsns",
+            {"unit": "P_HTHAB"},
+            "nurses_per_100k",
+            start_yr,
+            end_yr,
+        ),
+        _fetch_eurostat_series(
+            "hlth_rs_bdsrg",
+            {"unit": "P_HTHAB", "facility": "HBEDT"},
+            "hospital_beds_per_100k",
+            start_yr,
+            end_yr,
+        ),
+        _fetch_eurostat_series(
+            "lfsi_emp_a",
+            {"sex": "T", "age": "Y55-64", "unit": "PC_POP"},
+            "older_emp_rate_55_64_pct",
+            start_yr,
+            end_yr,
+        ),
+        _fetch_eurostat_series(
+            "trng_lfse_01",
+            {"sex": "T", "age": "Y55-64", "unit": "PC"},
+            "training_rate_55_64_pct",
+            start_yr,
+            end_yr,
+        ),
+    ]
 
     countries_df = pd.DataFrame([
         {"geo_code": k, "iso3_code": v[0], "country_name": v[1], "group_category": v[2]}
@@ -170,26 +209,27 @@ def build_ch5_panel(start_yr: int = START_YEAR, end_yr: int = END_YEAR) -> pd.Da
     years_df = pd.DataFrame({"year": range(start_yr, end_yr + 1)})
     scaffold = countries_df.assign(_k=1).merge(years_df.assign(_k=1), on="_k").drop(columns=["_k"])
 
-    for sub in [df_dig_55, df_dig_25, df_nurs, df_beds, df_emp_55, df_trng_55]:
+    for sub in series_frames:
         if not sub.empty:
             scaffold = pd.merge(scaffold, sub, on=["geo_code", "year"], how="left")
 
-    for col in ["dig_skills_55_74_pct", "dig_skills_25_54_pct"]:
+    for col in EXPECTED_VALUE_COLS:
         if col not in scaffold.columns:
             scaffold[col] = np.nan
 
     scaffold["digital_age_gap_pp"] = scaffold["dig_skills_25_54_pct"] - scaffold["dig_skills_55_74_pct"]
-
     return scaffold.sort_values(["geo_code", "year"]).reset_index(drop=True)
 
 
-def export_ch5_artifacts(df: pd.DataFrame):
+def export_ch5_artifacts(df: pd.DataFrame) -> None:
+    """Write raw, processed, codebook, and latest cross-section files."""
+    ensure_directories()
     df.to_csv(DIR_RAW / "ch5_tech_health_raw.csv", index=False)
     df.to_csv(DIR_WRANGLE / "ch5_tech_health_panel.csv", index=False)
 
     cb_df = pd.DataFrame(
         CODEBOOK_ENTRIES,
-        columns=["variable_name", "institution_database", "indicator_code", "description", "unit"]
+        columns=["variable_name", "institution_database", "indicator_code", "description", "unit"],
     )
     cb_df["retrieved_utc"] = RETRIEVAL_TIMESTAMP
     cb_df["present_in_panel"] = cb_df["variable_name"].isin(df.columns)
@@ -204,11 +244,11 @@ def export_ch5_artifacts(df: pd.DataFrame):
         "- **Coverage:** Italy, EU-27/EEA & OECD Comparators, 2010–2024",
         "",
         "| Variable Name | Institution / Database | Exact Indicator Code | Description | Unit |",
-        "| :--- | :--- | :--- | :--- | :--- |"
+        "| :--- | :--- | :--- | :--- | :--- |",
     ]
-    for _, r in cb_df.iterrows():
+    for _, row in cb_df.iterrows():
         md_lines.append(
-            f"| `{r['variable_name']}` | {r['institution_database']} | `{r['indicator_code']}` | {r['description']} | {r['unit']} |"
+            f"| `{row['variable_name']}` | {row['institution_database']} | `{row['indicator_code']}` | {row['description']} | {row['unit']} |"
         )
     (DIR_WRANGLE / "ch5_tech_health_codebook.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 
@@ -226,4 +266,7 @@ if __name__ == "__main__":
     export_ch5_artifacts(panel_df)
     reloaded = pd.read_csv(DIR_WRANGLE / "ch5_tech_health_panel.csv")
     check = reloaded[reloaded["geo_code"].isin(["IT", "CH"]) & reloaded["year"].isin([2021, 2023])]
-    print(check[["geo_code", "year", "dig_skills_55_74_pct", "dig_skills_25_54_pct", "digital_age_gap_pp"]].to_string(index=False))
+    print(
+        check[["geo_code", "year", "dig_skills_55_74_pct", "dig_skills_25_54_pct", "digital_age_gap_pp"]]
+        .to_string(index=False)
+    )

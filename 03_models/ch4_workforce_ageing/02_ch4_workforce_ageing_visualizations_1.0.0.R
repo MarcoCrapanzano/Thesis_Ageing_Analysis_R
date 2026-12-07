@@ -4,10 +4,10 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-for (pkg in c("dplyr", "readr", "tidyr")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
+required_pkgs <- c("dplyr", "readr", "tidyr")
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
 
 library(dplyr)
@@ -19,9 +19,11 @@ FONT_FAMILY <- register_project_fonts_r(getwd())
 
 DIR_WRANGLE <- "02_data_processed/ch4_workforce_ageing"
 DIR_OUTPUTS <- "04_outputs/ch4_workforce_ageing"
+panel_path  <- file.path(DIR_WRANGLE, "ch4_workforce_panel.csv")
+stopifnot("Chapter 4 panel CSV not found." = file.exists(panel_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
-panel <- read_csv(file.path(DIR_WRANGLE, "ch4_workforce_panel.csv"), show_col_types = FALSE)
+panel <- read_csv(panel_path, show_col_types = FALSE)
 
 GROUP_COLORS <- c(
   "Italy"     = WB_COLORS$italy,
@@ -30,7 +32,7 @@ GROUP_COLORS <- c(
 )
 
 latest_df <- panel %>%
-  filter(year >= 2021, year <= 2024) %>%
+  dplyr::filter(year >= 2021, year <= 2024) %>%
   arrange(geo_code, nace_r2, year) %>%
   group_by(geo_code, nace_r2) %>%
   summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop")
@@ -39,7 +41,7 @@ latest_df <- panel %>%
 # FIGURE 4.1: ITALY SECTORAL MATURE WORKFORCE SHARE (55+) — BASELINE VS LATEST
 # ==============================================================================
 it_sec <- panel %>%
-  filter(geo_code == "IT", nace_r2 != "TOTAL") %>%
+  dplyr::filter(geo_code == "IT", nace_r2 != "TOTAL") %>%
   drop_na(mature_workforce_share_pct)
 
 yr_s41 <- wb_year_span(it_sec, "mature_workforce_share_pct", 2005, 2024)
@@ -47,8 +49,8 @@ yr_a41 <- min(it_sec$year)
 yr_b41 <- max(it_sec$year)
 
 it_comp <- it_sec %>%
-  filter(year %in% c(yr_a41, yr_b41)) %>%
-  select(sector_name, year, mature_workforce_share_pct) %>%
+  dplyr::filter(year %in% c(yr_a41, yr_b41)) %>%
+  dplyr::select(sector_name, year, mature_workforce_share_pct) %>%
   pivot_wider(names_from = year, values_from = mature_workforce_share_pct, names_prefix = "yr_") %>%
   rename(v_start = paste0("yr_", yr_a41), v_end = paste0("yr_", yr_b41)) %>%
   drop_na(v_start, v_end) %>%
@@ -59,7 +61,7 @@ it_comp <- it_sec %>%
   )
 
 it_pts <- it_comp %>%
-  select(sector_label, v_start, v_end) %>%
+  dplyr::select(sector_label, v_start, v_end) %>%
   pivot_longer(cols = c(v_start, v_end), names_to = "period", values_to = "share_val") %>%
   mutate(
     period_label = ifelse(
@@ -104,7 +106,7 @@ save_wb_plot(p4_1, file.path(DIR_OUTPUTS, "fig_ch4_sectoral_mature_share_italy.p
 # FIGURE 4.2: CROSS-COUNTRY OLDER-WORKER EMPLOYMENT RATE (55–64)
 # ==============================================================================
 cc_55_64 <- latest_df %>%
-  filter(nace_r2 == "TOTAL") %>%
+  dplyr::filter(nace_r2 == "TOTAL") %>%
   drop_na(older_emp_rate_55_64_pct) %>%
   arrange(older_emp_rate_55_64_pct) %>%
   mutate(
@@ -113,7 +115,7 @@ cc_55_64 <- latest_df %>%
     val_label      = sprintf("%.1f%%", older_emp_rate_55_64_pct)
   )
 
-yr_s42 <- wb_year_span(panel %>% filter(nace_r2 == "TOTAL"), "older_emp_rate_55_64_pct", 2021, 2024)
+yr_s42 <- wb_year_span(panel %>% dplyr::filter(nace_r2 == "TOTAL"), "older_emp_rate_55_64_pct", 2021, 2024)
 
 p4_2 <- ggplot(cc_55_64, aes(x = older_emp_rate_55_64_pct, y = country_label, fill = group_category)) +
   geom_col(width = 0.68, alpha = 0.92) +
@@ -139,7 +141,7 @@ save_wb_plot(p4_2, file.path(DIR_OUTPUTS, "fig_ch4_cross_country_older_emp_55_64
 # FIGURE 4.3: PRE-RETIREMENT (55–64) VS. SENIOR (65+) SHARE ACROSS COUNTRIES
 # ==============================================================================
 cc_mat <- latest_df %>%
-  filter(nace_r2 == "TOTAL") %>%
+  dplyr::filter(nace_r2 == "TOTAL") %>%
   drop_na(mature_workforce_share_pct, senior_65plus_share_pct) %>%
   mutate(share_55_64 = pmax(mature_workforce_share_pct - senior_65plus_share_pct, 0)) %>%
   arrange(mature_workforce_share_pct) %>%
@@ -149,7 +151,7 @@ cc_mat <- latest_df %>%
   )
 
 mat_pts <- cc_mat %>%
-  select(country_label, senior_65plus_share_pct, mature_workforce_share_pct) %>%
+  dplyr::select(country_label, senior_65plus_share_pct, mature_workforce_share_pct) %>%
   pivot_longer(
     cols = c(senior_65plus_share_pct, mature_workforce_share_pct),
     names_to = "tier",
@@ -159,7 +161,7 @@ mat_pts <- cc_mat %>%
     tier_label = ifelse(tier == "senior_65plus_share_pct", "Ages 65+ Share", "All Ages 55+ Share")
   )
 
-yr_s43 <- wb_year_span(panel %>% filter(nace_r2 == "TOTAL"), "mature_workforce_share_pct", 2021, 2024)
+yr_s43 <- wb_year_span(panel %>% dplyr::filter(nace_r2 == "TOTAL"), "mature_workforce_share_pct", 2021, 2024)
 
 p4_3 <- ggplot(cc_mat) +
   geom_segment(
@@ -193,11 +195,11 @@ save_wb_plot(p4_3, file.path(DIR_OUTPUTS, "fig_ch4_cohort_exit_stepdown_60_64.pn
 # FIGURE 4.4: OLDER-WORKER TRAINING PARTICIPATION VS. EMPLOYMENT RATE (55–64)
 # ==============================================================================
 sub_tr <- latest_df %>%
-  filter(nace_r2 == "TOTAL") %>%
+  dplyr::filter(nace_r2 == "TOTAL") %>%
   drop_na(older_emp_rate_55_64_pct, training_rate_55_64_pct) %>%
   mutate(group_category = factor(group_category, levels = c("Italy", "EU & OECD", "OECD Only")))
 
-yr_s44 <- wb_year_span(panel %>% filter(nace_r2 == "TOTAL"), "training_rate_55_64_pct", 2021, 2024)
+yr_s44 <- wb_year_span(panel %>% dplyr::filter(nace_r2 == "TOTAL"), "training_rate_55_64_pct", 2021, 2024)
 
 p4_4 <- ggplot(sub_tr, aes(x = older_emp_rate_55_64_pct, y = training_rate_55_64_pct)) +
   geom_point(

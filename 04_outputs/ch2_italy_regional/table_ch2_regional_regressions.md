@@ -36,8 +36,8 @@
 +====================================================+====================+==============================+=====================+==========================+
 | Standard errors clustered by Italian region (20 NUTS-2 / ISTAT units) in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.                             |
 +====================================================+====================+==============================+=====================+==========================+
-| Sample: All 20 Italian regions (ISTAT 01–20; Trentino-Alto Adige aggregated across Bolzano and Trento), annual panel 2002–2023. All models include      |
-| Region and Year fixed effects.                                                                                                                          |
+| Sample: All 20 Italian regions (ISTAT 01–20; Trentino-Alto Adige aggregated across Bolzano and Trento), annual panel 2002–2023 (N = 380 in Model 4 due  |
+| to hospital bed availability). All models include Region and Year fixed effects and capture within-region conditional associations.                     |
 +====================================================+====================+==============================+=====================+==========================+
 | Sources: Marco Crapanzano's elaboration on ISTAT and Eurostat Regional Statistics (demo_r_pjanind2, demo_r_mlifexp, lfst_r_lfe2emprt, nama_10r_2gdp,    |
 | hlth_rs_bdsrg).                                                                                                                                         |

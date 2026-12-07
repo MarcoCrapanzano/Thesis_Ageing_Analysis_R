@@ -15,9 +15,9 @@ This document provides thesis supervisors and the examination commission with a 
   - `01_data_raw/` — Immutable raw snapshots retrieved directly from institutional APIs (never modified in place).
   - `02_data_processed/` — Cleaned, harmonized analytical panels accompanied by machine-readable variable codebooks.
   - `03_models/` — Econometric specifications (`fixest`) and publication visualization scripts (`ggplot2`/`ragg`).
-  - `04_outputs/` — Final regression tables (`.md`, `.tex`) and 600-DPI figures (`.png`).
+  - `04_outputs/` — Final regression/synthesis tables (`.md`, `.tex`, `.csv`) and 600-DPI figures (`.png`).
   - `05_scripts/` — Modular PEP 8 `snake_case` API ingestion and synthesis pipelines (with superseded iterations isolated in `past_versions/`).
-  - `docs/` & `assets/` — Commission-facing methodological documentation (`docs/working_index_3.0.md`, `docs/research_development_audit_log.md`, `docs/thesis_coding_analysis_roadmap.md`, `docs/methodological_audit.md`), static typography (`assets/fonts/`), and operational references (`assets/repository_commands_pipeline_reference.md`, `assets/snippet.md`).
+  - `docs/` & `assets/` — Commission-facing methodological documentation (`docs/working_index_3.0.md`, `docs/research_development_audit_log.md`, `docs/thesis_coding_analysis_roadmap.md`, `docs/methodological_audit.md`, and `docs/empirical_findings/`), static typography (`assets/fonts/`), and operational references (`assets/repository_commands_pipeline_reference.md`, `assets/snippet.md`).
 - **Cross-Language Specialization & Packaging:** Python (`3.14`, `.venv` managed via `pip`, declared in `pyproject.toml` with `ruff` PEP 8 linting) executes institutional API extraction, harmonization, synthesis, and metadata provenance logging; R (`4.6.2`) executes panel econometrics and macOS CoreText-rendered publication graphics.
 - **Version Control & Provenance:** Developed under a trunk-based Git workflow (`main` synced with `origin/main`, with completed `dev` and `refactor/pep8-naming` branches merged via `--no-ff` and cleaned up, and macOS `.DS_Store` metadata permanently excluded via `.gitignore`), with every dataset, regression table, and figure carrying row-level institutional source tracking and explicit attribution to **Marco Crapanzano**.
 
@@ -26,8 +26,8 @@ This document provides thesis supervisors and the examination commission with a 
 ## 2. Chapter 2 Audit: Italy Regional Micro-Perspective & Workforce Ageing
 
 ### 2.1 Regional Panel & Cohort Workforce Expansion
-- **Active Ingestion Pipeline:** `05_scripts/ch2_italy_regional/italy_regional_ingestion.py` (archived `1.0.0.py` to `past_versions/`; implements in-memory Eurostat dataset caching `_EUROSTAT_CACHE` and aggregates `Y25-34 + Y35-44 + Y45-54` to construct `lf_25_54_ths`, `lf_total_15plus_ths`, and `mature_workforce_share_55plus_pct` across `460` region-year rows).
-- **Regional Econometrics:** `03_models/ch2_italy_regional/01_ch2_italy_regional_econometrics_1.0.0.R` (`istat_code` + `year` two-way fixed effects with region-clustered standard errors across Italy's 20 regions, `2002–2023`, exporting `table_ch2_regional_regressions.md` and `.tex`).
+- **Active Ingestion Pipeline:** `05_scripts/ch2_italy_regional/italy_regional_ingestion.py` (archived `1.0.0.py` to `past_versions/`; implements in-memory Eurostat dataset caching `_EUROSTAT_CACHE` and aggregates `Y25-34 + Y35-44 + Y45-54` to construct `lf_25_54_ths`, `lf_total_15plus_ths`, and `mature_workforce_share_55plus_pct` across `2002–2024`, with `2002–2023` econometric panels).
+- **Regional Econometrics:** `03_models/ch2_italy_regional/01_ch2_italy_regional_econometrics_1.0.0.R` (`istat_code` + `year` two-way fixed effects with region-clustered standard errors across Italy's 20 regions, `2002–2023`, $N = 434$ in Models 1–3 and $N = 380$ in Model 4, exporting `table_ch2_regional_regressions.md` and `.tex`).
 - **Regional & Workforce Visualizations (`04_outputs/ch2_italy_regional/`, 600-DPI PNG via `wb_style_theme.R` and `ragg`):**
   - Baseline regional suite (`02_ch2_italy_regional_visualizations_1.0.0.R`): `fig_ch2_italy_regional_old_age_index.png`, `fig_ch2_italy_regional_emp_vs_dependency.png`, `fig_ch2_italy_macro_area_trajectories.png`, `fig_ch2_italy_hospital_beds_vs_ageing.png`.
   - Workforce ageing suite (`03_ch2_italy_workforce_ageing_viz_1.0.0.R`): `fig_ch2_italy_mature_workforce_trajectory.png`, `fig_ch2_italy_workforce_replacement_ratio.png`, `fig_ch2_italy_older_worker_gender_gap.png`, `fig_ch2_italy_upskilling_vs_mature_workforce.png`, incorporating regional cohort labor-force headcounts (`lf_15_24_ths`, `lf_25_54_ths`, `lf_55_64_ths`, `lf_15_64_ths`), `mature_workforce_share_55plus_pct`, `workforce_replacement_ratio`, gender gaps in `55–64` employment, and adult lifelong learning (`lifelong_learning_25_64_pct`).
@@ -38,7 +38,7 @@ This document provides thesis supervisors and the examination commission with a 
 
 ### 3.1 Data Ingestion, Harmonization & Provenance
 - **Active Pipeline:** `05_scripts/ch3_eu_oecd/eu_oecd_macro_ingestion.py` (archived `1.0.0..py`–`1.0.4.py` to `past_versions/`)
-- **Master Panel Output:** `02_data_processed/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv` (`43` EU-27 and OECD-38 economies, `2000–2024`, `32` variables)
+- **Master Panel Output:** `02_data_processed/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv` (`43` EU-27 and OECD-38 economies, `2000–2024` ingestion window / `2000–2023` econometric window, `32` variables)
 - **Variable Registry:** `02_data_processed/ch3_eu_oecd/ch3_eu_oecd_codebook.csv` & `ch3_eu_oecd_codebook.md` (mapping every variable to exact institutional codes, units, and UTC retrieval timestamps)
 
 | Analytical Domain | Institutional Source | Exact Indicator Codes | Harmonization & Derived Metrics |
@@ -54,12 +54,12 @@ This document provides thesis supervisors and the examination commission with a 
 ### 3.2 Econometric Specifications & Key Empirical Findings
 - **Active Model Script:** `03_models/ch3_eu_oecd/02_ch3_eu_oecd_panel_econometrics_1.0.3.R`
 - **Regression Outputs:** `04_outputs/ch3_eu_oecd/table_ch3_panel_regressions.md` & `table_ch3_panel_regressions.tex`
-- **Estimator:** Two-way fixed effects (`iso3` country + `year` FE) via `fixest::feols` with standard errors clustered at the country level.
+- **Estimator:** Two-way fixed effects (`iso3` country + `year` FE) via `fixest::feols` with standard errors clustered at the country level (`2000–2023`).
 
 | Specification | Dependent Variable | Sample & Fit | Key Findings & Thesis Interpretation |
 | :--- | :--- | :--- | :--- |
-| **Models 1–3** *(Growth Channel)* | $\ln(\text{GDP per capita}_{\text{PPP}})$ | EU-27 & OECD ($N = 946$, $R^2_{\text{Within}} = 0.383$); EU-27 ($N = 428$) | Chronological old-age dependency (`0.001`) exerts no direct drag on output once health quality is controlled for. Instead, **premature chronic NCD mortality (`-0.029**`, $SE = 0.014$)** and infant mortality (`-0.035***`) drive within-country output losses (~2.9% higher GDP per capita per 1 pp reduction in premature NCD mortality). EU-SILC self-reported morbidity (`0.001`) is statistically indistinguishable from zero, highlighting cross-national reporting heterogeneity. |
-| **Models 4–5** *(Fiscal Channel)* | General Government Gross Debt (% GDP) | EU-27 & OECD ($N = 978$, $R^2 = 0.891$; $N = 892$, $R^2 = 0.897$) | A 1 pp rise in old-age dependency increases Debt-to-GDP by **`+2.690***` pp** ($SE = 0.909$), partially offset by real GDP per capita growth (`-0.478*` to `-0.681**`). Premature NCD mortality (`30–70`) adds strong fiscal pressure (`+5.079***`), while its negative interaction with dependency (`-0.141*`) reflects a **mortality selection effect**. |
+| **Models 1–3** *(Growth Channel)* | $\ln(\text{GDP per capita}_{\text{PPP}})$ | EU-27 & OECD ($N = 1,032$ in Model 1; $N = 946$ in Model 2, $R^2_{\text{Within}} = 0.383$); EU-27 ($N = 428$ in Model 3) | Chronological old-age dependency (`0.001` in Model 2) exerts no statistically significant direct slope on output once health capital is controlled for. Instead, **premature chronic NCD mortality (`-0.029**`, $SE = 0.014$)** and infant mortality (`-0.035***`, $SE = 0.006$) associate with lower output per capita. EU-SILC self-reported morbidity (`0.001`, $R^2_{\text{Within}} = 0.037$) is statistically null. |
+| **Models 4–5** *(Fiscal Channel)* | General Government Gross Debt (% GDP) | EU-27 & OECD ($N = 978$, $R^2 = 0.891$, $R^2_{\text{Within}} = 0.084$; $N = 892$, $R^2 = 0.897$, $R^2_{\text{Within}} = 0.126$) | Higher old-age dependency associates with higher Debt-to-GDP (**`+2.690***` pp**, $SE = 0.909$ in Model 4; **`+4.073***` pp**, $SE = 1.032$ in Model 5), partially offset by real GDP per capita growth (`-0.478*` and `-0.681**`). Premature NCD mortality (`30–70`) enters with `+5.079***` ($SE = 1.844$) alongside a `-0.141*` ($SE = 0.075$) interaction term. |
 
 ---
 
@@ -71,17 +71,17 @@ This document provides thesis supervisors and the examination commission with a 
 
 | Figure Artifact (`04_outputs/ch3_eu_oecd/`) | Chart Type & Analytical Scope |
 | :--- | :--- |
-| `fig_ch3_dependency_vs_debt.png` | Cross-sectional bubble scatter (`2020–2023`, 20 major benchmark economies) relating total age dependency, sovereign debt-to-GDP, and 65+ population share. |
+| `fig_ch3_dependency_vs_debt.png` | Cross-sectional bubble scatter (`2020–2023`, major EU & OECD economies) relating total age dependency, sovereign debt-to-GDP, and 65+ population share. |
 | `fig_ch3_old_age_dependency_trajectory.png` | Standalone longitudinal trajectory (`2000–2023`) benchmarking Italy (`ITA`) against G7 peers (`JPN`, `DEU`, `FRA`, `USA`) and the `EU-27 Average`. |
 | `fig_ch3_sovereign_debt_trajectory.png` | Standalone longitudinal trajectory (`2000–2023`) tracking general government gross debt (% GDP) across Italy, G7 peers, and the `EU-27 Average`. |
 | `fig_ch3_le_vs_hale_gap.png` | Ranked dumbbell chart comparing Total Life Expectancy (`LE`) and Healthy Life Expectancy (`HALE`) with morbidity gap annotations (`+XX.Xy`) across all 43 economies. |
-| `fig_ch3_ncd_vs_healthy_share.png` | Cross-sectional scatter (`20 major economies`) linking premature chronic NCD mortality (`ages 30–70`) to healthy longevity share (`HALE / LE %`). |
+| `fig_ch3_ncd_vs_healthy_share.png` | Cross-sectional scatter (`2020–2023`, major economies) linking premature chronic NCD mortality (`ages 30–70`) to healthy longevity share (`HALE / LE %`). |
 
 ---
 
 ## 4. Chapter 4 Audit: Sectoral & Cross-National Workforce Ageing
 
-- **Ingestion Pipeline:** `05_scripts/ch4_workforce_ageing/workforce_ageing_ingestion.py` (`2005–2024` across Italy, EU-27/EEA, and OECD comparators using Eurostat LFS `lfsa_egan2`, `lfsi_emp_a`, and adult learning `trng_lfse_01` across NACE Rev. 2 sectors `TOTAL`, `C`, `F`, `G`, `J`, `O`, `P`, `Q`, exporting `3,200` rows to `02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv`).
+- **Ingestion Pipeline:** `05_scripts/ch4_workforce_ageing/workforce_ageing_ingestion.py` (`2005–2024` across Italy, EU-27/EEA, and OECD comparators using Eurostat LFS `lfsa_egan2`, `lfsi_emp_a`, and adult learning `trng_lfse_01` across NACE Rev. 2 sectors `TOTAL`, `C`, `F`, `G`, `J`, `O`, `P`, `Q`, exporting `ch4_workforce_panel.csv`).
 - **Econometric Models:** `03_models/ch4_workforce_ageing/01_ch4_workforce_ageing_econometrics_1.0.0.R` (fixed-effects specifications with country-clustered standard errors exporting `table_ch4_workforce_regressions.md` and `.tex`).
 - **600-DPI Visualizations (`03_models/ch4_workforce_ageing/02_ch4_workforce_ageing_visualizations_1.0.0.R`):** `fig_ch4_sectoral_mature_share_italy.png`, `fig_ch4_cross_country_older_emp_55_64.png`, `fig_ch4_cohort_exit_stepdown_60_64.png`, and `fig_ch4_older_worker_training_gap.png`.
 
@@ -91,7 +91,7 @@ This document provides thesis supervisors and the examination commission with a 
 
 - **Ingestion Pipeline:** `05_scripts/ch5_tech_health_workforce/tech_health_workforce_ingestion.py` (`2010–2024` across Italy, EU-27/EEA, and OECD comparators covering Eurostat `isoc_sk_dskl_i21` disaggregated explicitly via `ind_type` `Y55_74` vs. `Y25_54` with `indic_is = I_DSK2_BAB` and `unit = PC_IND`, alongside `hlth_rs_prsns`, `hlth_rs_bdsrg`, `lfsi_emp_a`, and `trng_lfse_01`). Filtering on exact `ind_type` codes resolved an earlier duplicate-value aggregation defect where both age cohorts had averaged identical rows, restoring distinct cohort percentages and percentage-point age gaps (`digital_age_gap_pp`).
 - **Econometric Models:** `03_models/ch5_tech_health_workforce/01_ch5_tech_health_workforce_econometrics_1.0.0.R` (two-way country and year fixed-effects regressions with country-clustered standard errors exporting `table_ch5_tech_health_regressions.md` and `.tex`).
-- **600-DPI Visualizations (`03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0.R`):** `fig_ch5_older_worker_digital_skills.png`, `fig_ch5_digital_skills_age_gap.png`, `fig_ch5_practicing_physicians_per_100k.png`, and `fig_ch5_older_workforce_vs_digital_skills.png`.
+- **600-DPI Visualizations (`03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0.R`):** `fig_ch5_older_worker_digital_skills.png`, `fig_ch5_digital_skills_age_gap.png`, `fig_ch5_practicing_nurses_per_100k.png`, and `fig_ch5_older_workforce_vs_digital_skills.png`.
 
 ---
 
@@ -115,3 +115,6 @@ This document provides thesis supervisors and the examination commission with a 
 | **Phases 15–19** | Chapters 2, 4, 5, and 6 ingestion, econometrics, 600-DPI visualizations, Draghi–Thesis synthesis, and `fig_ch6_integrated_policy_roadmap.png` | Completed |
 | **Phases 20–21** | Chapter 2 prime-age cohort aggregation fix (`Y25-34 + Y35-44 + Y45-54`), full Chapters 2–6 end-to-end verification, PEP 8 `snake_case` refactor (`01_data_raw/`–`05_scripts/`, `docs/`), and `pyproject.toml` standardization | Completed |
 | **Phases 22–23** | Merged `refactor/pep8-naming` into `main` (`6a04191`), untracked macOS `.DS_Store` metadata (`ce59338`), synchronized `origin/main`, and authored the comprehensive commission/peer-review audit (`docs/methodological_audit.md`) | Completed |
+| **Phases 24–25** | Re-ran clean end-to-end ingestion, econometrics, and 600-DPI figure rendering across Chapters 2–6 and aligned all chapter empirical findings and manuscript/defense documents (`docs/empirical_findings/`, `docs/*.md`) with verified outputs | Completed |
+```[cite: 49]
+

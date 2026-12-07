@@ -44,7 +44,10 @@
 +===============================================+======================+=========================+============================+====================+==========================+
 | Standard errors clustered by country (ISO3) in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.                                                                           |
 +===============================================+======================+=========================+============================+====================+==========================+
-| Sample: EU-27 and OECD-38 economies (43 countries), annual panel 2000-2023. All specifications include Country (ISO3) and Year fixed effects.                               |
+| Sample: EU-27 and OECD-38 economies (43 countries), annual panel 2000-2023. All specifications include Country (ISO3) and Year fixed effects; estimates represent           |
+| within-country conditional associations.                                                                                                                                    |
++===============================================+======================+=========================+============================+====================+==========================+
+| In Model (5), constitutive terms apply at zero on the interacted variable; evaluate marginal effects across observed sample values rather than extrapolating to zero.       |
 +===============================================+======================+=========================+============================+====================+==========================+
 | Sources: Marco Crapanzano's elaboration on World Bank World Development Indicators (WDI: NY.GDP.PCAP.PP.KD, SP.POP.TOTL, SP.POP.DPND.OL, SH.DYN.NCOM.ZS, SP.DYN.IMRT.IN,    |
 | GC.DOD.TOTL.GD.ZS), IMF World Economic Outlook (WEO: GGXWDG_NGDP General Government Gross Debt % GDP), Eurostat EU-SILC (hlth_silc_04), and WHO Global Health Observatory   |

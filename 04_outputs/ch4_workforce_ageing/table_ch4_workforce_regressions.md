@@ -38,7 +38,11 @@
 +========================================+======================+=======================+=====================+======================+
 | Standard errors clustered by country in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.                                         |
 +========================================+======================+=======================+=====================+======================+
-| Sample: Italy, EU-27/EEA, and OECD comparators across NACE Rev. 2 sectors (C, F, G, J, O, P, Q), 2005–2024.                        |
+| Models (1), (2), and (4) estimate on NACE Rev. 2 sector panels (C, F, G, J, O, P, Q) with country-sector and year FE; Model (3)    |
+| estimates on the national TOTAL panel with country and year FE (2005–2024).                                                        |
++========================================+======================+=======================+=====================+======================+
+| Estimates reflect within-unit conditional associations; in Model (3), mature workforce share (55+) overlaps compositionally with   |
+| older-worker employment (55–64).                                                                                                   |
 +========================================+======================+=======================+=====================+======================+
 | Sources: Marco Crapanzano's elaboration on Eurostat LFS and Adult Learning statistics (lfsa_egan2, lfsi_emp_a, trng_lfse_01).      |
 +========================================+======================+=======================+=====================+======================+

@@ -9,10 +9,16 @@
 # ==============================================================================
 
 required_viz_pkgs <- c("ggplot2", "ggrepel", "ragg", "systemfonts", "scales")
-for (pkg in required_viz_pkgs) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
+missing_viz_pkgs <- required_viz_pkgs[
+  !vapply(required_viz_pkgs, requireNamespace, logical(1), quietly = TRUE)
+]
+if (length(missing_viz_pkgs) > 0) {
+  stop(
+    "Missing required visualization packages: ",
+    paste(missing_viz_pkgs, collapse = ", "),
+    ". Please install them before running visualization scripts.",
+    call. = FALSE
+  )
 }
 
 library(ggplot2)
@@ -62,23 +68,23 @@ register_project_fonts_r <- function(base_dir = getwd()) {
 # 2. LOCKED WORLD BANK DECDG COLORBLIND-SAFE PALETTE
 # ------------------------------------------------------------------------------
 WB_COLORS <- list(
-  eu_oecd      = "#002244", # World Bank Deep Navy
-  oecd_only    = "#0071BC", # World Bank Cerulean Blue
-  eu_only      = "#009CA6", # World Bank Teal
-  italy        = "#C8102E", # High-Contrast Crimson Highlight
+  eu_oecd    = "#002244", # World Bank Deep Navy
+  oecd_only  = "#0071BC", # World Bank Cerulean Blue
+  eu_only    = "#009CA6", # World Bank Teal
+  italy      = "#C8102E", # High-Contrast Crimson Highlight
 
-  ITA          = "#C8102E",
-  JPN          = "#0071BC",
-  DEU          = "#009CA6",
-  FRA          = "#6A3D9A",
-  USA          = "#D97706",
-  EU27         = "#1F2937",
+  ITA        = "#C8102E",
+  JPN        = "#0071BC",
+  DEU        = "#009CA6",
+  FRA        = "#6A3D9A",
+  USA        = "#D97706",
+  EU27       = "#1F2937",
 
-  ref_line     = "#94A3B8",
-  grid_gray    = "#E2E8F0",
-  axis_gray    = "#64748B",
-  text_dark    = "#0F172A",
-  text_muted   = "#475569"
+  ref_line   = "#94A3B8",
+  grid_gray  = "#E2E8F0",
+  axis_gray  = "#64748B",
+  text_dark  = "#0F172A",
+  text_muted = "#475569"
 )
 
 MAJOR_NATIONS <- c(
@@ -177,6 +183,10 @@ save_wb_plot <- function(plot_obj, output_png_path, width = 11.2, height = 7.2, 
     scaling    = 1.0,
     background = "white"
   )
-  print(plot_obj)
-  dev.off()
+  tryCatch(
+    print(plot_obj),
+    finally = {
+      if (grDevices::dev.cur() > 1) grDevices::dev.off()
+    }
+  )
 }

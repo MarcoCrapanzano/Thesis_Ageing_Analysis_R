@@ -4,10 +4,10 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-for (pkg in c("dplyr", "readr", "tidyr")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
+required_pkgs <- c("dplyr", "readr", "tidyr")
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
 
 library(dplyr)
@@ -19,15 +19,17 @@ FONT_FAMILY <- register_project_fonts_r(getwd())
 
 DIR_WRANGLE <- "02_data_processed/ch3_eu_oecd"
 DIR_OUTPUTS <- "04_outputs/ch3_eu_oecd"
+panel_path  <- file.path(DIR_WRANGLE, "ch3_eu_oecd_macro_panel.csv")
+stopifnot("Chapter 3 macro panel CSV not found." = file.exists(panel_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
 smoke_file <- file.path(DIR_OUTPUTS, "_style_smoke_test.png")
 if (file.exists(smoke_file)) file.remove(smoke_file)
 
-panel <- read_csv(file.path(DIR_WRANGLE, "ch3_eu_oecd_macro_panel.csv"), show_col_types = FALSE)
+panel <- read_csv(panel_path, show_col_types = FALSE)
 
 latest_df <- panel %>%
-  filter(year >= 2020, year <= 2023) %>%
+  dplyr::filter(year >= 2020, year <= 2023) %>%
   arrange(iso3, year) %>%
   group_by(iso3) %>%
   summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop")
@@ -36,7 +38,7 @@ latest_df <- panel %>%
 # FIGURE 1: DEMOGRAPHIC DEPENDENCY VS. SOVEREIGN DEBT (MAJOR NATIONS ONLY)
 # ==============================================================================
 sub_debt <- latest_df %>%
-  filter(iso3 %in% MAJOR_NATIONS) %>%
+  dplyr::filter(iso3 %in% MAJOR_NATIONS) %>%
   drop_na(dependency_ratio_total, debt_to_gdp_harmonized, pop_retired_65plus_pct) %>%
   mutate(
     display_group = ifelse(iso3 == "ITA", "Italy (Benchmark)", bloc_group),
@@ -46,19 +48,24 @@ sub_debt <- latest_df %>%
     )
   )
 
-yr_span_p1 <- wb_year_span(panel %>% filter(iso3 %in% MAJOR_NATIONS), "debt_to_gdp_harmonized", 2020, 2023)
-med_dep <- median(sub_debt$dependency_ratio_total, na.rm = TRUE)
-med_debt <- median(sub_debt$debt_to_gdp_harmonized, na.rm = TRUE)
+yr_span_p1 <- wb_year_span(panel %>% dplyr::filter(iso3 %in% MAJOR_NATIONS), "debt_to_gdp_harmonized", 2020, 2023)
+med_dep    <- median(sub_debt$dependency_ratio_total, na.rm = TRUE)
+med_debt   <- median(sub_debt$debt_to_gdp_harmonized, na.rm = TRUE)
+x_min_p1   <- min(40, floor(min(sub_debt$dependency_ratio_total, na.rm = TRUE)))
 
 p1 <- ggplot(sub_debt, aes(x = dependency_ratio_total, y = debt_to_gdp_harmonized)) +
   geom_vline(xintercept = med_dep, linetype = "dotted", color = WB_COLORS$ref_line, linewidth = 0.6) +
   geom_hline(yintercept = med_debt, linetype = "dotted", color = WB_COLORS$ref_line, linewidth = 0.6) +
-  annotate("text", x = med_dep + 0.35, y = 226,
-           label = sprintf("Major-Nations Median Dependency (%.1f%%)", med_dep),
-           family = FONT_FAMILY, size = 3.0, color = WB_COLORS$text_muted, hjust = 0) +
-  annotate("text", x = 40.3, y = med_debt + 3.5,
-           label = sprintf("Median Debt (%.1f%% GDP)", med_debt),
-           family = FONT_FAMILY, size = 3.0, color = WB_COLORS$text_muted, hjust = 0) +
+  annotate(
+    "text", x = med_dep + 0.35, y = 226,
+    label = sprintf("Major-Nations Median Dependency (%.1f%%)", med_dep),
+    family = FONT_FAMILY, size = 3.0, color = WB_COLORS$text_muted, hjust = 0
+  ) +
+  annotate(
+    "text", x = x_min_p1 + 0.3, y = med_debt + 3.5,
+    label = sprintf("Median Debt (%.1f%% GDP)", med_debt),
+    family = FONT_FAMILY, size = 3.0, color = WB_COLORS$text_muted, hjust = 0
+  ) +
   geom_point(
     aes(fill = display_group, size = pop_retired_65plus_pct, color = display_group),
     shape = 21, stroke = 1.0, alpha = 0.92
@@ -108,7 +115,7 @@ p1 <- ggplot(sub_debt, aes(x = dependency_ratio_total, y = debt_to_gdp_harmonize
     fill = guide_legend(override.aes = list(size = 4.5, color = "white"), order = 1),
     size = guide_legend(override.aes = list(fill = "#CBD5E1", color = WB_COLORS$axis_gray), order = 2)
   ) +
-  scale_x_continuous(limits = c(40, 72.5), breaks = seq(40, 70, 5)) +
+  scale_x_continuous(limits = c(x_min_p1, 72.5), breaks = seq(40, 70, 5)) +
   scale_y_continuous(limits = c(20, 236), breaks = seq(25, 225, 25)) +
   labs(
     title    = "Demographic Dependency and Sovereign Debt Burden (Major EU & OECD Economies)",
@@ -124,10 +131,10 @@ save_wb_plot(p1, file.path(DIR_OUTPUTS, "fig_ch3_dependency_vs_debt.png"), width
 # ==============================================================================
 # FIGURE 2A (STANDALONE): OLD-AGE DEPENDENCY TRAJECTORY (2000–2023)
 # ==============================================================================
-ts_df <- panel %>% filter(year >= 2000, year <= 2023)
+ts_df <- panel %>% dplyr::filter(year >= 2000, year <= 2023)
 
 eu_mean_ts <- ts_df %>%
-  filter(is_eu27 == TRUE) %>%
+  dplyr::filter(is_eu27 == TRUE) %>%
   group_by(year) %>%
   summarise(
     dependency_ratio_old_age = mean(dependency_ratio_old_age, na.rm = TRUE),
@@ -146,7 +153,7 @@ peer_map <- c(
 )
 
 traj_df <- ts_df %>%
-  filter(iso3 %in% c("ITA", "JPN", "DEU", "FRA", "USA")) %>%
+  dplyr::filter(iso3 %in% c("ITA", "JPN", "DEU", "FRA", "USA")) %>%
   select(iso3, year, dependency_ratio_old_age, debt_to_gdp_harmonized) %>%
   mutate(series_label = peer_map[iso3]) %>%
   bind_rows(eu_mean_ts) %>%
@@ -158,7 +165,7 @@ traj_df <- ts_df %>%
 end_labels_dep <- traj_df %>%
   drop_na(dependency_ratio_old_age) %>%
   group_by(iso3) %>%
-  filter(year == max(year)) %>%
+  dplyr::filter(year == max(year)) %>%
   ungroup()
 
 p2a <- ggplot(traj_df, aes(x = year, y = dependency_ratio_old_age, color = series_label, linetype = series_label)) +
@@ -212,7 +219,7 @@ save_wb_plot(p2a, file.path(DIR_OUTPUTS, "fig_ch3_old_age_dependency_trajectory.
 end_labels_debt <- traj_df %>%
   drop_na(debt_to_gdp_harmonized) %>%
   group_by(iso3) %>%
-  filter(year == max(year)) %>%
+  dplyr::filter(year == max(year)) %>%
   ungroup()
 
 p2b <- ggplot(traj_df, aes(x = year, y = debt_to_gdp_harmonized, color = series_label, linetype = series_label)) +
@@ -345,10 +352,10 @@ save_wb_plot(p3, file.path(DIR_OUTPUTS, "fig_ch3_le_vs_hale_gap.png"), width = 1
 # ==============================================================================
 # FIGURE 4: HEALTHY LIFE SHARE VS. PREMATURE NCD MORTALITY (MAJOR NATIONS)
 # ==============================================================================
-yr_span_ncd <- wb_year_span(panel %>% filter(iso3 %in% MAJOR_NATIONS), "chronic_ncd_mortality_30_70_pct", 2020, 2023)
+yr_span_ncd <- wb_year_span(panel %>% dplyr::filter(iso3 %in% MAJOR_NATIONS), "chronic_ncd_mortality_30_70_pct", 2020, 2023)
 
 sub_health <- latest_df %>%
-  filter(iso3 %in% MAJOR_NATIONS) %>%
+  dplyr::filter(iso3 %in% MAJOR_NATIONS) %>%
   drop_na(healthy_life_share_pct, chronic_ncd_mortality_30_70_pct) %>%
   mutate(
     display_group = ifelse(iso3 == "ITA", "Italy (Benchmark)", bloc_group),

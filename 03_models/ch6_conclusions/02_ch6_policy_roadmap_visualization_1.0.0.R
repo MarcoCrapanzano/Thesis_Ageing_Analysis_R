@@ -4,10 +4,10 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-for (pkg in c("dplyr", "ggplot2", "tibble")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
+required_pkgs <- c("dplyr", "ggplot2", "tibble")
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
 
 library(dplyr)
@@ -45,8 +45,8 @@ roadmap_df <- tribble(
   "Age-Tech Scaling",                "Long-Term\n(5–10 Years)",     "Inclusive Innovation & Diffusion",    "Scale EU digital/health innovation so\nAI complements mature labor"
 ) %>%
   mutate(
-    pillar_f  = factor(pillar, levels = pillars),
-    horizon_f = factor(horizon, levels = horizons),
+    pillar_f   = factor(pillar, levels = pillars),
+    horizon_f  = factor(horizon, levels = horizons),
     accent_col = case_when(
       pillar == "Fiscal Stabilization"            ~ WB_COLORS$eu_oecd,
       pillar == "Workforce Retention & Wellbeing" ~ WB_COLORS$italy,
@@ -91,7 +91,7 @@ p6_roadmap <- ggplot(roadmap_df, aes(x = horizon_f, y = pillar_f)) +
     subtitle = "Multi-horizon sequencing across fiscal stabilization, workforce retention, and age-tech scaling",
     x        = "Implementation Horizon",
     y        = NULL,
-    caption  = wb_source_caption("his synthesis aligned with empirical findings (Ch. 2–5) and Draghi (2024) competitiveness agenda", "2026–2036")
+    caption  = wb_source_caption("thesis synthesis aligned with empirical findings (Ch. 2–5) and Draghi (2024) competitiveness agenda", "2026–2036")
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "none") +
   theme(
@@ -108,3 +108,6 @@ save_wb_plot(
 )
 
 message("SUCCESS: Rendered fig_ch6_integrated_policy_roadmap.png at 600 DPI.")
+```[cite: 23, 24]
+
+Are you ready to run your full rendering pipeline and assemble the final thesis manuscript, or do you want to verify one last table or figure first?

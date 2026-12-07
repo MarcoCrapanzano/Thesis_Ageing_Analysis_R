@@ -13,9 +13,9 @@ To maintain strict separation of concerns, PEP 8 compliance, and end-to-end prov
 - **`01_data_raw/`**: Immutable institutional API extracts archived by chapter (`ch2_italy_regional/`, `ch3_eu_oecd/`, `ch4_workforce_ageing/`, `ch5_tech_health_workforce/`, `ch6_conclusions/`), never overwritten in place.
 - **`02_data_processed/`**: Harmonized longitudinal and cross-sectional analytical panels (`*_panel.csv`) paired with machine- and human-readable variable registries (`*_codebook.csv` and `*_codebook.md`).
 - **`03_models/`**: Shared World Bank DECDG visual theme (`wb_style_theme.R`), two-way fixed-effects R econometric scripts (`fixest::feols`, `modelsummary`), and 600-DPI `ragg` visualization scripts (`*_1.0.x.R`), with superseded iterations isolated in `past_versions/`.
-- **`04_outputs/`**: Publication-ready regression tables (`table_ch*.md` and `.tex`), summary diagnostic CSVs, and standalone 600-DPI PNG figures (`fig_ch*.png`) organized by chapter.
+- **`04_outputs/`**: Publication-ready regression/synthesis tables (`table_ch*.md`, `.tex`, `.csv`), summary diagnostic CSVs, and standalone 600-DPI PNG figures (`fig_ch*.png`) organized by chapter.
 - **`05_scripts/`**: PEP 8 `snake_case` Python API ingestion and cross-chapter synthesis modules (`italy_regional_ingestion.py`, `eu_oecd_macro_ingestion.py`, `workforce_ageing_ingestion.py`, `tech_health_workforce_ingestion.py`, `conclusions_synthesis.py`), plus `wb_style_viz.py` and `past_versions/`.
-- **`docs/` & `assets/`**: Commission roadmap (`docs/thesis_coding_analysis_roadmap.md`), audit log (`docs/research_development_audit_log.md`), methodological audit (`docs/methodological_audit.md`), working index (`docs/working_index_3.0.md`), static typography (`assets/fonts/`), and CLI reference (`assets/repository_commands_pipeline_reference.md`).
+- **`docs/` & `assets/`**: Commission roadmap (`docs/thesis_coding_analysis_roadmap.md`), audit log (`docs/research_development_audit_log.md`), methodological audit (`docs/methodological_audit.md`), empirical findings (`docs/empirical_findings/`), working index (`docs/working_index_3.0.md`), static typography (`assets/fonts/`), and CLI reference (`assets/repository_commands_pipeline_reference.md`).
 
 ---
 
@@ -30,14 +30,14 @@ To maintain strict separation of concerns, PEP 8 compliance, and end-to-end prov
 ---
 
 ### Chapter 2: Ageing Population in Italy – A Micro Perspective *(Pillar 1: Economics & Regional Disparities)*
-*Focus: Sub-national NUTS-2 panel analysis across Italy's 20 regions (`2002–2023`) examining demographic ageing, Mezzogiorno structural divergence, healthcare capacity, and cohort labor-force dynamics.*
+*Focus: Sub-national NUTS-2 panel analysis across Italy's 20 regions (`2002–2024` panel; `2002–2023` econometrics) examining demographic ageing, Mezzogiorno structural divergence, healthcare capacity, and cohort labor-force dynamics.*
 
 - **2.1 – 2.3. Regional Demographic Realities, Older-Worker Employment, Healthcare Capacity, & Workforce Ageing**
   - **Data Ingestion & Harmonization (`05_scripts/ch2_italy_regional/italy_regional_ingestion.py`):**
-    - Queries Eurostat regional datasets (`lfst_r_lfp2act`, regional demographic/age-dependency indicators, hospital beds per 100k, regional GDP per capita PPS, and adult lifelong learning `25–64`), deriving `lf_25_54_ths` (`Y25-34 + Y35-44 + Y45-54`), `mature_workforce_share_55plus_pct`, `workforce_replacement_ratio`, and `older_worker_gender_gap_pct`.
-    - **Outputs:** `01_data_raw/ch2_italy_regional/italy_nuts2_istat_raw.csv`, `02_data_processed/ch2_italy_regional/ch2_italy_regional_panel.csv` (`460` region-year rows), `ch2_italy_regional_codebook.csv`/`.md`.
+    - Queries ISTAT and Eurostat regional datasets (`demo_r_pjanind2`, `demo_r_mlifexp`, `lfst_r_lfe2emprt`, `lfst_r_lfp2act`, `nama_10r_2gdp`, `trng_lfse_04`, and `hlth_rs_bdsrg`), deriving `lf_25_54_ths` (`Y25-34 + Y35-44 + Y45-54`), `mature_workforce_share_55plus_pct`, `workforce_replacement_ratio`, and `older_worker_gender_gap_pct`.
+    - **Outputs:** `01_data_raw/ch2_italy_regional/italy_nuts2_istat_raw.csv`, `02_data_processed/ch2_italy_regional/ch2_italy_regional_panel.csv` (`2002–2024`), `ch2_italy_regional_codebook.csv`/`.md`.
   - **Regional Panel Econometrics (`03_models/ch2_italy_regional/01_ch2_italy_regional_econometrics_1.0.0.R`):**
-    - Estimates two-way fixed-effects (`istat_code` + `year`) specifications with region-clustered standard errors (`fixest::feols`) evaluating `55–64` employment rates, Mezzogiorno (`South & Islands`) interaction effects, regional GDP per capita (PPS), and hospital bed density.
+    - Estimates two-way fixed-effects (`istat_code` + `year`) specifications with region-clustered standard errors (`fixest::feols`) evaluating `55–64` employment rates (`N = 434`), Mezzogiorno (`South & Islands`) interaction effects, regional GDP per capita (PPS), and hospital bed density (`N = 380`).
     - **Outputs:** `04_outputs/ch2_italy_regional/table_ch2_regional_regressions.md` & `.tex`, plus `ch2_italy_macro_area_time_trends.csv` & `ch2_italy_regional_cross_section_latest.csv`.
   - **600-DPI Regional & Workforce Visualizations (`02_ch2_italy_regional_visualizations_1.0.0.R` & `03_ch2_italy_workforce_ageing_viz_1.0.0.R`):**
     - `04_outputs/ch2_italy_regional/fig_ch2_italy_regional_old_age_index.png`
@@ -52,14 +52,14 @@ To maintain strict separation of concerns, PEP 8 compliance, and end-to-end prov
 ---
 
 ### Chapter 3: Ageing Populations: Regional and Global Perspectives *(Pillar 1: Macro-Fiscal & Epidemiological Sustainability)*
-*Focus: Cross-national longitudinal panel (`2000–2024`) across `43` EU-27 and OECD-38 economies testing whether chronological ageing vs. premature chronic disease burden drives output and sovereign debt trajectories.*
+*Focus: Cross-national longitudinal panel (`2000–2024` ingestion / `2000–2023` econometrics) across `43` EU-27 and OECD economies testing whether chronological ageing vs. premature chronic disease burden drives output and sovereign debt trajectories.*
 
 - **3.1 – 3.4. Comparative Demographic Trajectories, Health Capital vs. Output, & Sovereign Debt Sustainability**
   - **Multi-Source API Ingestion (`05_scripts/ch3_eu_oecd/eu_oecd_macro_ingestion.py`):**
-    - Harmonizes World Bank WDI indicators (`wbgapi`), WHO Global Health Observatory HALE (`WHOSIS_000002`), IMF WEO General Government Gross Debt (`GGXWDG_NGDP`), and Eurostat EU-SILC chronic morbidity (`hlth_silc_04`) & Healthy Life Years (`hlth_hlye`) with row-level source provenance.
+    - Harmonizes World Bank WDI indicators (`wbgapi`), WHO Global Health Observatory HALE (`WHOSIS_000002`), IMF WEO General Government Gross Debt (`GGXWDG_NGDP`), and Eurostat EU-SILC chronic morbidity (`hlth_silc_04`) with row-level source provenance.
     - **Outputs:** `01_data_raw/ch3_eu_oecd/` (`wb_eu_oecd_raw.csv`, `who_hale_raw.csv`, `imf_weo_debt_raw.csv`, `eurostat_silc_hly_raw.csv`), `02_data_processed/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv` (`32` variables), `ch3_eu_oecd_codebook.csv`/`.md`.
   - **Two-Way Fixed-Effects Panel Econometrics (`03_models/ch3_eu_oecd/02_ch3_eu_oecd_panel_econometrics_1.0.3.R`):**
-    - Estimates two-way country-and-year fixed-effects models (`iso3 + year` FE, country-clustered SEs) evaluating `log_gdp_pc` (health capital vs. chronological ageing) and `debt_to_gdp_harmonized` (old-age dependency, real growth, and premature NCD mortality `30–70` interaction).
+    - Estimates two-way country-and-year fixed-effects models (`iso3 + year` FE, country-clustered SEs, `2000–2023`) evaluating `log_gdp_pc` (`Models 1–3`) and `debt_to_gdp_harmonized` (`Models 4–5`, old-age dependency, real growth, and premature NCD mortality `30–70` interaction).
     - **Outputs:** `04_outputs/ch3_eu_oecd/table_ch3_panel_regressions.md` & `.tex`, plus `ch3_eu_oecd_cross_section_latest.csv` & `ch3_eu_oecd_italy_time_trends.csv`.
   - **600-DPI Comparative Visualizations (`03_models/ch3_eu_oecd/03_ch3_eu_oecd_visualizations_1.0.0.R`):**
     - `04_outputs/ch3_eu_oecd/fig_ch3_dependency_vs_debt.png`
@@ -76,9 +76,9 @@ To maintain strict separation of concerns, PEP 8 compliance, and end-to-end prov
 - **4.1 – 4.8. Workforce Shrinkage, Sectoral Ageing Exposure, Cohort Retention, & Lifelong Learning Gaps**
   - **Sectoral & Cross-National Ingestion (`05_scripts/ch4_workforce_ageing/workforce_ageing_ingestion.py`):**
     - Extracts Eurostat LFS employment by age and NACE Rev. 2 sector (`lfsa_egan2` across `TOTAL`, `C`, `F`, `G`, `J`, `O`, `P`, `Q`), older-worker employment rates (`lfsi_emp_a`), and adult learning participation (`trng_lfse_01`), computing mature (`55+`) and senior (`65+`) workforce shares and age-cohort training gaps.
-    - **Outputs:** `01_data_raw/ch4_workforce_ageing/ch4_workforce_raw.csv`, `02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv` (`3,200` rows), `ch4_workforce_codebook.csv`/`.md`.
+    - **Outputs:** `01_data_raw/ch4_workforce_ageing/ch4_workforce_raw.csv`, `02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv`, `ch4_workforce_codebook.csv`/`.md`.
   - **Sectoral & Country Panel Econometrics (`03_models/ch4_workforce_ageing/01_ch4_workforce_ageing_econometrics_1.0.0.R`):**
-    - Estimates country-sector and country-year fixed-effects regressions with country-clustered standard errors modeling sectoral mature share, older-worker employment (`55–64`), senior (`65+`) share, and adult training participation.
+    - Estimates country-sector and country-year fixed-effects regressions with country-clustered standard errors modeling sectoral mature share (`N = 1,907`), older-worker employment (`55–64`, `N = 273`), and senior (`65+`) share (`N = 1,806`).
     - **Outputs:** `04_outputs/ch4_workforce_ageing/table_ch4_workforce_regressions.md` & `.tex`, plus `ch4_workforce_sector_latest.csv`.
   - **600-DPI Workforce Visualizations (`03_models/ch4_workforce_ageing/02_ch4_workforce_ageing_visualizations_1.0.0.R`):**
     - `04_outputs/ch4_workforce_ageing/fig_ch4_sectoral_mature_share_italy.png`
@@ -96,22 +96,22 @@ To maintain strict separation of concerns, PEP 8 compliance, and end-to-end prov
     - Extracts Eurostat basic-or-above digital skills (`isoc_sk_dskl_i21`, `indic_is = I_DSK2_BAB`, `unit = PC_IND`) disaggregated via exact `ind_type` codes (`Y55_74` vs. `Y25_54`) to compute `digital_age_gap_pp`, alongside practicing nurses (`hlth_rs_prsns`), hospital beds (`hlth_rs_bdsrg`), older-worker employment (`lfsi_emp_a`), and training (`trng_lfse_01`).
     - **Outputs:** `01_data_raw/ch5_tech_health_workforce/ch5_tech_health_raw.csv`, `02_data_processed/ch5_tech_health_workforce/ch5_tech_health_panel.csv`, `ch5_tech_health_codebook.csv`/`.md`.
   - **Two-Way Fixed-Effects Econometrics (`03_models/ch5_tech_health_workforce/01_ch5_tech_health_workforce_econometrics_1.0.0.R`):**
-    - Estimates country and year fixed-effects panel regressions with country-clustered standard errors linking older-adult digital skills (`55–74`), older-worker employment (`55–64`), training participation, nursing density, and hospital bed capacity.
+    - Estimates country and year fixed-effects panel regressions with country-clustered standard errors linking older-adult digital skills (`55–74`), older-worker employment (`55–64`, `N = 34` across biennial `2021–2023` digital waves), and practicing nursing and hospital bed capacity (`N = 181`).
     - **Outputs:** `04_outputs/ch5_tech_health_workforce/table_ch5_tech_health_regressions.md` & `.tex`, plus `ch5_tech_health_cross_section_latest.csv`.
   - **600-DPI Tech & Health Visualizations (`03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0.R`):**
     - `04_outputs/ch5_tech_health_workforce/fig_ch5_older_worker_digital_skills.png`
     - `04_outputs/ch5_tech_health_workforce/fig_ch5_digital_skills_age_gap.png`
-    - `04_outputs/ch5_tech_health_workforce/fig_ch5_practicing_physicians_per_100k.png`
+    - `04_outputs/ch5_tech_health_workforce/fig_ch5_practicing_nurses_per_100k.png`
     - `04_outputs/ch5_tech_health_workforce/fig_ch5_older_workforce_vs_digital_skills.png`
 
 ---
 
 ### Chapter 6: Conclusion *(Cross-Pillar Synthesis & Draghi Competitiveness Policy Roadmap)*
-*Focus: Integrated synthesis benchmarking Italy against EU/OECD peers across retention, upskilling, digital readiness, and health capacity, framed alongside Mario Draghi's EU competitiveness agenda.*
+*Focus: Integrated synthesis across `18` benchmark economies comparing Italy against EU/OECD peers across retention, upskilling, digital readiness, and health capacity, framed alongside Mario Draghi's EU competitiveness agenda.*
 
 - **6.1 – 6.3. Empirical Synthesis, Draghi Competitiveness Parallel, & Multi-Horizon Policy Roadmap**
   - **Cross-Chapter Synthesis Pipeline (`05_scripts/ch6_conclusions/conclusions_synthesis.py`):**
-    - Consolidates harmonized Chapter 4 and Chapter 5 indicators across `18` benchmark economies, comparing Italy against EU & OECD peers, all peers, and top-quartile benchmarks.
+    - Consolidates harmonized Chapter 4 and Chapter 5 indicators across `18` benchmark economies (`latest available 2021–2024`), comparing Italy against EU & OECD peers, all peers, and top-quartile (`P75`) benchmarks.
     - **Outputs:** `01_data_raw/ch6_conclusions/ch6_draghi_thesis_raw.csv`, `02_data_processed/ch6_conclusions/ch6_draghi_thesis_panel.csv`, `ch6_draghi_thesis_codebook.csv`, and `04_outputs/ch6_conclusions/table_ch6_draghi_thesis_synthesis.csv`/`.md`.
   - **600-DPI Synthesis & Policy Roadmap Visualizations (`01_ch6_conclusions_visualizations_1.0.0.R` & `02_ch6_policy_roadmap_visualization_1.0.0.R`):**
     - `04_outputs/ch6_conclusions/fig_ch6_policy_quadrant_retention_digital.png`
@@ -130,4 +130,4 @@ All operational commands for inspecting the repository, validating `.venv` and R
 4. [x] **Chapter 4 Execution:** Verified end-to-end across `workforce_ageing_ingestion.py`, `01_ch4_workforce_ageing_econometrics_1.0.0.R`, and `02_ch4_workforce_ageing_visualizations_1.0.0.R` (4/4 600-DPI PNGs + regression tables).
 5. [x] **Chapter 5 Execution:** Verified end-to-end across `tech_health_workforce_ingestion.py`, `01_ch5_tech_health_workforce_econometrics_1.0.0.R`, and `02_ch5_tech_health_workforce_visualizations_1.0.0.R` (4/4 600-DPI PNGs + regression tables).
 6. [x] **Chapter 6 Synthesis & Output Verification:** Verified end-to-end across `conclusions_synthesis.py`, `01_ch6_conclusions_visualizations_1.0.0.R`, and `02_ch6_policy_roadmap_visualization_1.0.0.R` (3/3 600-DPI PNGs + synthesis tables; 24/24 figures total verified in `04_outputs/`).
-
+```[cite: 48]

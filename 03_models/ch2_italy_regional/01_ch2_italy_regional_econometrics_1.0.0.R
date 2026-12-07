@@ -20,9 +20,14 @@ if (length(missing_packages) > 0) {
 }
 invisible(lapply(required_packages, library, character.only = TRUE))
 
+panel_path <- "02_data_processed/ch2_italy_regional/ch2_italy_regional_panel.csv"
+out_dir    <- "04_outputs/ch2_italy_regional"
+stopifnot("Chapter 2 regional panel CSV not found." = file.exists(panel_path))
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
 # 1. Load Harmonized Regional Panel
-df <- read_csv("02_data_processed/ch2_italy_regional/ch2_italy_regional_panel.csv", show_col_types = FALSE) %>%
-  filter(year >= 2002, year <= 2023) %>%
+df <- read_csv(panel_path, show_col_types = FALSE) %>%
+  dplyr::filter(year >= 2002, year <= 2023) %>%
   mutate(
     log_reg_gdp_pc = ifelse(!is.na(regional_gdp_pc_pps) & regional_gdp_pc_pps > 0, log(regional_gdp_pc_pps), NA_real_),
     mezzogiorno_num = as.integer(is_mezzogiorno)
@@ -62,8 +67,6 @@ m4_beds_reg <- feols(
 # ------------------------------------------------------------------------------
 # 3. EXPORT PUBLICATION-READY REGRESSION TABLES WITH SOURCE PROVENANCE
 # ------------------------------------------------------------------------------
-dir.create("04_outputs/ch2_italy_regional", recursive = TRUE, showWarnings = FALSE)
-
 models_list <- list(
   "(1) Emp. 55–64 (%)"          = m1_emp_base,
   "(2) Emp. 55–64 (North/South)" = m2_emp_mezz,
@@ -79,30 +82,24 @@ coef_labels <- c(
   "life_expectancy_birth"                  = "Regional Life Expectancy at Birth (Years)"
 )
 
+table_title <- "Table 2.1: Regional Demographic Ageing, Older-Worker Employment, Economic Output, and Hospital Capacity Across Italy's 20 Regions (2002–2023)"
+
 table_notes <- list(
   "Standard errors clustered by Italian region (20 NUTS-2 / ISTAT units) in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.",
-  "Sample: All 20 Italian regions (ISTAT 01–20; Trentino-Alto Adige aggregated across Bolzano and Trento), annual panel 2002–2023. All models include Region and Year fixed effects.",
+  "Sample: All 20 Italian regions (ISTAT 01–20; Trentino-Alto Adige aggregated across Bolzano and Trento), annual panel 2002–2023 (N = 380 in Model 4 due to hospital bed availability). All models include Region and Year fixed effects and capture within-region conditional associations.",
   "Sources: Marco Crapanzano's elaboration on ISTAT and Eurostat Regional Statistics (demo_r_pjanind2, demo_r_mlifexp, lfst_r_lfe2emprt, nama_10r_2gdp, hlth_rs_bdsrg)."
 )
 
-modelsummary(
-  models_list,
-  coef_map = coef_labels,
-  stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
-  gof_omit = "IC|Log|Adj|RMSE",
-  title = "Table 2.1: Regional Demographic Ageing, Older-Worker Employment, Economic Output, and Hospital Capacity Across Italy's 20 Regions (2002–2023)",
-  notes = table_notes,
-  output = "04_outputs/ch2_italy_regional/table_ch2_regional_regressions.md"
-)
-
-modelsummary(
-  models_list,
-  coef_map = coef_labels,
-  stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
-  gof_omit = "IC|Log|Adj|RMSE",
-  title = "Table 2.1: Regional Demographic Ageing, Older-Worker Employment, Economic Output, and Hospital Capacity Across Italy's 20 Regions (2002–2023)",
-  notes = table_notes,
-  output = "04_outputs/ch2_italy_regional/table_ch2_regional_regressions.tex"
-)
+for (ext in c("md", "tex")) {
+  modelsummary(
+    models_list,
+    coef_map = coef_labels,
+    stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
+    gof_omit = "IC|Log|Adj|RMSE",
+    title = table_title,
+    notes = table_notes,
+    output = file.path(out_dir, paste0("table_ch2_regional_regressions.", ext))
+  )
+}
 
 message("SUCCESS: Chapter 2 regional econometric tables exported to 04_outputs/ch2_italy_regional/.")

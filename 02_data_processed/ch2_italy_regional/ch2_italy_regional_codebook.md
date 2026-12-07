@@ -2,7 +2,7 @@
 
 - **Dataset:** `02_data_processed/ch2_italy_regional/ch2_italy_regional_panel.csv`
 - **Generator Script:** `05_scripts/ch2_italy_regional/italy_regional_ingestion.py`
-- **Retrieval Timestamp (UTC):** `2026-12-06T11:13:01Z`
+- **Retrieval Timestamp (UTC):** `2026-12-07T11:00:10Z`
 - **Coverage:** 20 Italian Regions (`ISTAT 01–20` / `NUTS-2`), 2002–2024
 
 | Variable Name | Institution / Database | Exact Indicator Code | Description | Unit |

@@ -2,7 +2,7 @@
 
 - **Dataset:** `02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv`
 - **Generator Script:** `05_scripts/ch4_workforce_ageing/workforce_ageing_ingestion.py`
-- **Retrieval Timestamp (UTC):** `2026-12-06T11:13:43Z`
+- **Retrieval Timestamp (UTC):** `2026-12-07T11:07:27Z`
 - **Coverage:** Italy, EU-27/EEA & OECD Comparators across NACE Rev. 2 Sectors, 2005–2024
 
 | Variable Name | Institution / Database | Exact Indicator Code | Description | Unit |

@@ -18,16 +18,24 @@ if (length(missing_packages) > 0) {
 }
 invisible(lapply(required_packages, library, character.only = TRUE))
 
-df <- read_csv("02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv", show_col_types = FALSE) %>%
-  filter(year >= 2005, year <= 2024) %>%
+panel_path <- "02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv"
+out_dir    <- "04_outputs/ch4_workforce_ageing"
+stopifnot("Chapter 4 panel CSV not found." = file.exists(panel_path))
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
+df <- read_csv(panel_path, show_col_types = FALSE) %>%
+  dplyr::filter(year >= 2005, year <= 2024) %>%
   mutate(
     log_emp_total = ifelse(!is.na(emp_total_ths) & emp_total_ths > 0, log(emp_total_ths), NA_real_),
-    cohort_55_64_share_pct = ifelse(!is.na(emp_55_64_ths) & !is.na(emp_total_ths) & emp_total_ths > 0,
-                                    (emp_55_64_ths / emp_total_ths) * 100, NA_real_),
-    is_italy = as.integer(geo_code == "IT")
+    cohort_55_64_share_pct = ifelse(
+      !is.na(emp_55_64_ths) & !is.na(emp_total_ths) & emp_total_ths > 0,
+      (emp_55_64_ths / emp_total_ths) * 100,
+      NA_real_
+    )
   )
 
-sector_df <- df %>% filter(nace_r2 != "TOTAL")
+sector_df <- df %>% dplyr::filter(nace_r2 != "TOTAL")
+tot_df    <- df %>% dplyr::filter(nace_r2 == "TOTAL")
 
 # Model 1: Sectoral Mature Workforce Share & Employment Scale (Country-Sector + Year FE)
 m1_sec_mature <- feols(
@@ -44,8 +52,6 @@ m2_sec_trng <- feols(
 )
 
 # Model 3: Older-Worker Employment Rate (55-64) & Adult Training (Country + Year FE)
-tot_df <- df %>% filter(nace_r2 == "TOTAL")
-
 m3_emp_trng <- feols(
   older_emp_rate_55_64_pct ~ training_rate_55_64_pct + mature_workforce_share_pct | geo_code + year,
   data = tot_df,
@@ -58,8 +64,6 @@ m4_senior_65 <- feols(
   data = sector_df,
   cluster = ~geo_code
 )
-
-dir.create("04_outputs/ch4_workforce_ageing", recursive = TRUE, showWarnings = FALSE)
 
 models_list <- list(
   "(1) Mature Share (%)"  = m1_sec_mature,
@@ -76,30 +80,25 @@ coef_labels <- c(
   "mature_workforce_share_pct" = "Mature Workforce Share 55+ (%)"
 )
 
+table_title <- "Table 4.1: Sectoral Workforce Ageing, Older-Worker Employment, and Adult Training Across European & OECD Economies (2005–2024)"
+
 table_notes <- list(
   "Standard errors clustered by country in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.",
-  "Sample: Italy, EU-27/EEA, and OECD comparators across NACE Rev. 2 sectors (C, F, G, J, O, P, Q), 2005–2024.",
+  "Models (1), (2), and (4) estimate on NACE Rev. 2 sector panels (C, F, G, J, O, P, Q) with country-sector and year FE; Model (3) estimates on the national TOTAL panel with country and year FE (2005–2024).",
+  "Estimates reflect within-unit conditional associations; in Model (3), mature workforce share (55+) overlaps compositionally with older-worker employment (55–64).",
   "Sources: Marco Crapanzano's elaboration on Eurostat LFS and Adult Learning statistics (lfsa_egan2, lfsi_emp_a, trng_lfse_01)."
 )
 
-modelsummary(
-  models_list,
-  coef_map = coef_labels,
-  stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
-  gof_omit = "IC|Log|Adj|RMSE",
-  title = "Table 4.1: Sectoral Workforce Ageing, Older-Worker Employment, and Adult Training Across European & OECD Economies (2005–2024)",
-  notes = table_notes,
-  output = "04_outputs/ch4_workforce_ageing/table_ch4_workforce_regressions.md"
-)
-
-modelsummary(
-  models_list,
-  coef_map = coef_labels,
-  stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
-  gof_omit = "IC|Log|Adj|RMSE",
-  title = "Table 4.1: Sectoral Workforce Ageing, Older-Worker Employment, and Adult Training Across European & OECD Economies (2005–2024)",
-  notes = table_notes,
-  output = "04_outputs/ch4_workforce_ageing/table_ch4_workforce_regressions.tex"
-)
+for (ext in c("md", "tex")) {
+  modelsummary(
+    models_list,
+    coef_map = coef_labels,
+    stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
+    gof_omit = "IC|Log|Adj|RMSE",
+    title = table_title,
+    notes = table_notes,
+    output = file.path(out_dir, paste0("table_ch4_workforce_regressions.", ext))
+  )
+}
 
 message("SUCCESS: Chapter 4 econometric tables exported to 04_outputs/ch4_workforce_ageing/.")

@@ -26,7 +26,7 @@ Every formula in this thesis turns raw institutional data into **rates, ratios, 
 
 * $\beta$ (*Beta — Slope coefficient*): Measures how much the dependent variable changes when an explanatory variable increases by $1$ unit, holding all other regressors and fixed effects constant. Numbered subscripts ($\beta_1, \beta_2, \beta_3, \beta_4$) distinguish the first, second, third, and fourth explanatory terms in a specification.
 * $\delta$ (*Delta — Alternative slope coefficient*): Used when writing a second regression specification in the same chapter so its slope parameters ($\delta_1, \delta_2, \dots$) remain distinct from the first specification's slopes ($\beta_1, \beta_2, \dots$).
-* $\Delta$ (*Capital Delta — Difference / Gap*): Denotes a **difference between two quantities** (e.g., $\Delta_k^{\text{Peer}} = X_{\text{ITA},k} - \bar{X}_k^{\text{EU/OECD}}$).
+* $\Delta$ (*Capital Delta — Difference / Gap*): Denotes a **difference between two quantities** (e.g., $\Delta_k^{\text{Peer}} = X_{\text{ITA},k} - \bar{X}_k^{\text{All}}$).
 * $\alpha_i$ (*Alpha — Unit Fixed Effect*): A unit-specific baseline intercept estimated for each region or country $i$ (`istat_code`, `iso3`, or `geo_code`), absorbing time-invariant unobserved heterogeneity.
 * $\alpha_{i,s}$ (*Alpha with two subscripts — Country-Sector Fixed Effect*): Used in **Chapter 4** (`geo_code^nace_r2`), assigning a distinct baseline intercept to each country-sector cell.
 * $\gamma_t$ (*Gamma — Year Fixed Effect*): A year-specific intercept estimated for each year $t$ (`year`), absorbing common shocks affecting all units simultaneously.
@@ -54,11 +54,11 @@ $$
 \text{LF}_{i,t}^{(25\text{–}54)} = \sum_{a \in \{\text{Y25-34},\, \text{Y35-44},\, \text{Y45-54}\}} \text{LF}_{i,t}^{(a)} = \text{LF}_{i,t}^{(\text{Y25-34})} + \text{LF}_{i,t}^{(\text{Y35-44})} + \text{LF}_{i,t}^{(\text{Y45-54})}
 $$
 
-* **Real Case Use in Code:** Implemented in `italy_regional_ingestion.py` to build `lf_25_54_ths` across Italy's 20 NUTS-2 regions (`2002–2023`, $460$ region-year rows) from Eurostat `lfst_r_lfp2act`, which omits a combined `Y25-54` aggregate at NUTS-2 level.
+* **Real Case Use in Code:** Implemented in `italy_regional_ingestion.py` to build `lf_25_54_ths` across Italy's 20 NUTS-2 regions (`2002–2024` panel; `2002–2023` econometric sample) from Eurostat `lfst_r_lfp2act`, which omits a combined `Y25-54` aggregate at NUTS-2 level.
 * **Explicit Meaning of Every Letter & Symbol:**
   * $\text{LF}$: Regional labor force headcount in thousands (`ths`).
   * $i$: Italian NUTS-2 region (`istat_code`).
-  * $t$: Calendar year (`year`, $2002\text{–}2023$).
+  * $t$: Calendar year (`year`).
   * $a$: Eurostat age-group code (`Y25-34`, `Y35-44`, `Y45-54`).
   * **Implementation Detail:** Uses `.sum(axis=1, min_count=1)` so rows where all three cohorts are missing remain `NaN` rather than converting to `0`.
 
@@ -105,7 +105,7 @@ $$
 Y_{i,t} = \mathbf{X}_{i,t}'\boldsymbol{\beta} + \alpha_i + \gamma_t + \varepsilon_{i,t}
 $$
 
-* **Real Case Use in Code:** Estimated in `03_models/ch2_italy_regional/01_ch2_italy_regional_econometrics_1.0.0.R` via `fixest::feols(..., cluster = ~istat_code)` and exported to `table_ch2_regional_regressions.md` and `.tex`.
+* **Real Case Use in Code:** Estimated in `03_models/ch2_italy_regional/01_ch2_italy_regional_econometrics_1.0.0.R` via `fixest::feols(..., cluster = ~istat_code)` (`2002–2023`, $N = 434$ in Models 1–3 and $N = 380$ in Model 4) and exported to `table_ch2_regional_regressions.md` and `.tex`.
 * **Explicit Meaning of Every Letter & Symbol:**
   * $Y_{i,t}$: Regional outcome variable in region $i$, year $t$ (such as older-worker `55–64` employment rate).
   * $\mathbf{X}_{i,t}'\boldsymbol{\beta}$: Vector of time-varying regional regressors and interaction terms (including old-age dependency, Mezzogiorno interaction terms, regional GDP per capita in PPS, and hospital beds per $100{,}000$ inhabitants) multiplied by their slope vector $\boldsymbol{\beta}$. Time-invariant macro-area main effects (`mezzogiorno_num`) are absorbed by $\alpha_i$.
@@ -131,10 +131,10 @@ $$
 \text{HealthyLifeShare}_{i,t} = 100 \times \frac{\text{HALE}_{i,t}}{\text{LE}_{i,t}}
 $$
 
-* **Real Case Use in Code:** Computed in `eu_oecd_macro_ingestion.py` across 43 EU-27 and OECD economies (`2000–2024`, $32$ variables) and plotted in `fig_ch3_le_vs_hale_gap.png` and `fig_ch3_ncd_vs_healthy_share.png`.
+* **Real Case Use in Code:** Computed in `eu_oecd_macro_ingestion.py` across 43 EU-27 and OECD economies (`2000–2024` ingestion / `2000–2023` econometric panel, $32$ variables) and plotted in `fig_ch3_le_vs_hale_gap.png` and `fig_ch3_ncd_vs_healthy_share.png`.
 * **Explicit Meaning of Every Letter & Symbol:**
   * $i$: Country (`iso3`).
-  * $t$: Calendar year (`year`, $2000\text{–}2024$).
+  * $t$: Calendar year (`year`).
   * $\text{LE}_{i,t}$: Life expectancy at birth in years (`SP.DYN.LE00.IN`, World Bank WDI).
   * $\text{HALE}_{i,t}$: Healthy Life Expectancy at birth in years (`WHOSIS_000002`, WHO GHO).
   * $\text{MorbidityGap}_{i,t}$: Difference in years between total life expectancy and healthy life expectancy.
@@ -162,7 +162,7 @@ $$
 \ln\left(\text{GDPpc}_{i,t}^{\text{PPP}}\right) = \beta_1 \text{OldAgeDep}_{i,t} + \beta_2 \text{NCD}_{i,t}^{(30\text{–}70)} + \beta_3 \text{InfMort}_{i,t} + \beta_4 \text{SILC}_{i,t} + \alpha_i + \gamma_t + \varepsilon_{i,t}
 $$
 
-* **Real Case Use in Code:** Estimated in `02_ch3_eu_oecd_panel_econometrics_1.0.3.R` (`Models 1–3`, exported to `table_ch3_panel_regressions.md` and `.tex`). Note that `SILC` enters the EU-27 specification (Model 3) where EU-SILC coverage is available.
+* **Real Case Use in Code:** Estimated in `02_ch3_eu_oecd_panel_econometrics_1.0.3.R` (`Models 1–3`, exported to `table_ch3_panel_regressions.md` and `.tex`). Note that `SILC` enters the EU-27 specification (Model 3, $N = 428$) where EU-SILC coverage is available.
 * **Explicit Meaning of Every Letter & Symbol:**
   * $\ln(\text{GDPpc}_{i,t}^{\text{PPP}})$: Natural log of constant 2021 PPP GDP per capita (`log_gdp_pc`).
   * $\text{OldAgeDep}_{i,t}$: Old-age dependency ratio (`SP.POP.DPND.OL`).
@@ -180,10 +180,10 @@ $$
 * **Real Case Use in Code:** Estimated in `02_ch3_eu_oecd_panel_econometrics_1.0.3.R` (`Models 4–5`, exported to `table_ch3_panel_regressions.md` and `.tex`).
 * **Explicit Meaning of Every Letter & Symbol:**
   * $\text{DebtGDP}_{i,t}^{\text{harm}}$: Harmonized general/central government debt ($\%$ of GDP).
-  * $\beta_1$: Slope on old-age dependency ($\hat{\beta}_1 = +2.690^{***}$ in the main debt specification).
-  * $\beta_2$: Slope on real per-capita GDP growth $g_{i,t}^{\text{GDPpc}}$.
-  * $\beta_3$: Direct slope on premature NCD mortality $\text{NCD}_{i,t}^{(30\text{–}70)}$ ($\hat{\beta}_3 = +5.079^{***}$).
-  * $\beta_4$: Interaction slope ($\hat{\beta}_4 = -0.141^{*}$) on $(\text{OldAgeDep}_{i,t} \times \text{NCD}_{i,t}^{(30\text{–}70)})$, capturing mortality selection dynamics.
+  * $\beta_1$: Slope on old-age dependency ($\hat{\beta}_1 = +2.690^{***}$ in Model 4; $+4.073^{***}$ in Model 5).
+  * $\beta_2$: Slope on real per-capita GDP growth $g_{i,t}^{\text{GDPpc}}$ ($\hat{\beta}_2 = -0.478^{*}$ in Model 4; $-0.681^{**}$ in Model 5).
+  * $\beta_3$: Direct slope on premature NCD mortality $\text{NCD}_{i,t}^{(30\text{–}70)}$ ($\hat{\beta}_3 = +5.079^{***}$ in Model 5).
+  * $\beta_4$: Interaction slope ($\hat{\beta}_4 = -0.141^{*}$ in Model 5) on $(\text{OldAgeDep}_{i,t} \times \text{NCD}_{i,t}^{(30\text{–}70)})$, capturing mortality selection dynamics.
   * $\alpha_i + \gamma_t + \varepsilon_{i,t}$: Country fixed effects (`iso3`), year fixed effects (`year`), and country-clustered residual error.
 
 ---
@@ -204,7 +204,7 @@ $$
 \text{SectorSeniorShare}_{i,s,t}^{(65+)} = 100 \times \frac{\text{Emp}_{i,s,t}^{(65+)}}{\text{Emp}_{i,s,t}^{(15\text{–}64)} + \text{Emp}_{i,s,t}^{(65+)}}
 $$
 
-* **Real Case Use in Code:** Computed in `workforce_ageing_ingestion.py` (`02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv`, $3{,}200$ rows, `2005–2024`) from Eurostat `lfsa_egan2` across NACE Rev. 2 sectors (`TOTAL`, `C`, `F`, `G`, `J`, `O`, `P`, `Q`), visualized in `fig_ch4_sectoral_mature_share_italy.png`.
+* **Real Case Use in Code:** Computed in `workforce_ageing_ingestion.py` (`02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv`, `2005–2024`) from Eurostat `lfsa_egan2` across NACE Rev. 2 sectors (`TOTAL`, `C`, `F`, `G`, `J`, `O`, `P`, `Q`), visualized in `fig_ch4_sectoral_mature_share_italy.png`.
 * **Explicit Meaning of Every Letter & Symbol:**
   * $i$: Country (`geo_code`).
   * $s$: NACE Rev. 2 sector (`nace_r2`).
@@ -292,7 +292,7 @@ Q_{0.75,k} = \text{Quantile}_{0.75}\left(\{X_{j,k}\}_{j \in G_{\text{All}}}\righ
 $$
 
 $$
-\Delta_{k}^{\text{Peer}} = X_{\text{ITA},k} - \bar{X}_{k}^{\text{EU/OECD}}, \qquad \Delta_{k}^{\text{TopQ}} = X_{\text{ITA},k} - Q_{0.75,k}
+\Delta_{k}^{\text{Peer}} = X_{\text{ITA},k} - \bar{X}_{k}^{\text{All}}, \qquad \Delta_{k}^{\text{TopQ}} = X_{\text{ITA},k} - Q_{0.75,k}
 $$
 
 * **Real Case Use in Code:** Computed in `conclusions_synthesis.py` (`02_data_processed/ch6_conclusions/ch6_draghi_thesis_panel.csv` and `04_outputs/ch6_conclusions/table_ch6_draghi_thesis_synthesis.csv`/`.md`), visualized in `fig_ch6_italy_benchmark_gaps.png` and `fig_ch6_policy_quadrant_retention_digital.png`.
@@ -303,4 +303,5 @@ $$
   * $G_{\text{EU/OECD}}$: Subset of dual EU & OECD peer economies; $G_{\text{All}}$ is the full $18$-country synthesis sample ($|G_{\text{All}}| = 18$).
   * $\bar{X}_{k}^{\text{EU/OECD}}$, $\bar{X}_{k}^{\text{All}}$: Arithmetic means across dual EU/OECD peers and all $18$ countries.
   * $Q_{0.75,k}$: $75\text{th}$ percentile (top-quartile cutoff) across all $18$ countries.
-  * $\Delta_{k}^{\text{Peer}}$, $\Delta_{k}^{\text{TopQ}}$: Italy's benchmark gap relative to the EU/OECD peer mean and relative to the top-quartile threshold.
+  * $\Delta_{k}^{\text{Peer}}$, $\Delta_{k}^{\text{TopQ}}$: Italy's benchmark gap relative to the all-peers mean (`Italy − Peers` in `Table 6.1`) and relative to the top-quartile threshold (`P75`).
+```[cite: 47]

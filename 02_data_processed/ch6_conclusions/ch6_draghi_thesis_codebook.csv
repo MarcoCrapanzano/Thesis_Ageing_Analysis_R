@@ -1,13 +1,13 @@
 variable_name,institution_database,indicator_code,description,unit,retrieved_utc,present_in_panel
-geo_code,Master Country Registry,ISO-2 / Eurostat geo,2-letter country / territory code,Identifier,2026-12-06T11:14:11Z,True
-iso3_code,Master Country Registry,ISO-3166 alpha-3,3-letter country code,Identifier,2026-12-06T11:14:11Z,True
-country_name,Master Country Registry,Country Name,Standardized country name,String,2026-12-06T11:14:11Z,True
-group_category,Marco Crapanzano Classification,Policy Cohort,"Country group (Italy, EU & OECD, OECD Only)",Category,2026-12-06T11:14:11Z,True
-older_emp_rate_55_64_pct,Chapter 4 / Eurostat LFS,"lfsi_emp_a (Y55-64, 2021–2024)",Employment rate of older workers aged 55–64 (%),Percent (%),2026-12-06T11:14:11Z,True
-training_rate_55_64_pct,Chapter 4 / Eurostat Adult Learning,"trng_lfse_01 (Y55-64, 2021–2024)","Adult learning participation rate, ages 55–64 (%)",Percent (%),2026-12-06T11:14:11Z,True
-mature_workforce_share_pct,Chapter 4 / Eurostat LFS,"lfsa_egan2 (TOTAL, 55+, 2021–2024)",Mature workforce share aged 55+ in total employment (%),Percent (%),2026-12-06T11:14:11Z,True
-dig_skills_55_74_pct,Chapter 5 / Eurostat Digital Society,"isoc_sk_dskl_i21 (Y55_74, I_DSK2_BAB)",Share of older adults (55–74) with basic/above-basic digital skills (%),Percent (%),2026-12-06T11:14:11Z,True
-dig_skills_25_54_pct,Chapter 5 / Eurostat Digital Society,"isoc_sk_dskl_i21 (Y25_54, I_DSK2_BAB)",Share of prime-age adults (25–54) with basic/above-basic digital skills (%),Percent (%),2026-12-06T11:14:11Z,True
-digital_age_gap_pp,Chapter 5 Derived,dig_skills_25_54_pct - dig_skills_55_74_pct,Prime-age minus older-adult (55–74) digital skills gap (pp),Percentage points,2026-12-06T11:14:11Z,True
-nurses_per_100k,Chapter 5 / Eurostat Health Care Resources,"hlth_rs_prsns (P_HTHAB, 2021–2024)","Practicing nurses per 100,000 inhabitants","Per 100,000 pop.",2026-12-06T11:14:11Z,True
-hospital_beds_per_100k,Chapter 5 / Eurostat Health Care Resources,"hlth_rs_bdsrg (P_HTHAB, HBEDT, 2021–2024)","Available hospital beds per 100,000 inhabitants","Per 100,000 pop.",2026-12-06T11:14:11Z,True
+geo_code,Master Country Registry,ISO-2 / Eurostat geo,2-letter country / territory code,Identifier,2026-12-07T11:12:05Z,True
+iso3_code,Master Country Registry,ISO-3166 alpha-3,3-letter country code,Identifier,2026-12-07T11:12:05Z,True
+country_name,Master Country Registry,Country Name,Standardized country name,String,2026-12-07T11:12:05Z,True
+group_category,Marco Crapanzano Classification,Policy Cohort,"Country group (Italy, EU & OECD, OECD Only)",Category,2026-12-07T11:12:05Z,True
+older_emp_rate_55_64_pct,Chapter 4 / Eurostat LFS,"lfsi_emp_a (Y55-64, 2021–2024)",Employment rate of older workers aged 55–64 (%),Percent (%),2026-12-07T11:12:05Z,True
+training_rate_55_64_pct,Chapter 4 / Eurostat Adult Learning,"trng_lfse_01 (Y55-64, 2021–2024)","Adult learning participation rate, ages 55–64 (%)",Percent (%),2026-12-07T11:12:05Z,True
+mature_workforce_share_pct,Chapter 4 / Eurostat LFS,"lfsa_egan2 (TOTAL, 55+, 2021–2024)",Mature workforce share aged 55+ in total employment (%),Percent (%),2026-12-07T11:12:05Z,True
+dig_skills_55_74_pct,Chapter 5 / Eurostat Digital Society,"isoc_sk_dskl_i21 (Y55_74, I_DSK2_BAB)",Share of older adults (55–74) with basic/above-basic digital skills (%),Percent (%),2026-12-07T11:12:05Z,True
+dig_skills_25_54_pct,Chapter 5 / Eurostat Digital Society,"isoc_sk_dskl_i21 (Y25_54, I_DSK2_BAB)",Share of prime-age adults (25–54) with basic/above-basic digital skills (%),Percent (%),2026-12-07T11:12:05Z,True
+digital_age_gap_pp,Chapter 5 Derived,dig_skills_25_54_pct - dig_skills_55_74_pct,Prime-age minus older-adult (55–74) digital skills gap (pp),Percentage points,2026-12-07T11:12:05Z,True
+nurses_per_100k,Chapter 5 / Eurostat Health Care Resources,"hlth_rs_prsns (P_HTHAB, 2021–2024)","Practicing nurses per 100,000 inhabitants","Per 100,000 pop.",2026-12-07T11:12:05Z,True
+hospital_beds_per_100k,Chapter 5 / Eurostat Health Care Resources,"hlth_rs_bdsrg (P_HTHAB, HBEDT, 2021–2024)","Available hospital beds per 100,000 inhabitants","Per 100,000 pop.",2026-12-07T11:12:05Z,True

@@ -1,72 +1,203 @@
-# Thesis Analysis Repository: Ageing Populations
+# Addressing the Challenges of Ageing Populations: Economic, Workforce, and Technological Perspectives
 
-**Thesis:** *Addressing the Challenges of Ageing Populations: Economic, Workforce, and Technological Perspectives* (LM-56, Sapienza University of Rome)  
-**Author:** Marco Crapanzano  
-**License:** Apache License, Version 2.0
+| Metadata | Details |
+| :--- | :--- |
+| **Author** | Marco Crapanzano |
+| **Programme** | Master of Science (MSc) in Health Economics (`LM-56`), Faculty of Economics, Sapienza University of Rome |
+| **Tech Stack** | Python `3.14` (`pandas`, `numpy`, `eurostat`, `wbgapi`, `requests`, `ruff`) · R `4.6.2` (`tidyverse`, `fixest`, `modelsummary`, `ragg`, `conflicted`, `ggrepel`, `systemfonts`) |
+| **Outputs** | 5 Harmonized Panels · 5 Econometric & Synthesis Tables (`Tables 2.1–6.1`) · 24 Print-Ready 600-DPI Figures |
+| **License** | Apache License, Version 2.0 (`LICENSE`) |
 
-## Project Overview
+---
 
-This repository contains the empirical code, data pipelines, econometric models, and figures for a Master's thesis examining population ageing across Italian regional micro-data, cross-national macroeconomic and health panels, sectoral labor-force dynamics, digital readiness, and healthcare workforce capacity.
+## Table of Contents
+1. [Abstract & Research Overview](#1-abstract--research-overview)
+2. [Empirical Architecture & Chapter Matrix](#2-empirical-architecture--chapter-matrix)
+3. [Repository Architecture (TIER & FAIR Aligned)](#3-repository-architecture-tier--fair-aligned)
+4. [Data Provenance & Statistical Taxonomies](#4-data-provenance--statistical-taxonomies)
+5. [Methodological & Software Engineering Standards](#5-methodological--software-engineering-standards)
+6. [System Requirements & Environment Setup](#6-system-requirements--environment-setup)
+7. [Reproducible Execution & Verification](#7-reproducible-execution--verification)
+8. [Documentation & Audit Index](#8-documentation--audit-index)
+9. [Citation & License](#9-citation--license)
 
-Work is divided between Python (`05_scripts/`)—which handles institutional API retrieval, panel harmonization, cross-chapter synthesis, and codebook generation—and R (`03_models/`), which estimates fixed-effects panel models (`fixest`) and renders 600-DPI figures (`ggplot2` + `ragg`) and regression tables (`modelsummary`) into `04_outputs/`. Raw data extracts remain untouched once saved, while every processed panel, regression table, and figure retains source attribution and sample-period metadata so results can be traced and re-run from scratch.
+---
 
-## Research Focus & Chapter Scope
+## 1. Abstract & Research Overview
 
-- **Chapter 1 (Introduction):** Sets out the research questions and multidisciplinary framing across economic, workforce, and technological dimensions.
-- **Chapter 2 (Italy Regional Micro-Perspective):** NUTS-2 regional panel (`2002–2023`, 20 regions) examining demographic ageing, Mezzogiorno differences, hospital bed capacity, cohort labor-force headcounts, and adult lifelong learning.
-- **Chapter 3 (EU-27 & OECD Macro-Fiscal & Health):** Cross-national panel (`2000–2024`, 43 economies) examining GDP per capita, public debt-to-GDP, life expectancy versus healthy life expectancy (`HALE`), and premature chronic disease burden.
-- **Chapter 4 (Sectoral & Cross-National Workforce Ageing):** Panel dataset (`2005–2024`) across NACE Rev. 2 sectors and EU/OECD comparators tracking mature (`55+`) and senior (`65+`) workforce shares, older-worker employment (`55–64`), and training participation.
-- **Chapter 5 (Technological & Healthcare Workforce Capacity):** Cross-national panel (`2010–2024`) comparing older-adult basic digital skills (`55–74` versus `25–54`), late-career employment, lifelong learning, and healthcare workforce and bed capacity.
-- **Chapter 6 (Conclusions & Policy Roadmap):** Cross-chapter synthesis benchmarking Italy against EU/OECD and top-quartile peers alongside competitiveness and policy priorities.
+This repository houses the end-to-end empirical pipeline, longitudinal datasets, two-way fixed-effects econometric models, and publication-grade visualizations for a Master's dissertation in Health Economics (`LM-56`, Sapienza University of Rome). The study investigates how population ageing interacts with sub-national economic disparities, sovereign debt sustainability, sectoral labor-force retention, adult lifelong learning, generational digital readiness, and healthcare system capacity.
 
-## Data Sources & Provenance
+To ensure full reproducibility and strict separation of concerns, the workflow is split into two deterministic layers:
+* **Data Engineering & Harmonization (`05_scripts/`, Python `3.14`):** Automates institutional API extraction (`Eurostat`, `ISTAT`, `World Bank WDI`, `WHO GHO`, `IMF WEO`), enforces strict cohort and taxonomy filtering, preserves structural missingness without silent interpolation, and generates machine- and human-readable codebooks (`02_data_processed/`).
+* **Econometric Estimation & Visualization (`03_models/`, R `4.6.2`):** Estimates two-way fixed-effects panel regressions via `fixest::feols()` with unit-clustered standard errors (`modelsummary`) and renders deterministic 600-DPI raster graphics (`ggplot2` + `ragg` + `ggrepel`) styled under World Bank DECDG visual guidelines (`04_outputs/`).
 
-Raw pulls are stored as fetched, and derived series record indicator codes, units, retrieval timestamps, and source provenance so data limitations remain visible during analysis and review:
+---
 
-- **Eurostat:** Regional labor force and demographics (`lfst_r_lfp2act`), NACE Rev. 2 employment (`lfsa_egan2`), older-worker employment (`lfsi_emp_a`), lifelong learning (`trng_lfse_01`), digital skills (`isoc_sk_dskl_i21`), health resources (`hlth_rs_prsns`, `hlth_rs_bdsrg`), and EU-SILC / Healthy Life Years (`hlth_silc_04`, `hlth_hlye`). Missing biennial digital-skills waves are left as `NA` rather than interpolated.
-- **World Bank (WDI):** Demographic, dependency, macroeconomic output, mortality, and health series queried via `wbgapi`.
-- **WHO Global Health Observatory:** Healthy Life Expectancy (`WHOSIS_000002`), used alongside life expectancy to evaluate healthy longevity and chronic disease burden rather than relying solely on self-reported health surveys.
-- **IMF (WEO):** General government gross debt (`GGXWDG_NGDP`), combined with World Bank debt fallback and row-level provenance tags (`debt_source_provenance`).
-- **Institutional & Comparative Context:** Italian regional and institutional context (Istat/INAIL/MEF/Ministry of Health) alongside EU and OECD benchmarks.
+## 2. Empirical Architecture & Chapter Matrix
 
-## Repository Structure
+Chapter 1 establishes the multidisciplinary theoretical and policy framework; Chapters 2 through 6 execute the empirical pipeline:
 
-Tracked directories and scripts use lowercase `snake_case` naming (`PEP 8`), with superseded script versions kept in `past_versions/` and temporary/OS artifacts (`.DS_Store`, `.Rhistory`, `__pycache__/`) excluded via `.gitignore`:
+| Chapter & Analytical Pillar | Sample & Horizon | Python Ingestion (`05_scripts/`) | R Models & Viz (`03_models/`) | Verified Outputs (`04_outputs/`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Ch. 2: Italy Regional Micro-Perspective**<br>*Sub-national disparities, Mezzogiorno divergence, hospital beds & cohort labor supply* | 20 Italian NUTS-2 regions<br>(`2002–2024` panel; `2002–2023` econometrics) | `ch2_italy_regional/`<br>`italy_regional_ingestion.py` | `01_ch2_italy_regional_econometrics_1.0.0.R`<br>`02_ch2_italy_regional_visualizations_1.0.0.R`<br>`03_ch2_italy_workforce_ageing_viz_1.0.0.R` | `table_ch2_regional_regressions.{md,tex}`<br>`8` 600-DPI `.png` figures + 2 diagnostic CSVs |
+| **Ch. 3: EU-27 & OECD Macro-Fiscal & Health**<br>*GDP per capita, harmonized sovereign debt, `LE` vs. `HALE`, & premature NCD mortality* | 43 EU-27 & OECD economies<br>(`2000–2024` panel; `2000–2023` econometrics) | `ch3_eu_oecd/`<br>`eu_oecd_macro_ingestion.py` | `02_ch3_eu_oecd_panel_econometrics_1.0.3.R`<br>`03_ch3_eu_oecd_visualizations_1.0.0.R` | `table_ch3_panel_regressions.{md,tex}`<br>`5` 600-DPI `.png` figures + 2 diagnostic CSVs |
+| **Ch. 4: Workforce Ageing Dynamics**<br>*NACE Rev. 2 sectoral mature (`55+`) & senior (`65+`) shares, cohort exit & training gaps* | Italy & EU/OECD peers across 8 NACE Rev. 2 sectors<br>(`2005–2024`) | `ch4_workforce_ageing/`<br>`workforce_ageing_ingestion.py` | `01_ch4_workforce_ageing_econometrics_1.0.0.R`<br>`02_ch4_workforce_ageing_visualizations_1.0.0.R` | `table_ch4_workforce_regressions.{md,tex}`<br>`4` 600-DPI `.png` figures + 1 diagnostic CSV |
+| **Ch. 5: Tech & Health Workforce Capacity**<br>*Generational digital skills gap (`25–54` vs. `55–74`), retention, practicing nursing & bed capacity* | Cross-national EU/OECD panel<br>(`2010–2024`) | `ch5_tech_health_workforce/`<br>`tech_health_workforce_ingestion.py` | `01_ch5_tech_health_workforce_econometrics_1.0.0.R`<br>`02_ch5_tech_health_workforce_visualizations_1.0.0.R` | `table_ch5_tech_health_regressions.{md,tex}`<br>`4` 600-DPI `.png` figures + 1 diagnostic CSV |
+| **Ch. 6: Cross-Pillar Synthesis & Roadmap**<br>*Peer & top-quartile (`P75`) gap benchmarking & Draghi competitiveness policy alignment* | 18 benchmark economies<br>(`2021–2024` latest consolidated waves) | `ch6_conclusions/`<br>`conclusions_synthesis.py` | `01_ch6_conclusions_visualizations_1.0.0.R`<br>`02_ch6_policy_roadmap_visualization_1.0.0.R` | `table_ch6_draghi_thesis_synthesis.{csv,md}`<br>`3` 600-DPI `.png` figures |
 
-- **`01_data_raw/`**: Raw API snapshots organized by chapter (`ch2_italy_regional/` through `ch6_conclusions/`).
-- **`02_data_processed/`**: Harmonized analytical panels (`*_panel.csv`) and variable codebooks (`*_codebook.csv`, `*_codebook.md`).
-- **`03_models/`**: Shared `ragg` and World Bank DECDG theme (`wb_style_theme.R`), `fixest` econometric scripts (`feols` with clustered standard errors and explicit `conflicted` preferences), and 600-DPI plotting scripts (`past_versions/` for prior iterations).
-- **`04_outputs/`**: Regression tables (`.md`, `.tex`), diagnostic CSVs, and 24 600-DPI PNG figures across Chapters 2–6.
-- **`05_scripts/`**: Modular Python ingestion and synthesis scripts (`italy_regional_ingestion.py`, `eu_oecd_macro_ingestion.py`, `workforce_ageing_ingestion.py`, `tech_health_workforce_ingestion.py`, `conclusions_synthesis.py`), `wb_style_viz.py`, and `past_versions/`.
-- **`docs/` & `assets/`**: Working index (`docs/working_index_3.0.md`), coding roadmap (`docs/thesis_coding_analysis_roadmap.md`), development log (`docs/research_development_audit_log.md`), methodological notes (`docs/methodological_audit.md`), bundled `Inter` and `JetBrainsMono` TrueType fonts (`assets/fonts/`) for consistent rendering across machines, and command reference (`assets/repository_commands_pipeline_reference.md`).
+---
 
-## System Requirements & Supported Platforms
+## 3. Repository Architecture (TIER & FAIR Aligned)
 
-### 1. Minimum & Recommended Hardware
+All tracked directories and files adhere to lowercase `snake_case` naming (`PEP 8`), immutable raw data separation (`TIER Protocol 4.0`), and `FAIR` metadata documentation:
 
-| Resource | Minimum Requirement | Recommended Specification |
-| :--- | :--- | :--- |
-| **Processor (CPU)** | 64-bit dual-core CPU (`x86_64` Intel/AMD or `arm64` / Apple Silicon M1+) | 64-bit quad-core+ CPU (Apple M-series or modern Intel Core / AMD Ryzen) |
-| **Memory (RAM)** | 4 GB RAM (sufficient for sequential chapter execution and 600-DPI `ragg` rendering) | 8 GB – 16 GB+ RAM (recommended for full-batch end-to-end regeneration) |
-| **Storage (Disk)** | 3 GB free disk space (for R, Python `.venv`, packages, raw/processed datasets, and 600-DPI figures) | 5 GB+ free SSD space |
-| **Network** | Active internet connection (required only when re-querying Eurostat, World Bank, WHO, and IMF APIs) | Broadband connection (offline execution supported when running R models on existing `02_data_processed/` panels) |
+```text
+Thesis_Ageing_Analysis_R/
+├── 01_data_raw/                  # Immutable institutional API snapshots (never modified in place)
+│   ├── ch2_italy_regional/       # italy_nuts2_istat_raw.csv
+│   ├── ch3_eu_oecd/              # wb_eu_oecd_raw.csv, who_hale_raw.csv, imf_weo_debt_raw.csv, eurostat_silc_hly_raw.csv
+│   ├── ch4_workforce_ageing/     # ch4_workforce_raw.csv
+│   ├── ch5_tech_health_workforce/# ch5_tech_health_raw.csv
+│   └── ch6_conclusions/          # ch6_draghi_thesis_raw.csv
+├── 02_data_processed/            # Harmonized panels (*_panel.csv) & variable codebooks (*_codebook.*)
+│   ├── ch2_italy_regional/       # ch2_italy_regional_panel.csv + _codebook.{csv,md}
+│   ├── ch3_eu_oecd/              # ch3_eu_oecd_macro_panel.csv + _codebook.{csv,md}
+│   ├── ch4_workforce_ageing/     # ch4_workforce_panel.csv + _codebook.{csv,md}
+│   ├── ch5_tech_health_workforce/# ch5_tech_health_panel.csv + _codebook.{csv,md}
+│   └── ch6_conclusions/          # ch6_draghi_thesis_panel.csv + ch6_draghi_thesis_codebook.csv
+├── 03_models/                    # R econometric models (fixest) & 600-DPI ggplot2/ragg scripts
+│   ├── wb_style_theme.R          # Shared World Bank DECDG typography, palette & ragg theme
+│   ├── ch2_italy_regional/       # 01_econometrics, 02_regional_viz, 03_workforce_ageing_viz
+│   ├── ch3_eu_oecd/              # 02_panel_econometrics, 03_visualizations
+│   ├── ch4_workforce_ageing/     # 01_econometrics, 02_visualizations
+│   ├── ch5_tech_health_workforce/# 01_econometrics, 02_visualizations
+│   └── ch6_conclusions/          # 01_conclusions_viz, 02_policy_roadmap_viz
+├── 04_outputs/                   # Publication-ready tables (Tables 2.1–6.1) & 24 600-DPI PNGs
+│   ├── ch2_italy_regional/       # table_ch2_regional_regressions.{md,tex} + 8 PNGs + 2 CSVs
+│   ├── ch3_eu_oecd/              # table_ch3_panel_regressions.{md,tex} + 5 PNGs + 2 CSVs
+│   ├── ch4_workforce_ageing/     # table_ch4_workforce_regressions.{md,tex} + 4 PNGs + 1 CSV
+│   ├── ch5_tech_health_workforce/# table_ch5_tech_health_regressions.{md,tex} + 4 PNGs + 1 CSV
+│   └── ch6_conclusions/          # table_ch6_draghi_thesis_synthesis.{csv,md} + 3 PNGs
+├── 05_scripts/                   # Modular Python API ingestion & synthesis pipelines
+│   ├── __init__.py
+│   ├── wb_style_viz.py
+│   ├── ch2_italy_regional/       # italy_regional_ingestion.py + past_versions/
+│   ├── ch3_eu_oecd/              # eu_oecd_macro_ingestion.py + past_versions/
+│   ├── ch4_workforce_ageing/     # workforce_ageing_ingestion.py
+│   ├── ch5_tech_health_workforce/# tech_health_workforce_ingestion.py
+│   └── ch6_conclusions/          # conclusions_synthesis.py
+├── assets/
+│   ├── fonts/                    # Bundled Inter & JetBrainsMono TrueType fonts for cross-OS rendering
+│   ├── repository_commands_pipeline_reference.md
+│   └── snippet.md
+├── docs/
+│   ├── audit/                    # Methodological, compliance, development log & finalization audits
+│   ├── empirical_findings/       # Chapter 2–6 empirical findings, defense matrix & manuscript snippets
+│   ├── reference_frameworks/     # Draghi (2024), FAIR (2016), PEP 8, Tidyverse & R reference PDFs
+│   ├── curriculum_ssd_thesis_mapping.md
+│   ├── mathematical_econometric_formulas_reference.md
+│   ├── thesis_coding_analysis_roadmap.md
+│   └── working_index_3.0.md
+├── pyproject.toml                # Python package dependencies & Ruff linter configuration
+├── LICENSE                       # Apache License, Version 2.0
+└── README.md
+```
 
-### 2. Compatible Operating Systems & Computers
+---
 
-The code is cross-platform and runs on 64-bit desktops, laptops, workstations, and Linux servers/VMs meeting the `Python 3.14` and `R 4.6.2` runtime baselines:
+## 4. Data Provenance & Statistical Taxonomies
 
-| Platform & Computer Class | Supported Operating Systems | CPU Architecture & Notes |
-| :--- | :--- | :--- |
-| **macOS**<br>MacBook Air / Pro, iMac, Mac mini, Mac Studio | • **Apple Silicon (M1, M2, M3, M4+):** macOS 14 (Sonoma), macOS 15 (Sequoia), macOS 26 (Tahoe) or later<br>• **Intel Macs (`x86_64`):** macOS 11 (Big Sur) through macOS 26 or later | Native `arm64` (`R-4.6.2-arm64.pkg`) and `x86_64` (`R-4.6.2-x86_64.pkg`) builds plus universal2 `Python 3.14`; uses `systemfonts` and `ragg` with bundled project fonts. |
-| **Windows PCs & Workstations**<br>64-bit Intel/AMD & Windows-on-ARM laptops/desktops | • Windows 10 (64-bit with UCRT) or Windows 11 (64-bit)<br>• Windows Server 2016 / 2019 / 2022 or later | 64-bit `x86_64` (`R-4.6.2-win.exe` + `Python 3.14` 64-bit) and Windows ARM64 Python support; install `Rtools45` only if compiling R packages from source. |
-| **Linux Desktops, Servers & Cloud VMs**<br>Ubuntu/Debian, Fedora/RHEL/Rocky/AlmaLinux, Arch, openSUSE | • Ubuntu 22.04 LTS, 24.04 LTS, 26.04 LTS or Debian 11/12/13+<br>• RHEL / AlmaLinux / Rocky Linux 8/9/10+, Fedora, openSUSE, Arch Linux | Supports `amd64` (`x86_64`) and `arm64` (`aarch64`); requires system development headers (`libcurl`, `libssl`, `libxml2`, `libfontconfig1-dev`, `libharfbuzz-dev`, `libfribidi-dev`, `libfreetype6-dev`) when building `ragg` and `systemfonts` from source. |
+Every series is mapped to official international statistical classifications and carries explicit source provenance:
 
-## Setup and Installation
+* **Eurostat (`eurostat` API):** Regional demographics, longevity, employment, labor force, GDP, lifelong learning, and hospital beds (`demo_r_pjanind2`, `demo_r_mlifexp`, `lfst_r_lfe2emprt`, `lfst_r_lfp2act`, `nama_10r_2gdp`, `trng_lfse_04`, `hlth_rs_bdsrg` across NUTS 2021 regions), NACE Rev. 2 sectoral employment (`lfsa_egan2`: `TOTAL`, `C`, `F`, `G`, `J`, `O`, `P`, `Q`), older-worker employment (`lfsi_emp_a`), adult lifelong learning (`trng_lfse_01`), digital competencies (`isoc_sk_dskl_i21`, `I_DSK2_BAB` explicitly filtered on `Y55_74` vs. `Y25_54`), SHA healthcare resources (`hlth_rs_prsns` restricted strictly to `PRACT` practicing headcounts; `hlth_rs_bdsrg`), and EU-SILC / Healthy Life Years (`hlth_silc_04`, `hlth_hlye`).
+* **World Bank WDI (`wbgapi`):** Demographic dependency (`SP.POP.DPND`, `SP.POP.DPND.OL`), constant-2021 PPP GDP per capita (`NY.GDP.PCAP.PP.KD`), life expectancy (`SP.DYN.LE00.IN`), infant mortality (`SP.DYN.IMRT.IN`), and premature chronic NCD mortality (`SH.DYN.NCOM.ZS`, ages `30–70`).
+* **WHO Global Health Observatory:** Healthy Life Expectancy at birth (`WHOSIS_000002`), paired with World Bank life expectancy to measure longevity-healthspan morbidity gaps (`LE - HALE`) and healthy life shares (`HALE / LE %`).
+* **IMF World Economic Outlook (WEO):** General government gross debt (`GGXWDG_NGDP`), harmonized with World Bank central government debt (`GC.DOD.TOTL.GD.ZS`) fallback and row-level provenance flags (`debt_source_provenance`).
+* **Italian Institutional Context:** Regional macro-areas (`North-West`, `North-East`, `Center`, `South & Islands` / *Mezzogiorno*) and institutional policy context (`ISTAT`, `INAIL`, `MEF`, `Ministry of Health`).
 
-### 1. Python Environment (`.venv` & `pip`)
+---
 
+## 5. Methodological & Software Engineering Standards
+
+1. **Econometric Identification Discipline:** All panel specifications (`Tables 2.1–5.1`) estimate two-way fixed effects (`unit + year`, or `country × sector + year` in Chapter 4) via `fixest::feols()` with standard errors clustered at the highest administrative/sovereign sampling unit (`~istat_code`, `~iso3`, or `~geo_code`). Parameters are strictly interpreted as **within-unit conditional associations** rather than structural causal claims.
+2. **Transparent Missing-Value Semantics:** Off-survey calendar years in biennial surveys (e.g., `2022` and `2024` in Eurostat `isoc_sk_dskl_i21`) and post-2021 coverage breaks are preserved as explicit `NA` / `nan` values rather than masked by silent interpolation.
+3. **Deterministic R & Python Execution:** All scripts run from the repository root using relative paths (zero machine-specific `setwd()` or `/Users/...` calls), explicit R namespace conflict resolution (`conflicted::conflict_prefer()`), and fixed random seeds (`set.seed(42)`) for `ggrepel` label placement.
+4. **Publication-Grade Visual Standards:** All 24 figures render at **600 DPI** via `ragg::agg_png` using bundled `Inter` and `JetBrainsMono` fonts (`assets/fonts/`) and a colorblind-safe World Bank DECDG semantic palette (`#002244` Deep Navy, `#0071BC` Cerulean Blue, `#009CA6` Teal, `#C8102E` Crimson for Italy).
+
+---
+
+## 6. System Requirements & Environment Setup
+
+### Hardware & Platform Compatibility
+* **Hardware:** Minimum 64-bit dual-core CPU, 4 GB RAM, and 3 GB disk space; recommended 64-bit quad-core+ CPU (Apple Silicon M-series or modern Intel/AMD), 8–16 GB RAM, and 5 GB+ SSD space.
+* **Supported OS:** **macOS** (`11+`, native `arm64` & `x86_64`), **Windows** (`10/11` 64-bit; `Rtools45` if compiling R packages from source), and **Linux** (`Ubuntu 22.04/24.04+`, `Debian`, `RHEL/Rocky/AlmaLinux`; install `libcurl`, `libssl`, `libxml2`, `libfontconfig1-dev`, `libharfbuzz-dev`, `libfribidi-dev`, `libfreetype6-dev` if building `ragg` and `systemfonts` from source).
+* **Network:** Required only when re-fetching live API extracts (`05_scripts/`); R econometric and visualization scripts (`03_models/`) run fully offline against `02_data_processed/`.
+
+### 1. Python Environment (`Python 3.14` + `.venv`)
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -e ".[dev]"
+```
+
+### 2. R Environment (`R 4.6.2`)
+```bash
+Rscript -e 'pkgs <- c("tidyverse", "conflicted", "fixest", "modelsummary", "ragg", "scales", "ggrepel", "systemfonts"); missing <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]; if (length(missing)) install.packages(missing, repos = "https://cloud.r-project.org")'
+```
+
+---
+
+## 7. Reproducible Execution & Verification
+
+Always execute commands from the **repository root** (`Thesis_Ageing_Analysis_R/`).
+
+### Full End-to-End Pipeline (Fail-Fast Batch)
+```bash
+python 05_scripts/ch2_italy_regional/italy_regional_ingestion.py && \
+Rscript 03_models/ch2_italy_regional/01_ch2_italy_regional_econometrics_1.0.0.R && \
+Rscript 03_models/ch2_italy_regional/02_ch2_italy_regional_visualizations_1.0.0.R && \
+Rscript 03_models/ch2_italy_regional/03_ch2_italy_workforce_ageing_viz_1.0.0.R && \
+python 05_scripts/ch3_eu_oecd/eu_oecd_macro_ingestion.py && \
+Rscript 03_models/ch3_eu_oecd/02_ch3_eu_oecd_panel_econometrics_1.0.3.R && \
+Rscript 03_models/ch3_eu_oecd/03_ch3_eu_oecd_visualizations_1.0.0.R && \
+python 05_scripts/ch4_workforce_ageing/workforce_ageing_ingestion.py && \
+Rscript 03_models/ch4_workforce_ageing/01_ch4_workforce_ageing_econometrics_1.0.0.R && \
+Rscript 03_models/ch4_workforce_ageing/02_ch4_workforce_ageing_visualizations_1.0.0.R && \
+python 05_scripts/ch5_tech_health_workforce/tech_health_workforce_ingestion.py && \
+Rscript 03_models/ch5_tech_health_workforce/01_ch5_tech_health_workforce_econometrics_1.0.0.R && \
+Rscript 03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0.R && \
+python 05_scripts/ch6_conclusions/conclusions_synthesis.py && \
+Rscript 03_models/ch6_conclusions/01_ch6_conclusions_visualizations_1.0.0.R && \
+Rscript 03_models/ch6_conclusions/02_ch6_policy_roadmap_visualization_1.0.0.R
+```
+
+### Code Quality & Output Integrity Checks
+```bash
+# 1. Python syntax & PEP 8 / Ruff lint verification
+python3 -m py_compile $(find 05_scripts -maxdepth 2 -name "*.py" | sort)
+ruff check 05_scripts/
+
+# 2. Verify all 24 600-DPI figures are generated
+find 04_outputs -name "fig_ch*.png" | wc -l
+```
+
+*(For individual chapter runs, VSCodium CLI workflows, Git/GitHub operations, Pandoc manuscript compilation, and macOS repository maintenance, see `assets/repository_commands_pipeline_reference.md`.)*
+
+---
+
+## 8. Documentation & Audit Index
+
+* **Manuscript Architecture & Roadmap:** `docs/working_index_3.0.md` · `docs/thesis_coding_analysis_roadmap.md`
+* **Empirical Findings & Defense:** `docs/empirical_findings/` (`chapter_2_*` through `chapter_6_*`, `draghi_report_citations_thesis_defense_matrix.md`, `supplementary_academic_literature_snippets_sapienza_compliant.md`, `thesis_manuscript_empirical_snippets_by_working_index.md`)
+* **Methodological & Academic Audits (`docs/audit/`):** `methodological_audit.md` · `international_research_academic_coding_standards_compliance_audit.md` · `research_development_audit_log.md` · `thesis_finalization_audit_bulletproof_action_plan.md`
+* **Mathematical, Curriculum & Reference Frameworks:** `docs/mathematical_econometric_formulas_reference.md` · `docs/curriculum_ssd_thesis_mapping.md` · `docs/reference_frameworks/`
+
+---
+
+## 9. Citation & License
+
+* **Code & Documentation License:** Distributed under the **Apache License, Version 2.0** (see `LICENSE`).
+* **Statistical Data Attribution:** Underlying primary datasets remain subject to the respective public-data attribution terms of Eurostat, ISTAT, the World Bank, the World Health Organization (WHO), and the International Monetary Fund (IMF).
+* **Academic Citation:**
+  > Crapanzano, M. (2026). *Addressing the Challenges of Ageing Populations: Economic, Workforce, and Technological Perspectives* [Master's Thesis, MSc in Health Economics (LM-56), Sapienza University of Rome]. GitHub repository: `Thesis_Ageing_Analysis_R`.

@@ -1,6 +1,7 @@
 # ==============================================================================
 # Chapter 3: Ageing Populations - Regional and Global Perspectives (EU & OECD)
 # Script: 03_models/ch3_eu_oecd/02_ch3_eu_oecd_panel_econometrics_1.0.3.R
+# Author: Marco Crapanzano
 # Purpose: Estimate two-way fixed effects (Country + Year FE) panel regressions
 #          examining the impact of demographic ageing and chronic morbidity on
 #          economic growth (GDP per capita) and sovereign debt ratios, with
@@ -21,9 +22,14 @@ if (length(missing_packages) > 0) {
 
 invisible(lapply(required_packages, library, character.only = TRUE))
 
+panel_path <- "02_data_processed/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv"
+out_dir    <- "04_outputs/ch3_eu_oecd"
+stopifnot("Chapter 3 panel CSV not found." = file.exists(panel_path))
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+
 # 1. Load Harmonized Panel Data from Python Ingestion Pipeline
-df <- read_csv("02_data_processed/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv", show_col_types = FALSE) %>%
-  filter(year >= 2000, year <= 2023) %>%
+df <- read_csv(panel_path, show_col_types = FALSE) %>%
+  dplyr::filter(year >= 2000, year <= 2023) %>%
   mutate(
     log_gdp_pc = log(gdp_per_capita_ppp_const),
     log_pop = log(pop_total)
@@ -42,9 +48,8 @@ if (!"debt_to_gdp_harmonized" %in% names(df)) {
   df <- df %>% mutate(debt_to_gdp_harmonized = central_gov_debt_pct_gdp)
 }
 
-# Sub-samples for comparative robustness (EU-27 vs. Full EU/OECD Sample)
-df_eu <- df %>% filter(is_eu27 == TRUE)
-df_oecd <- df %>% filter(is_oecd == TRUE)
+# EU-27 sub-sample for Eurostat EU-SILC health indicator estimation
+df_eu <- df %>% dplyr::filter(is_eu27 == TRUE)
 
 # ------------------------------------------------------------------------------
 # 2. MODEL BLOCK A: DEMOGRAPHIC AGEING & ECONOMIC GROWTH (GDP PER CAPITA)
@@ -62,7 +67,6 @@ m2_gdp_health <- feols(
   cluster = ~iso3
 )
 
-# Model 3: Use EU-SILC Chronic Morbidity if available, else WHO LE-HALE Morbidity Gap
 has_eu_silc <- ("eu_chronic_morbidity_pct" %in% names(df_eu)) && any(!is.na(df_eu$eu_chronic_morbidity_pct))
 
 if (has_eu_silc) {
@@ -101,53 +105,44 @@ m5_debt_interact <- feols(
 # ------------------------------------------------------------------------------
 # 4. EXPORT PUBLICATION-READY REGRESSION TABLES WITH SOURCE PROVENANCE
 # ------------------------------------------------------------------------------
-dir.create("04_outputs/ch3_eu_oecd", recursive = TRUE, showWarnings = FALSE)
-
 models_list <- list(
-  "(1) Log GDP pc (All)" = m1_gdp_base,
-  "(2) Log GDP pc + Health" = m2_gdp_health,
+  "(1) Log GDP pc (All)"       = m1_gdp_base,
+  "(2) Log GDP pc + Health"    = m2_gdp_health,
   "(3) Log GDP pc (EU Health)" = m3_gdp_eu_health,
-  "(4) Debt/GDP (All)" = m4_debt_base,
-  "(5) Debt/GDP Interaction" = m5_debt_interact
+  "(4) Debt/GDP (All)"         = m4_debt_base,
+  "(5) Debt/GDP Interaction"   = m5_debt_interact
 )
 
-# Publication-ready variable labels mapped to institutional indicator codes
 coef_labels <- c(
-  "dependency_ratio_old_age" = "Old-Age Dependency Ratio (% 65+ / 15-64)",
-  "log_pop" = "Log Total Population",
-  "chronic_ncd_mortality_30_70_pct" = "Premature NCD Mortality 30-70 (%)",
-  "infant_mortality_rate" = "Infant Mortality Rate (per 1,000 live births)",
-  "eu_chronic_morbidity_pct" = "Self-Reported Chronic Morbidity, EU-SILC (%)",
-  "years_lived_with_morbidity_proxy" = "Years Lived with Morbidity (LE - HALE)",
-  "gdp_pc_growth_pct" = "Real GDP per Capita Growth (%)",
+  "dependency_ratio_old_age"                                 = "Old-Age Dependency Ratio (% 65+ / 15-64)",
+  "log_pop"                                                  = "Log Total Population",
+  "chronic_ncd_mortality_30_70_pct"                          = "Premature NCD Mortality 30-70 (%)",
+  "infant_mortality_rate"                                    = "Infant Mortality Rate (per 1,000 live births)",
+  "eu_chronic_morbidity_pct"                                 = "Self-Reported Chronic Morbidity, EU-SILC (%)",
+  "years_lived_with_morbidity_proxy"                         = "Years Lived with Morbidity (LE - HALE)",
+  "gdp_pc_growth_pct"                                        = "Real GDP per Capita Growth (%)",
   "dependency_ratio_old_age:chronic_ncd_mortality_30_70_pct" = "Old-Age Dependency x Premature NCD Mortality"
 )
 
-# Explicit institutional source provenance notes
+table_title <- "Table 3.1: Demographic Ageing, Chronic Morbidity, Economic Output, and Sovereign Debt (EU-27 & OECD, 2000-2023)"
+
 table_notes <- list(
   "Standard errors clustered by country (ISO3) in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.",
-  "Sample: EU-27 and OECD-38 economies (43 countries), annual panel 2000-2023. All specifications include Country (ISO3) and Year fixed effects.",
+  "Sample: EU-27 and OECD-38 economies (43 countries), annual panel 2000-2023. All specifications include Country (ISO3) and Year fixed effects; estimates represent within-country conditional associations.",
+  "In Model (5), constitutive terms apply at zero on the interacted variable; evaluate marginal effects across observed sample values rather than extrapolating to zero.",
   "Sources: Marco Crapanzano's elaboration on World Bank World Development Indicators (WDI: NY.GDP.PCAP.PP.KD, SP.POP.TOTL, SP.POP.DPND.OL, SH.DYN.NCOM.ZS, SP.DYN.IMRT.IN, GC.DOD.TOTL.GD.ZS), IMF World Economic Outlook (WEO: GGXWDG_NGDP General Government Gross Debt % GDP), Eurostat EU-SILC (hlth_silc_04), and WHO Global Health Observatory (GHO: WHOSIS_000002)."
 )
 
-modelsummary(
-  models_list,
-  coef_map = coef_labels,
-  stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
-  gof_omit = "IC|Log|Adj|RMSE",
-  title = "Table 3.1: Demographic Ageing, Chronic Morbidity, Economic Output, and Sovereign Debt (EU-27 & OECD, 2000-2023)",
-  notes = table_notes,
-  output = "04_outputs/ch3_eu_oecd/table_ch3_panel_regressions.md"
-)
+for (ext in c("md", "tex")) {
+  modelsummary(
+    models_list,
+    coef_map = coef_labels,
+    stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
+    gof_omit = "IC|Log|Adj|RMSE",
+    title = table_title,
+    notes = table_notes,
+    output = file.path(out_dir, paste0("table_ch3_panel_regressions.", ext))
+  )
+}
 
-modelsummary(
-  models_list,
-  coef_map = coef_labels,
-  stars = c("*" = 0.1, "**" = 0.05, "***" = 0.01),
-  gof_omit = "IC|Log|Adj|RMSE",
-  title = "Table 3.1: Demographic Ageing, Chronic Morbidity, Economic Output, and Sovereign Debt (EU-27 & OECD, 2000-2023)",
-  notes = table_notes,
-  output = "04_outputs/ch3_eu_oecd/table_ch3_panel_regressions.tex"
-)
-
-print("Chapter 3 Econometric Models (v1.0.3) with full institutional source citations successfully exported.")
+message("Chapter 3 Econometric Models (v1.0.3) with full institutional source citations successfully exported.")

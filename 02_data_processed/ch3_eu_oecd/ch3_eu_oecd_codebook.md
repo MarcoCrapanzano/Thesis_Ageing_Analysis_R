@@ -2,7 +2,7 @@
 
 - **Dataset:** `02_data_processed/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv`
 - **Generator Script:** `05_scripts/ch3_eu_oecd/eu_oecd_macro_ingestion.py`
-- **Retrieval Timestamp (UTC):** `2026-12-06T11:13:26Z`
+- **Retrieval Timestamp (UTC):** `2026-12-07T11:04:03Z`
 - **Coverage:** 43 EU-27 and OECD-38 economies, 2000–2024
 
 | Variable Name | Institution / Database | Exact Indicator Code | Description | Unit |

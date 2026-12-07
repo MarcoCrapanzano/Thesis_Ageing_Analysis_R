@@ -4,10 +4,10 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-for (pkg in c("dplyr", "readr", "tidyr")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
+required_pkgs <- c("dplyr", "readr", "tidyr")
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
 
 library(dplyr)
@@ -19,9 +19,11 @@ FONT_FAMILY <- register_project_fonts_r(getwd())
 
 DIR_WRANGLE <- "02_data_processed/ch2_italy_regional"
 DIR_OUTPUTS <- "04_outputs/ch2_italy_regional"
+panel_path  <- file.path(DIR_WRANGLE, "ch2_italy_regional_panel.csv")
+stopifnot("Chapter 2 regional panel CSV not found." = file.exists(panel_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
-panel <- read_csv(file.path(DIR_WRANGLE, "ch2_italy_regional_panel.csv"), show_col_types = FALSE)
+panel <- read_csv(panel_path, show_col_types = FALSE)
 
 # Macro-area palette aligned with World Bank DECDG colorblind-safe colors
 MACRO_COLORS <- c(
@@ -32,7 +34,7 @@ MACRO_COLORS <- c(
 )
 
 latest_reg <- panel %>%
-  filter(year >= 2021, year <= 2024) %>%
+  dplyr::filter(year >= 2021, year <= 2024) %>%
   arrange(istat_code, year) %>%
   group_by(istat_code) %>%
   summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop")
@@ -45,8 +47,8 @@ yr_start_idx <- min(panel$year[!is.na(panel$old_age_index)])
 yr_end_idx   <- max(panel$year[!is.na(panel$old_age_index)])
 
 idx_shift <- panel %>%
-  filter(year %in% c(yr_start_idx, yr_end_idx)) %>%
-  select(istat_code, region_name, macro_area, year, old_age_index) %>%
+  dplyr::filter(year %in% c(yr_start_idx, yr_end_idx)) %>%
+  dplyr::select(istat_code, region_name, macro_area, year, old_age_index) %>%
   pivot_wider(names_from = year, values_from = old_age_index, names_prefix = "yr_") %>%
   rename(val_start = paste0("yr_", yr_start_idx), val_end = paste0("yr_", yr_end_idx)) %>%
   drop_na(val_start, val_end) %>%
@@ -57,7 +59,7 @@ idx_shift <- panel %>%
   )
 
 idx_points <- idx_shift %>%
-  select(region_label, val_start, val_end) %>%
+  dplyr::select(region_label, val_start, val_end) %>%
   pivot_longer(cols = c(val_start, val_end), names_to = "period", values_to = "index_val") %>%
   mutate(
     period_label = ifelse(
@@ -166,7 +168,7 @@ yr_span_macro <- wb_year_span(panel, "old_age_dependency_pct", 2002, 2024)
 
 end_macro <- macro_ts %>%
   group_by(macro_area) %>%
-  filter(year == max(year)) %>%
+  dplyr::filter(year == max(year)) %>%
   ungroup()
 
 p2_3 <- ggplot(macro_ts, aes(x = year, y = mean_dep, color = macro_area, linetype = macro_area)) +
@@ -211,7 +213,7 @@ yr_span_beds <- wb_year_span(panel, "hospital_beds_per_100k", 2019, 2024)
 yr_span_p65  <- wb_year_span(panel, "pop_65plus_share_pct", 2020, 2024)
 
 latest_beds <- panel %>%
-  filter(year >= 2019, year <= 2024) %>%
+  dplyr::filter(year >= 2019, year <= 2024) %>%
   arrange(istat_code, year) %>%
   group_by(istat_code) %>%
   summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop") %>%
@@ -252,3 +254,6 @@ p2_4 <- ggplot(latest_beds, aes(x = pop_65plus_share_pct, y = hospital_beds_per_
 save_wb_plot(p2_4, file.path(DIR_OUTPUTS, "fig_ch2_italy_hospital_beds_vs_ageing.png"), width = 11.2, height = 7.0)
 
 message("SUCCESS: Rendered all 4 Chapter 2 regional figures at 600 DPI via R/ragg.")
+```[cite: 29]
+
+If you meant to attach a different file or code snippet, please share it and I will review it directly.

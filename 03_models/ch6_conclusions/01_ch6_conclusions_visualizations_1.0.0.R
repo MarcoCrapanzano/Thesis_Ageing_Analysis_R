@@ -4,10 +4,10 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-for (pkg in c("dplyr", "readr", "tidyr")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
+required_pkgs <- c("dplyr", "readr", "tidyr")
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
 
 library(dplyr)
@@ -19,9 +19,18 @@ FONT_FAMILY <- register_project_fonts_r(getwd())
 
 DIR_WRANGLE <- "02_data_processed/ch6_conclusions"
 DIR_OUTPUTS <- "04_outputs/ch6_conclusions"
+synth_path  <- file.path(DIR_WRANGLE, "ch6_draghi_thesis_panel.csv")
+stopifnot("Chapter 6 synthesis CSV not found." = file.exists(synth_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
-synth <- read_csv(file.path(DIR_WRANGLE, "ch6_draghi_thesis_panel.csv"), show_col_types = FALSE)
+synth <- read_csv(synth_path, show_col_types = FALSE)
+
+if (!"older_emp_rate_55_64_pct" %in% names(synth) && "emp_55_64_pct" %in% names(synth)) {
+  synth <- synth %>% mutate(older_emp_rate_55_64_pct = emp_55_64_pct)
+}
+if (!"training_rate_55_64_pct" %in% names(synth) && "trng_55_64_pct" %in% names(synth)) {
+  synth <- synth %>% mutate(training_rate_55_64_pct = trng_55_64_pct)
+}
 
 GROUP_COLORS <- c(
   "Italy"     = WB_COLORS$italy,

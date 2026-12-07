@@ -36,7 +36,10 @@
 +===========================================+=======================+=====================+=================+===============+
 | Standard errors clustered by country in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.                                |
 +===========================================+=======================+=====================+=================+===============+
-| Sample: Italy, EU-27/EEA, and OECD comparators, 2010–2024, with country and year fixed effects.                           |
+| Panel window 2010–2024; effective estimation N varies by indicator availability (N = 34 across biennial 2021–2023         |
+| digital-skills waves; N = 181 for healthcare capacity models), with country and year fixed effects.                       |
++===========================================+=======================+=====================+=================+===============+
+| Estimates capture within-country conditional associations, not structural causality.                                      |
 +===========================================+=======================+=====================+=================+===============+
 | Sources: Marco Crapanzano's elaboration on Eurostat Digital Society, Health Care Resources, and LFS datasets.             |
 +===========================================+=======================+=====================+=================+===============+

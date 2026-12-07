@@ -1,27 +1,31 @@
 # ==============================================================================
 # Chapter 5: Technological & Healthcare Workforce Visualizations (600-DPI R/ragg)
-# Script: 03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0.R
+# Script: 03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0_2.R
 # Author: Marco Crapanzano
 # ==============================================================================
 
-for (pkg in c("dplyr", "readr", "tidyr")) {
-  if (!requireNamespace(pkg, quietly = TRUE)) {
-    install.packages(pkg, repos = "https://cloud.r-project.org")
-  }
+required_pkgs <- c("dplyr", "readr", "tidyr", "ggplot2", "ggrepel")
+missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
 
 library(dplyr)
 library(readr)
 library(tidyr)
+library(ggplot2)
+library(ggrepel)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
 
 DIR_WRANGLE <- "02_data_processed/ch5_tech_health_workforce"
 DIR_OUTPUTS <- "04_outputs/ch5_tech_health_workforce"
+panel_path  <- file.path(DIR_WRANGLE, "ch5_tech_health_panel.csv")
+stopifnot("Chapter 5 panel CSV not found." = file.exists(panel_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
-panel <- read_csv(file.path(DIR_WRANGLE, "ch5_tech_health_panel.csv"), show_col_types = FALSE)
+panel <- read_csv(panel_path, show_col_types = FALSE)
 
 GROUP_COLORS <- c(
   "Italy"     = WB_COLORS$italy,
@@ -36,7 +40,7 @@ latest_single <- function(df, col_name) {
     group_by(geo_code) %>%
     slice_tail(n = 1) %>%
     ungroup() %>%
-    select(geo_code, country_name, group_category, !!sym(col_name))
+    dplyr::select(geo_code, country_name, group_category, all_of(col_name))
 }
 
 # ==============================================================================
@@ -89,7 +93,7 @@ dig_paired <- panel %>%
   mutate(country_label = factor(country_name, levels = country_name))
 
 dig_pts <- dig_paired %>%
-  select(country_label, dig_skills_55_74_pct, dig_skills_25_54_pct) %>%
+  dplyr::select(country_label, dig_skills_55_74_pct, dig_skills_25_54_pct) %>%
   pivot_longer(cols = c(dig_skills_55_74_pct, dig_skills_25_54_pct), names_to = "cohort", values_to = "pct") %>%
   mutate(
     cohort_label = ifelse(cohort == "dig_skills_55_74_pct", "Ages 55–74", "Ages 25–54")
@@ -156,7 +160,7 @@ p5_3 <- ggplot(nurs_df, aes(x = nurses_per_100k, y = country_label, fill = group
   theme_wb(base_family = FONT_FAMILY, grid_axis = "x") +
   scale_y_discrete()
 
-save_wb_plot(p5_3, file.path(DIR_OUTPUTS, "fig_ch5_practicing_physicians_per_100k.png"), width = 10.8, height = 7.6)
+save_wb_plot(p5_3, file.path(DIR_OUTPUTS, "fig_ch5_practicing_nurses_per_100k.png"), width = 10.8, height = 7.6)
 
 # ==============================================================================
 # FIGURE 5.4: OLDER-WORKER EMPLOYMENT (55–64) VS. DIGITAL SKILLS (55–74)
@@ -167,7 +171,7 @@ emp_55_latest <- panel %>%
   group_by(geo_code) %>%
   slice_tail(n = 1) %>%
   ungroup() %>%
-  select(geo_code, emp_55_val = older_emp_rate_55_64_pct)
+  dplyr::select(geo_code, emp_55_val = older_emp_rate_55_64_pct)
 
 sub_54 <- dig_paired %>%
   inner_join(emp_55_latest, by = "geo_code") %>%
