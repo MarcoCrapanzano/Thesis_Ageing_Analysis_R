@@ -4,7 +4,7 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-required_pkgs <- c("dplyr", "readr", "tidyr")
+required_pkgs <- c("dplyr", "readr", "tidyr", "ggplot2")
 missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) {
   stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
@@ -13,6 +13,7 @@ if (length(missing_pkgs) > 0) {
 library(dplyr)
 library(readr)
 library(tidyr)
+library(ggplot2)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
@@ -27,12 +28,31 @@ smoke_file <- file.path(DIR_OUTPUTS, "_style_smoke_test.png")
 if (file.exists(smoke_file)) file.remove(smoke_file)
 
 panel <- read_csv(panel_path, show_col_types = FALSE)
+stopifnot("Chapter 3 macro panel CSV is empty." = nrow(panel) > 0)
+
+last_non_na <- function(x) {
+  vals <- x[!is.na(x)]
+  if (length(vals) == 0) return(x[NA_integer_])
+  vals[length(vals)]
+}
 
 latest_df <- panel %>%
   dplyr::filter(year >= 2020, year <= 2023) %>%
   arrange(iso3, year) %>%
   group_by(iso3) %>%
-  summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop")
+  summarise(
+    country_name                     = last_non_na(country_name),
+    bloc_group                       = last_non_na(bloc_group),
+    dependency_ratio_total           = last_non_na(dependency_ratio_total),
+    debt_to_gdp_harmonized           = last_non_na(debt_to_gdp_harmonized),
+    pop_retired_65plus_pct           = last_non_na(pop_retired_65plus_pct),
+    life_expectancy_birth            = last_non_na(life_expectancy_birth),
+    healthy_life_expectancy_hale     = last_non_na(healthy_life_expectancy_hale),
+    years_lived_with_morbidity_proxy = last_non_na(years_lived_with_morbidity_proxy),
+    healthy_life_share_pct           = last_non_na(healthy_life_share_pct),
+    chronic_ncd_mortality_30_70_pct  = last_non_na(chronic_ncd_mortality_30_70_pct),
+    .groups = "drop"
+  )
 
 # ==============================================================================
 # FIGURE 1: DEMOGRAPHIC DEPENDENCY VS. SOVEREIGN DEBT (MAJOR NATIONS ONLY)
@@ -331,6 +351,7 @@ p3 <- ggplot(hale_df) +
     "Total Life Expectancy at Birth (LE)"     = WB_COLORS$eu_oecd
   )) +
   scale_x_continuous(limits = c(61, 87.5), breaks = seq(65, 85, 5)) +
+  scale_y_discrete() +
   labs(
     title    = "Longevity vs. Years Lived in Suboptimal Health Across EU-27 & OECD",
     subtitle = sprintf("Gap between Total Life Expectancy (LE, %s) and Healthy Life Expectancy (HALE, %s) at birth; all 43 economies annotated", yr_span_le, yr_span_hale),

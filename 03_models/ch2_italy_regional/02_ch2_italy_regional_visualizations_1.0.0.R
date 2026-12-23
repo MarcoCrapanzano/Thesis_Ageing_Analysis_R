@@ -4,7 +4,7 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-required_pkgs <- c("dplyr", "readr", "tidyr")
+required_pkgs <- c("dplyr", "readr", "tidyr", "ggplot2")
 missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) {
   stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
@@ -13,6 +13,7 @@ if (length(missing_pkgs) > 0) {
 library(dplyr)
 library(readr)
 library(tidyr)
+library(ggplot2)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
@@ -24,6 +25,7 @@ stopifnot("Chapter 2 regional panel CSV not found." = file.exists(panel_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
 panel <- read_csv(panel_path, show_col_types = FALSE)
+stopifnot("Chapter 2 regional panel CSV is empty." = nrow(panel) > 0)
 
 # Macro-area palette aligned with World Bank DECDG colorblind-safe colors
 MACRO_COLORS <- c(
@@ -33,29 +35,46 @@ MACRO_COLORS <- c(
   "South & Islands" = WB_COLORS$italy      # #C8102E High-Contrast Crimson
 )
 
+last_non_na <- function(x) {
+  vals <- x[!is.na(x)]
+  if (length(vals) == 0) return(x[NA_integer_])
+  vals[length(vals)]
+}
+
 latest_reg <- panel %>%
   dplyr::filter(year >= 2021, year <= 2024) %>%
   arrange(istat_code, year) %>%
   group_by(istat_code) %>%
-  summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop")
+  summarise(
+    region_name            = last_non_na(region_name),
+    macro_area             = last_non_na(macro_area),
+    old_age_dependency_pct = last_non_na(old_age_dependency_pct),
+    emp_rate_55_64_pct     = last_non_na(emp_rate_55_64_pct),
+    regional_gdp_pc_pps    = last_non_na(regional_gdp_pc_pps),
+    pop_65plus_share_pct   = last_non_na(pop_65plus_share_pct),
+    hospital_beds_per_100k = last_non_na(hospital_beds_per_100k),
+    .groups = "drop"
+  )
 
 # ==============================================================================
 # FIGURE 2.1: RANKED OLD-AGE INDEX SHIFT ACROSS ITALY'S 20 REGIONS (2002 VS LATEST)
 # ==============================================================================
 yr_span_idx  <- wb_year_span(panel, "old_age_index", 2002, 2024)
-yr_start_idx <- min(panel$year[!is.na(panel$old_age_index)])
-yr_end_idx   <- max(panel$year[!is.na(panel$old_age_index)])
+valid_idx_yr <- panel$year[!is.na(panel$old_age_index)]
+stopifnot("No non-missing old_age_index observations in Chapter 2 panel." = length(valid_idx_yr) > 0)
+yr_start_idx <- min(valid_idx_yr)
+yr_end_idx   <- max(valid_idx_yr)
 
 idx_shift <- panel %>%
   dplyr::filter(year %in% c(yr_start_idx, yr_end_idx)) %>%
   dplyr::select(istat_code, region_name, macro_area, year, old_age_index) %>%
   pivot_wider(names_from = year, values_from = old_age_index, names_prefix = "yr_") %>%
-  rename(val_start = paste0("yr_", yr_start_idx), val_end = paste0("yr_", yr_end_idx)) %>%
+  rename(val_start = all_of(paste0("yr_", yr_start_idx)), val_end = all_of(paste0("yr_", yr_end_idx))) %>%
   drop_na(val_start, val_end) %>%
   arrange(val_end) %>%
   mutate(
     region_label = factor(region_name, levels = region_name),
-    delta_label  = sprintf("+%.0f", val_end - val_start)
+    delta_label  = sprintf("%+.0f", val_end - val_start)
   )
 
 idx_points <- idx_shift %>%
@@ -216,7 +235,13 @@ latest_beds <- panel %>%
   dplyr::filter(year >= 2019, year <= 2024) %>%
   arrange(istat_code, year) %>%
   group_by(istat_code) %>%
-  summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop") %>%
+  summarise(
+    region_name            = last_non_na(region_name),
+    macro_area             = last_non_na(macro_area),
+    pop_65plus_share_pct   = last_non_na(pop_65plus_share_pct),
+    hospital_beds_per_100k = last_non_na(hospital_beds_per_100k),
+    .groups = "drop"
+  ) %>%
   drop_na(pop_65plus_share_pct, hospital_beds_per_100k) %>%
   mutate(macro_area = factor(macro_area, levels = c("North-West", "North-East", "Center", "South & Islands")))
 
@@ -254,6 +279,3 @@ p2_4 <- ggplot(latest_beds, aes(x = pop_65plus_share_pct, y = hospital_beds_per_
 save_wb_plot(p2_4, file.path(DIR_OUTPUTS, "fig_ch2_italy_hospital_beds_vs_ageing.png"), width = 11.2, height = 7.0)
 
 message("SUCCESS: Rendered all 4 Chapter 2 regional figures at 600 DPI via R/ragg.")
-```[cite: 29]
-
-If you meant to attach a different file or code snippet, please share it and I will review it directly.

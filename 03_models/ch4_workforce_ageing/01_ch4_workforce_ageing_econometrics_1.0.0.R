@@ -11,12 +11,18 @@
 options(timeout = 300)
 options("modelsummary_format_numeric_latex" = "plain")
 
-required_packages <- c("tidyverse", "fixest", "modelsummary")
-missing_packages <- required_packages[!(required_packages %in% installed.packages()[, "Package"])]
-if (length(missing_packages) > 0) {
-  install.packages(missing_packages, repos = "https://cloud.r-project.org", dependencies = NA)
+required_pkgs <- c("dplyr", "readr", "fixest", "modelsummary")
+missing_pkgs <- required_pkgs[
+  !vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)
+]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
-invisible(lapply(required_packages, library, character.only = TRUE))
+
+library(dplyr)
+library(readr)
+library(fixest)
+library(modelsummary)
 
 panel_path <- "02_data_processed/ch4_workforce_ageing/ch4_workforce_panel.csv"
 out_dir    <- "04_outputs/ch4_workforce_ageing"
@@ -25,7 +31,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 df <- read_csv(panel_path, show_col_types = FALSE) %>%
   dplyr::filter(year >= 2005, year <= 2024) %>%
-  mutate(
+  dplyr::mutate(
     log_emp_total = ifelse(!is.na(emp_total_ths) & emp_total_ths > 0, log(emp_total_ths), NA_real_),
     cohort_55_64_share_pct = ifelse(
       !is.na(emp_55_64_ths) & !is.na(emp_total_ths) & emp_total_ths > 0,
@@ -34,8 +40,13 @@ df <- read_csv(panel_path, show_col_types = FALSE) %>%
     )
   )
 
+stopifnot("Chapter 4 panel CSV is empty after filtering (2005–2024)." = nrow(df) > 0)
+
 sector_df <- df %>% dplyr::filter(nace_r2 != "TOTAL")
 tot_df    <- df %>% dplyr::filter(nace_r2 == "TOTAL")
+
+stopifnot("Chapter 4 sector sub-sample is empty." = nrow(sector_df) > 0)
+stopifnot("Chapter 4 national TOTAL sub-sample is empty." = nrow(tot_df) > 0)
 
 # Model 1: Sectoral Mature Workforce Share & Employment Scale (Country-Sector + Year FE)
 m1_sec_mature <- feols(
@@ -44,14 +55,14 @@ m1_sec_mature <- feols(
   cluster = ~geo_code
 )
 
-# Model 2: Sectoral Mature Workforce Share & Adult Training (55-64)
+# Model 2: Sectoral Mature Workforce Share & Adult Training (55–64)
 m2_sec_trng <- feols(
   mature_workforce_share_pct ~ training_rate_55_64_pct + older_emp_rate_55_64_pct | geo_code^nace_r2 + year,
   data = sector_df,
   cluster = ~geo_code
 )
 
-# Model 3: Older-Worker Employment Rate (55-64) & Adult Training (Country + Year FE)
+# Model 3: Older-Worker Employment Rate (55–64) & Adult Training (Country + Year FE)
 m3_emp_trng <- feols(
   older_emp_rate_55_64_pct ~ training_rate_55_64_pct + mature_workforce_share_pct | geo_code + year,
   data = tot_df,

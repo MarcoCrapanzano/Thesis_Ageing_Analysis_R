@@ -8,19 +8,21 @@
 #          explicit institutional source provenance embedded in all outputs.
 # ==============================================================================
 
-# 0. Environment & Package Management (Core dependencies only, 300s timeout)
 options(timeout = 300)
 options("modelsummary_format_numeric_latex" = "plain")
 
-required_packages <- c("tidyverse", "fixest", "modelsummary")
-
-missing_packages <- required_packages[!(required_packages %in% installed.packages()[, "Package"])]
-if (length(missing_packages) > 0) {
-  message("Installing missing R packages: ", paste(missing_packages, collapse = ", "))
-  install.packages(missing_packages, repos = "https://cloud.r-project.org", dependencies = NA)
+required_pkgs <- c("dplyr", "readr", "fixest", "modelsummary")
+missing_pkgs <- required_pkgs[
+  !vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)
+]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
 
-invisible(lapply(required_packages, library, character.only = TRUE))
+library(dplyr)
+library(readr)
+library(fixest)
+library(modelsummary)
 
 panel_path <- "02_data_processed/ch3_eu_oecd/ch3_eu_oecd_macro_panel.csv"
 out_dir    <- "04_outputs/ch3_eu_oecd"
@@ -30,26 +32,29 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # 1. Load Harmonized Panel Data from Python Ingestion Pipeline
 df <- read_csv(panel_path, show_col_types = FALSE) %>%
   dplyr::filter(year >= 2000, year <= 2023) %>%
-  mutate(
-    log_gdp_pc = log(gdp_per_capita_ppp_const),
-    log_pop = log(pop_total)
+  dplyr::mutate(
+    log_gdp_pc = ifelse(!is.na(gdp_per_capita_ppp_const) & gdp_per_capita_ppp_const > 0, log(gdp_per_capita_ppp_const), NA_real_),
+    log_pop    = ifelse(!is.na(pop_total) & pop_total > 0, log(pop_total), NA_real_)
   )
+
+stopifnot("Chapter 3 panel CSV is empty after filtering (2000–2023)." = nrow(df) > 0)
 
 # Ensure derived columns exist even if using baseline ingestion panel
 if (!"gdp_pc_growth_pct" %in% names(df)) {
   df <- df %>%
     arrange(iso3, year) %>%
     group_by(iso3) %>%
-    mutate(gdp_pc_growth_pct = (gdp_per_capita_ppp_const / lag(gdp_per_capita_ppp_const) - 1) * 100) %>%
+    dplyr::mutate(gdp_pc_growth_pct = (gdp_per_capita_ppp_const / dplyr::lag(gdp_per_capita_ppp_const) - 1) * 100) %>%
     ungroup()
 }
 
 if (!"debt_to_gdp_harmonized" %in% names(df)) {
-  df <- df %>% mutate(debt_to_gdp_harmonized = central_gov_debt_pct_gdp)
+  df <- df %>% dplyr::mutate(debt_to_gdp_harmonized = central_gov_debt_pct_gdp)
 }
 
 # EU-27 sub-sample for Eurostat EU-SILC health indicator estimation
 df_eu <- df %>% dplyr::filter(is_eu27 == TRUE)
+stopifnot("EU-27 sub-sample is empty." = nrow(df_eu) > 0)
 
 # ------------------------------------------------------------------------------
 # 2. MODEL BLOCK A: DEMOGRAPHIC AGEING & ECONOMIC GROWTH (GDP PER CAPITA)
@@ -114,21 +119,21 @@ models_list <- list(
 )
 
 coef_labels <- c(
-  "dependency_ratio_old_age"                                 = "Old-Age Dependency Ratio (% 65+ / 15-64)",
+  "dependency_ratio_old_age"                                 = "Old-Age Dependency Ratio (% 65+ / 15–64)",
   "log_pop"                                                  = "Log Total Population",
-  "chronic_ncd_mortality_30_70_pct"                          = "Premature NCD Mortality 30-70 (%)",
+  "chronic_ncd_mortality_30_70_pct"                          = "Premature NCD Mortality 30–70 (%)",
   "infant_mortality_rate"                                    = "Infant Mortality Rate (per 1,000 live births)",
   "eu_chronic_morbidity_pct"                                 = "Self-Reported Chronic Morbidity, EU-SILC (%)",
-  "years_lived_with_morbidity_proxy"                         = "Years Lived with Morbidity (LE - HALE)",
+  "years_lived_with_morbidity_proxy"                         = "Years Lived with Morbidity (LE − HALE)",
   "gdp_pc_growth_pct"                                        = "Real GDP per Capita Growth (%)",
-  "dependency_ratio_old_age:chronic_ncd_mortality_30_70_pct" = "Old-Age Dependency x Premature NCD Mortality"
+  "dependency_ratio_old_age:chronic_ncd_mortality_30_70_pct" = "Old-Age Dependency × Premature NCD Mortality"
 )
 
-table_title <- "Table 3.1: Demographic Ageing, Chronic Morbidity, Economic Output, and Sovereign Debt (EU-27 & OECD, 2000-2023)"
+table_title <- "Table 3.1: Demographic Ageing, Chronic Morbidity, Economic Output, and Sovereign Debt (EU-27 & OECD, 2000–2023)"
 
 table_notes <- list(
   "Standard errors clustered by country (ISO3) in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.",
-  "Sample: EU-27 and OECD-38 economies (43 countries), annual panel 2000-2023. All specifications include Country (ISO3) and Year fixed effects; estimates represent within-country conditional associations.",
+  "Sample: EU-27 and OECD-38 economies (43 countries), annual panel 2000–2023. All specifications include Country (ISO3) and Year fixed effects; estimates represent within-country conditional associations.",
   "In Model (5), constitutive terms apply at zero on the interacted variable; evaluate marginal effects across observed sample values rather than extrapolating to zero.",
   "Sources: Marco Crapanzano's elaboration on World Bank World Development Indicators (WDI: NY.GDP.PCAP.PP.KD, SP.POP.TOTL, SP.POP.DPND.OL, SH.DYN.NCOM.ZS, SP.DYN.IMRT.IN, GC.DOD.TOTL.GD.ZS), IMF World Economic Outlook (WEO: GGXWDG_NGDP General Government Gross Debt % GDP), Eurostat EU-SILC (hlth_silc_04), and WHO Global Health Observatory (GHO: WHOSIS_000002)."
 )

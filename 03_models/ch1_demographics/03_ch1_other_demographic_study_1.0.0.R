@@ -4,7 +4,7 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-required_pkgs <- c("dplyr", "readr", "tidyr", "forcats", "scales")
+required_pkgs <- c("dplyr", "readr", "tidyr", "forcats", "scales", "ggplot2")
 missing_pkgs <- required_pkgs[
   !vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)
 ]
@@ -17,6 +17,7 @@ library(readr)
 library(tidyr)
 library(forcats)
 library(scales)
+library(ggplot2)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
@@ -31,6 +32,7 @@ old_support_fig <- file.path(DIR_OUTPUTS, "fig_ch1_support_ratio_and_sex_imbalan
 if (file.exists(old_support_fig)) unlink(old_support_fig)
 
 panel <- read_csv(panel_path, show_col_types = FALSE)
+stopifnot("Chapter 1 demographic significance panel CSV is empty." = nrow(panel) > 0)
 
 latest_df <- panel %>%
   drop_na(share_65plus_pct) %>%
@@ -297,7 +299,7 @@ if (nrow(reg_sex65) > 0) {
 # EXPORT CHAPTER 1.1 STRUCTURAL DIAGNOSTIC SUMMARY TABLE (CSV + MARKDOWN)
 # ==============================================================================
 summary_tbl <- latest_df %>%
-  select(
+  dplyr::select(
     unit_level, unit_id, unit_name, group_label, year,
     share_65plus_pct, share_80plus_pct, old_age_dependency_ratio,
     potential_support_ratio_15_64_per_65plus, female_to_male_ratio_65plus,
@@ -314,8 +316,9 @@ md_lines <- c(
   "| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
 )
 
-fmt_num <- function(x, digits = 1) {
-  ifelse(is.na(x), "NA", sprintf(paste0("%.", digits, "f"), x))
+fmt_num <- function(x, digits = 1, signed = FALSE) {
+  spec <- if (signed) sprintf("%%+.%df", digits) else sprintf("%%.%df", digits)
+  ifelse(is.na(x), "NA", sprintf(spec, x))
 }
 
 for (i in seq_len(nrow(summary_tbl))) {
@@ -329,7 +332,7 @@ for (i in seq_len(nrow(summary_tbl))) {
       fmt_num(r$old_age_dependency_ratio, 1),
       fmt_num(r$potential_support_ratio_15_64_per_65plus, 2),
       fmt_num(r$female_to_male_ratio_65plus, 2),
-      fmt_num(r$delta_share_65plus_10y_pp, 1)
+      fmt_num(r$delta_share_65plus_10y_pp, 1, signed = TRUE)
     )
   )
 }

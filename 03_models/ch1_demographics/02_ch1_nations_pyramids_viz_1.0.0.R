@@ -6,7 +6,7 @@
 #          youngest demographic profiles alongside the 18-nation transition grid.
 # ==============================================================================
 
-required_pkgs <- c("dplyr", "readr", "tidyr", "forcats", "scales")
+required_pkgs <- c("dplyr", "readr", "tidyr", "forcats", "scales", "ggplot2")
 missing_pkgs <- required_pkgs[
   !vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)
 ]
@@ -19,6 +19,7 @@ library(readr)
 library(tidyr)
 library(forcats)
 library(scales)
+library(ggplot2)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
@@ -58,12 +59,14 @@ panel <- read_csv(panel_path, show_col_types = FALSE) %>%
     age_label = factor(age_label, levels = AGE_LEVELS_BOTTOM_UP),
     sex_label = factor(sex_label, levels = c("Male", "Female"))
   )
+stopifnot("Chapter 1 nations pyramid panel CSV is empty." = nrow(panel) > 0)
 
 latest_nat <- panel %>%
   drop_na(age_label, sex_label, pyramid_share_pct, share_65plus_pct) %>%
   group_by(iso3) %>%
   dplyr::filter(year == max(year, na.rm = TRUE)) %>%
   ungroup()
+stopifnot("No valid latest-year rows in Chapter 1 nations pyramid panel." = nrow(latest_nat) > 0)
 
 yr_span_nat <- wb_year_span(latest_nat, "pyramid_share_pct")
 
@@ -79,11 +82,16 @@ ranked_nations <- latest_nat %>%
 
 max_abs_all <- ceiling(max(abs(latest_nat$pyramid_share_pct), na.rm = TRUE) * 2) / 2
 max_abs_all <- max(max_abs_all, 4.5)
+x_breaks <- unique(c(
+  -rev(seq(2, floor(max_abs_all), by = 2)),
+  0,
+  seq(2, floor(max_abs_all), by = 2)
+))
 
 render_nation_pyramid_group <- function(order_sub_df, out_filename, title_txt, subtitle_txt) {
   plot_df <- latest_nat %>%
     dplyr::filter(iso3 %in% order_sub_df$iso3) %>%
-    left_join(order_sub_df %>% select(iso3, facet_label), by = "iso3") %>%
+    left_join(order_sub_df %>% dplyr::select(iso3, facet_label), by = "iso3") %>%
     mutate(facet_label = factor(facet_label, levels = order_sub_df$facet_label))
 
   p <- ggplot(plot_df, aes(x = pyramid_share_pct, y = age_label, fill = sex_label)) +
@@ -98,7 +106,7 @@ render_nation_pyramid_group <- function(order_sub_df, out_filename, title_txt, s
     ) +
     scale_x_continuous(
       limits = c(-max_abs_all, max_abs_all),
-      breaks = seq(-floor(max_abs_all), floor(max_abs_all), by = 2),
+      breaks = x_breaks,
       labels = function(x) sprintf("%.0f%%", abs(x))
     ) +
     labs(
@@ -143,7 +151,7 @@ render_nation_pyramid_group(
 sub_ext <- latest_nat %>% dplyr::filter(iso3 %in% EXTENDED_NATIONS)
 ext_order_df <- ranked_nations %>% dplyr::filter(iso3 %in% EXTENDED_NATIONS)
 plot_ext_df <- sub_ext %>%
-  left_join(ext_order_df %>% select(iso3, facet_label), by = "iso3") %>%
+  left_join(ext_order_df %>% dplyr::select(iso3, facet_label), by = "iso3") %>%
   mutate(facet_label = factor(facet_label, levels = ext_order_df$facet_label))
 
 p_ext <- ggplot(plot_ext_df, aes(x = pyramid_share_pct, y = age_label, fill = sex_label)) +
@@ -158,7 +166,7 @@ p_ext <- ggplot(plot_ext_df, aes(x = pyramid_share_pct, y = age_label, fill = se
   ) +
   scale_x_continuous(
     limits = c(-max_abs_all, max_abs_all),
-    breaks = seq(-floor(max_abs_all), floor(max_abs_all), by = 2),
+    breaks = x_breaks,
     labels = function(x) sprintf("%.0f%%", abs(x))
   ) +
   labs(

@@ -1,6 +1,6 @@
 # ==============================================================================
 # Chapter 5: Technological & Healthcare Workforce Visualizations (600-DPI R/ragg)
-# Script: 03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0_2.R
+# Script: 03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0.R
 # Author: Marco Crapanzano
 # ==============================================================================
 
@@ -27,43 +27,63 @@ dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
 panel <- read_csv(panel_path, show_col_types = FALSE)
 
+# Exact 3-tier benchmark palette matching reference figure + EU-27 Average reference
 GROUP_COLORS <- c(
-  "Italy"     = WB_COLORS$italy,
-  "EU & OECD" = WB_COLORS$eu_oecd,
-  "OECD Only" = WB_COLORS$oecd_only
+  "Italy (Benchmark)"  = WB_COLORS$italy,
+  "EU & OECD"          = WB_COLORS$eu_oecd,
+  "OECD Only (Non-EU)" = WB_COLORS$oecd_only,
+  "EU-27 Average"      = "#64748B"
 )
 
-latest_single <- function(df, col_name) {
+panel <- panel %>%
+  mutate(
+    bench_group = case_when(
+      iso3_code == "ITA"  ~ "Italy (Benchmark)",
+      iso3_code == "EU27" ~ "EU-27 Average",
+      iso3_code %in% c("USA", "JPN", "NOR", "CHE", "GBR") ~ "OECD Only (Non-EU)",
+      TRUE ~ "EU & OECD"
+    ),
+    bench_group = factor(
+      bench_group,
+      levels = c("Italy (Benchmark)", "EU & OECD", "OECD Only (Non-EU)", "EU-27 Average")
+    )
+  )
+
+FOCUS_6_CODES <- c("ITA", "DEU", "USA", "JPN", "FRA", "EU27")
+
+latest_single <- function(df, col_name, min_yr = 2020, max_yr = 2024) {
   df %>%
-    dplyr::filter(year >= 2021, year <= 2024, !is.na(.data[[col_name]])) %>%
-    arrange(geo_code, year) %>%
-    group_by(geo_code) %>%
+    dplyr::filter(year >= min_yr, year <= max_yr, !is.na(.data[[col_name]])) %>%
+    arrange(iso3_code, year) %>%
+    group_by(iso3_code) %>%
     slice_tail(n = 1) %>%
     ungroup() %>%
-    dplyr::select(geo_code, country_name, group_category, all_of(col_name))
+    dplyr::select(geo_code, iso3_code, country_name, bench_group, year, all_of(col_name))
 }
 
 # ==============================================================================
 # FIGURE 5.1: OLDER-ADULT DIGITAL SKILLS (55–74) ACROSS COUNTRIES
 # ==============================================================================
-dig_55 <- latest_single(panel, "dig_skills_55_74_pct") %>%
+dig_55 <- latest_single(panel, "dig_skills_55_74_pct", 2021, 2024) %>%
   arrange(dig_skills_55_74_pct) %>%
   mutate(
-    country_label  = factor(country_name, levels = country_name),
-    group_category = factor(group_category, levels = c("Italy", "EU & OECD", "OECD Only")),
-    val_label      = sprintf("%.1f%%", dig_skills_55_74_pct)
+    country_label = factor(country_name, levels = country_name),
+    val_label     = sprintf("%.1f%%", dig_skills_55_74_pct)
   )
 
 yr_s51 <- wb_year_span(panel, "dig_skills_55_74_pct", 2021, 2024)
 
-p5_1 <- ggplot(dig_55, aes(x = dig_skills_55_74_pct, y = country_label, fill = group_category)) +
+p5_1 <- ggplot(dig_55, aes(x = dig_skills_55_74_pct, y = country_label, fill = bench_group)) +
   geom_col(width = 0.68, alpha = 0.92) +
   geom_text(
     aes(label = val_label),
     family = FONT_FAMILY, size = 2.9, fontface = "bold", color = WB_COLORS$text_dark, hjust = -0.18
   ) +
-  scale_fill_manual(values = GROUP_COLORS) +
-  scale_x_continuous(limits = c(0, 82), breaks = seq(0, 70, 15)) +
+  scale_fill_manual(values = GROUP_COLORS, drop = TRUE) +
+  scale_x_continuous(
+    limits = c(0, max(82, max(dig_55$dig_skills_55_74_pct, na.rm = TRUE) + 10)),
+    breaks = seq(0, 80, 15)
+  ) +
   labs(
     title    = "Older-Adult Digital Skills Across Italy, EU & OECD Peers (Ages 55–74)",
     subtitle = sprintf("Basic or above basic digital skills, ages 55–74 (ind_type Y55_74), latest available (%s)", yr_s51),
@@ -71,8 +91,7 @@ p5_1 <- ggplot(dig_55, aes(x = dig_skills_55_74_pct, y = country_label, fill = g
     y        = NULL,
     caption  = wb_source_caption("Eurostat Digital Society Statistics (isoc_sk_dskl_i21)", yr_s51)
   ) +
-  theme_wb(base_family = FONT_FAMILY, grid_axis = "x") +
-  scale_y_discrete()
+  theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
 
 save_wb_plot(p5_1, file.path(DIR_OUTPUTS, "fig_ch5_older_worker_digital_skills.png"), width = 10.8, height = 7.6)
 
@@ -81,8 +100,8 @@ save_wb_plot(p5_1, file.path(DIR_OUTPUTS, "fig_ch5_older_worker_digital_skills.p
 # ==============================================================================
 dig_paired <- panel %>%
   dplyr::filter(year >= 2021, year <= 2024, !is.na(dig_skills_55_74_pct), !is.na(dig_skills_25_54_pct)) %>%
-  arrange(geo_code, year) %>%
-  group_by(geo_code) %>%
+  arrange(iso3_code, year) %>%
+  group_by(iso3_code) %>%
   slice_tail(n = 1) %>%
   ungroup() %>%
   mutate(
@@ -124,65 +143,156 @@ p5_2 <- ggplot(dig_paired) +
     y        = NULL,
     caption  = wb_source_caption("Eurostat Digital Society Statistics (isoc_sk_dskl_i21)", yr_s51)
   ) +
-  theme_wb(base_family = FONT_FAMILY, grid_axis = "x") +
-  scale_y_discrete()
+  theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
 
 save_wb_plot(p5_2, file.path(DIR_OUTPUTS, "fig_ch5_digital_skills_age_gap.png"), width = 10.8, height = 7.6)
 
 # ==============================================================================
-# FIGURE 5.3: PRACTICING NURSES PER 100,000 INHABITANTS
+# FIGURE 5.3 (FOCUS 6): PRACTICING NURSES PER 100,000 INHABITANTS
 # ==============================================================================
-nurs_df <- latest_single(panel, "nurses_per_100k") %>%
+nurs_focus <- latest_single(panel, "nurses_per_100k", 2010, 2024) %>%
+  dplyr::filter(iso3_code %in% FOCUS_6_CODES) %>%
   arrange(nurses_per_100k) %>%
   mutate(
-    country_label  = factor(country_name, levels = country_name),
-    group_category = factor(group_category, levels = c("Italy", "EU & OECD", "OECD Only")),
-    val_label      = sprintf("%.0f", nurses_per_100k)
+    country_label = factor(country_name, levels = country_name),
+    val_label     = sprintf("%.0f (%d)", nurses_per_100k, year)
   )
 
-yr_s53 <- wb_year_span(panel, "nurses_per_100k", 2010, 2024)
+yr_s53   <- wb_year_span(panel %>% dplyr::filter(iso3_code %in% FOCUS_6_CODES), "nurses_per_100k", 2010, 2024)
+max_nurs <- max(nurs_focus$nurses_per_100k, na.rm = TRUE)
 
-p5_3 <- ggplot(nurs_df, aes(x = nurses_per_100k, y = country_label, fill = group_category)) +
-  geom_col(width = 0.68, alpha = 0.92) +
+p5_3 <- ggplot(nurs_focus, aes(x = nurses_per_100k, y = country_label, fill = bench_group)) +
+  geom_col(width = 0.65, alpha = 0.94) +
   geom_text(
     aes(label = val_label),
-    family = FONT_FAMILY, size = 2.9, fontface = "bold", color = WB_COLORS$text_dark, hjust = -0.2
+    family = FONT_FAMILY, size = 3.1, fontface = "bold", color = WB_COLORS$text_dark, hjust = -0.12
   ) +
-  scale_fill_manual(values = GROUP_COLORS) +
-  scale_x_continuous(limits = c(0, 2200), breaks = seq(0, 1800, 400)) +
+  scale_fill_manual(values = GROUP_COLORS, drop = TRUE) +
+  scale_x_continuous(limits = c(0, max_nurs * 1.24), expand = c(0, 0)) +
   labs(
-    title    = "Practicing Nurse Density Across Italy, EU & OECD Peers",
-    subtitle = sprintf("Practicing nurses per 100,000 inhabitants, latest available (%s)", yr_s53),
-    x        = "Practicing Nurses per 100,000 Inhabitants",
+    title    = "Practicing Nurse Density: Italy vs. G7 Benchmark Peers & EU-27 Average",
+    subtitle = sprintf("Nurses per 100,000 inhabitants, latest available observation (%s); EU-27 = unweighted member mean", yr_s53),
+    x        = "Nurses per 100,000 Inhabitants",
     y        = NULL,
-    caption  = wb_source_caption("Eurostat Health Care Resources (hlth_rs_prsns)", yr_s53)
+    caption  = wb_source_caption("Eurostat (hlth_rs_prsns) harmonized with World Bank WDI (SH.MED.NUMW.P3)", yr_s53)
   ) +
-  theme_wb(base_family = FONT_FAMILY, grid_axis = "x") +
-  scale_y_discrete()
+  theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
 
-save_wb_plot(p5_3, file.path(DIR_OUTPUTS, "fig_ch5_practicing_nurses_per_100k.png"), width = 10.8, height = 7.6)
+save_wb_plot(p5_3, file.path(DIR_OUTPUTS, "fig_ch5_practicing_nurses_per_100k.png"), width = 11.0, height = 6.6)
+
+# ==============================================================================
+# FIGURE 5.3B (FOCUS 6): DOCTORS / PHYSICIANS PER 100,000 INHABITANTS
+# ==============================================================================
+docs_focus <- latest_single(panel, "doctors_per_100k", 2010, 2024) %>%
+  dplyr::filter(iso3_code %in% FOCUS_6_CODES) %>%
+  arrange(doctors_per_100k) %>%
+  mutate(
+    country_label = factor(country_name, levels = country_name),
+    val_label     = sprintf("%.0f (%d)", doctors_per_100k, year)
+  )
+
+yr_s53b  <- wb_year_span(panel %>% dplyr::filter(iso3_code %in% FOCUS_6_CODES), "doctors_per_100k", 2010, 2024)
+max_docs <- max(docs_focus$doctors_per_100k, na.rm = TRUE)
+
+p5_3b <- ggplot(docs_focus, aes(x = doctors_per_100k, y = country_label, fill = bench_group)) +
+  geom_col(width = 0.65, alpha = 0.94) +
+  geom_text(
+    aes(label = val_label),
+    family = FONT_FAMILY, size = 3.1, fontface = "bold", color = WB_COLORS$text_dark, hjust = -0.12
+  ) +
+  scale_fill_manual(values = GROUP_COLORS, drop = TRUE) +
+  scale_x_continuous(limits = c(0, max_docs * 1.24), expand = c(0, 0)) +
+  labs(
+    title    = "Physician Density: Italy vs. G7 Benchmark Peers & EU-27 Average",
+    subtitle = sprintf("Doctors per 100,000 inhabitants, latest available observation (%s); EU-27 = unweighted member mean", yr_s53b),
+    x        = "Doctors per 100,000 Inhabitants",
+    y        = NULL,
+    caption  = wb_source_caption("Eurostat health workforce harmonized with World Bank WDI (SH.MED.PHYS.ZS)", yr_s53b)
+  ) +
+  theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
+
+save_wb_plot(p5_3b, file.path(DIR_OUTPUTS, "fig_ch5_doctors_per_100k.png"), width = 11.0, height = 6.6)
+
+# ==============================================================================
+# FIGURE 5.3C (FOCUS 6): TOTAL FERTILITY RATE TIME SERIES (2010–2024)
+# ==============================================================================
+tfr_focus <- panel %>%
+  dplyr::filter(iso3_code %in% FOCUS_6_CODES, !is.na(fertility_rate_tfr)) %>%
+  mutate(
+    line_w = case_when(
+      iso3_code == "ITA"  ~ 1.55,
+      iso3_code == "EU27" ~ 1.15,
+      TRUE                ~ 0.90
+    )
+  )
+
+tfr_end <- tfr_focus %>%
+  group_by(iso3_code, country_name, bench_group) %>%
+  dplyr::filter(year == max(year)) %>%
+  ungroup()
+
+yr_s53c <- wb_year_span(tfr_focus, "fertility_rate_tfr", 2010, 2024)
+
+p5_3c <- ggplot(tfr_focus, aes(x = year, y = fertility_rate_tfr, group = iso3_code, color = bench_group, linetype = iso3_code)) +
+  geom_hline(yintercept = 2.1, linetype = "dotted", color = WB_COLORS$ref_line, linewidth = 0.7) +
+  annotate(
+    "text", x = 2010.2, y = 2.14,
+    label = "Replacement Level (2.1)",
+    family = FONT_FAMILY, size = 2.8, color = WB_COLORS$text_muted, hjust = 0
+  ) +
+  geom_line(aes(linewidth = line_w)) +
+  geom_point(
+    data = tfr_end,
+    aes(fill = bench_group),
+    shape = 21, color = "white", size = 3.2, stroke = 0.65, show.legend = FALSE
+  ) +
+  ggrepel::geom_text_repel(
+    data = tfr_end,
+    aes(label = sprintf("%s (%.2f)", iso3_code, fertility_rate_tfr)),
+    family = FONT_FAMILY, fontface = "bold", size = 3.0,
+    nudge_x = 0.55, direction = "y", hjust = 0,
+    segment.size = 0.3, segment.color = WB_COLORS$axis_gray,
+    seed = 42, show.legend = FALSE
+  ) +
+  scale_linewidth_identity() +
+  scale_color_manual(values = GROUP_COLORS, drop = TRUE) +
+  scale_fill_manual(values = GROUP_COLORS, guide = "none") +
+  scale_linetype_manual(
+    values = c("ITA" = "solid", "DEU" = "solid", "USA" = "solid", "JPN" = "solid", "FRA" = "solid", "EU27" = "dashed"),
+    guide = "none"
+  ) +
+  scale_x_continuous(limits = c(2010, 2027.2), breaks = seq(2010, 2024, 2)) +
+  labs(
+    title    = "Total Fertility Rate Trajectory: Italy vs. G7 Peers & EU-27 Average",
+    subtitle = sprintf("Births per woman (%s); EU-27 = unweighted member mean", yr_s53c),
+    x        = "Calendar Year",
+    y        = "Total Fertility Rate (Births per Woman)",
+    caption  = wb_source_caption("World Bank WDI (SP.DYN.TFRT.IN) with Eurostat fallback", yr_s53c)
+  ) +
+  theme_wb(base_family = FONT_FAMILY, grid_axis = "y")
+
+save_wb_plot(p5_3c, file.path(DIR_OUTPUTS, "fig_ch5_fertility_rate_trajectory.png"), width = 11.4, height = 7.0)
 
 # ==============================================================================
 # FIGURE 5.4: OLDER-WORKER EMPLOYMENT (55–64) VS. DIGITAL SKILLS (55–74)
 # ==============================================================================
 emp_55_latest <- panel %>%
   dplyr::filter(year >= 2021, year <= 2024, !is.na(older_emp_rate_55_64_pct)) %>%
-  arrange(geo_code, year) %>%
-  group_by(geo_code) %>%
+  arrange(iso3_code, year) %>%
+  group_by(iso3_code) %>%
   slice_tail(n = 1) %>%
   ungroup() %>%
-  dplyr::select(geo_code, emp_55_val = older_emp_rate_55_64_pct)
+  dplyr::select(iso3_code, emp_55_val = older_emp_rate_55_64_pct)
 
 sub_54 <- dig_paired %>%
-  inner_join(emp_55_latest, by = "geo_code") %>%
-  dplyr::filter(!is.na(emp_55_val), !is.na(dig_skills_55_74_pct)) %>%
-  mutate(group_category = factor(group_category, levels = c("Italy", "EU & OECD", "OECD Only")))
+  inner_join(emp_55_latest, by = "iso3_code") %>%
+  dplyr::filter(!is.na(emp_55_val), !is.na(dig_skills_55_74_pct))
 
 yr_s54 <- wb_year_span(panel, "older_emp_rate_55_64_pct", 2010, 2024)
 
 p5_4 <- ggplot(sub_54, aes(x = emp_55_val, y = dig_skills_55_74_pct)) +
   geom_point(
-    aes(fill = group_category),
+    aes(fill = bench_group),
     shape = 21, color = "white", size = 4.6, stroke = 0.9, alpha = 0.92
   ) +
   ggrepel::geom_text_repel(
@@ -200,7 +310,7 @@ p5_4 <- ggplot(sub_54, aes(x = emp_55_val, y = dig_skills_55_74_pct)) +
     max.overlaps = Inf,
     show.legend = FALSE
   ) +
-  scale_fill_manual(values = GROUP_COLORS) +
+  scale_fill_manual(values = GROUP_COLORS, drop = TRUE) +
   labs(
     title    = "Older-Worker Employment (55–64) vs. Older-Adult Digital Skills (55–74)",
     subtitle = sprintf("Older-worker employment rate (%s) vs. basic/above-basic digital skills (%s)", yr_s54, yr_s51),
@@ -212,4 +322,4 @@ p5_4 <- ggplot(sub_54, aes(x = emp_55_val, y = dig_skills_55_74_pct)) +
 
 save_wb_plot(p5_4, file.path(DIR_OUTPUTS, "fig_ch5_older_workforce_vs_digital_skills.png"), width = 11.2, height = 7.0)
 
-message("SUCCESS: Rendered all 4 Chapter 5 tech & health workforce 600-DPI figures via R/ragg.")
+message("SUCCESS: Rendered all 6 Chapter 5 figures via R/ragg.")

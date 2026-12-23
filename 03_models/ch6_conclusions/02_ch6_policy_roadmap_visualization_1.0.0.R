@@ -44,17 +44,18 @@ roadmap_df <- tribble(
   "Age-Tech Scaling",                "Medium-Term\n(3–5 Years)",    "Workflow-Aligned Health & SME Tech",  "Telehealth, clinical workflow tools &\ntargeted SME digital adoption",
   "Age-Tech Scaling",                "Long-Term\n(5–10 Years)",     "Inclusive Innovation & Diffusion",    "Scale EU digital/health innovation so\nAI complements mature labor"
 ) %>%
-  mutate(
+  dplyr::mutate(
     pillar_f   = factor(pillar, levels = pillars),
     horizon_f  = factor(horizon, levels = horizons),
+    horizon_x  = as.numeric(horizon_f),
     accent_col = case_when(
       pillar == "Fiscal Stabilization"            ~ WB_COLORS$eu_oecd,
       pillar == "Workforce Retention & Wellbeing" ~ WB_COLORS$italy,
-      TRUE                                      ~ WB_COLORS$oecd_only
+      TRUE                                        ~ WB_COLORS$oecd_only
     )
   )
 
-p6_roadmap <- ggplot(roadmap_df, aes(x = horizon_f, y = pillar_f)) +
+p6_roadmap <- ggplot(roadmap_df, aes(x = horizon_x, y = pillar_f)) +
   geom_tile(
     fill = "#F8FAFC",
     color = WB_COLORS$axis_gray,
@@ -63,7 +64,7 @@ p6_roadmap <- ggplot(roadmap_df, aes(x = horizon_f, y = pillar_f)) +
     height = 0.84
   ) +
   geom_tile(
-    aes(x = as.numeric(horizon_f) - 0.445, fill = I(accent_col)),
+    aes(x = horizon_x - 0.445, fill = I(accent_col)),
     width = 0.03,
     height = 0.84,
     show.legend = FALSE
@@ -86,6 +87,12 @@ p6_roadmap <- ggplot(roadmap_df, aes(x = horizon_f, y = pillar_f)) +
     hjust = 0.5,
     lineheight = 1.15
   ) +
+  scale_x_continuous(
+    breaks = seq_along(horizons),
+    labels = horizons,
+    expand = expansion(mult = 0.03)
+  ) +
+  scale_y_discrete() +
   labs(
     title    = "Integrated Policy & Implementation Roadmap (6.1–6.3)",
     subtitle = "Multi-horizon sequencing across fiscal stabilization, workforce retention, and age-tech scaling",
@@ -108,6 +115,3 @@ save_wb_plot(
 )
 
 message("SUCCESS: Rendered fig_ch6_integrated_policy_roadmap.png at 600 DPI.")
-```[cite: 23, 24]
-
-Are you ready to run your full rendering pipeline and assemble the final thesis manuscript, or do you want to verify one last table or figure first?

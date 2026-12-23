@@ -13,12 +13,18 @@
 options(timeout = 300)
 options("modelsummary_format_numeric_latex" = "plain")
 
-required_packages <- c("tidyverse", "fixest", "modelsummary")
-missing_packages <- required_packages[!(required_packages %in% installed.packages()[, "Package"])]
-if (length(missing_packages) > 0) {
-  install.packages(missing_packages, repos = "https://cloud.r-project.org", dependencies = NA)
+required_pkgs <- c("dplyr", "readr", "fixest", "modelsummary")
+missing_pkgs <- required_pkgs[
+  !vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)
+]
+if (length(missing_pkgs) > 0) {
+  stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
 }
-invisible(lapply(required_packages, library, character.only = TRUE))
+
+library(dplyr)
+library(readr)
+library(fixest)
+library(modelsummary)
 
 panel_path <- "02_data_processed/ch2_italy_regional/ch2_italy_regional_panel.csv"
 out_dir    <- "04_outputs/ch2_italy_regional"
@@ -28,10 +34,12 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # 1. Load Harmonized Regional Panel
 df <- read_csv(panel_path, show_col_types = FALSE) %>%
   dplyr::filter(year >= 2002, year <= 2023) %>%
-  mutate(
-    log_reg_gdp_pc = ifelse(!is.na(regional_gdp_pc_pps) & regional_gdp_pc_pps > 0, log(regional_gdp_pc_pps), NA_real_),
+  dplyr::mutate(
+    log_reg_gdp_pc  = ifelse(!is.na(regional_gdp_pc_pps) & regional_gdp_pc_pps > 0, log(regional_gdp_pc_pps), NA_real_),
     mezzogiorno_num = as.integer(is_mezzogiorno)
   )
+
+stopifnot("Chapter 2 regional panel CSV is empty after filtering (2002–2023)." = nrow(df) > 0)
 
 # ------------------------------------------------------------------------------
 # 2. REGIONAL PANEL SPECIFICATIONS (REGION + YEAR TWO-WAY FIXED EFFECTS)
@@ -76,7 +84,7 @@ models_list <- list(
 
 coef_labels <- c(
   "old_age_dependency_pct"                 = "Old-Age Dependency Ratio (% 65+ / 15–64)",
-  "old_age_dependency_pct:mezzogiorno_num" = "Old-Age Dependency x Mezzogiorno (South & Islands)",
+  "old_age_dependency_pct:mezzogiorno_num" = "Old-Age Dependency × Mezzogiorno (South & Islands)",
   "log_reg_gdp_pc"                         = "Log Regional GDP per Capita (PPS)",
   "emp_rate_55_64_pct"                     = "Older-Worker Employment Rate 55–64 (%)",
   "life_expectancy_birth"                  = "Regional Life Expectancy at Birth (Years)"

@@ -4,9 +4,9 @@
 caption={Table 5.1: Older-Adult Digital Skills, Workforce Ageing, and Healthcare Capacity Across European \& OECD Economies (2010–2024)},
 note{}={* p \num{< 0.1}, ** p \num{< 0.05}, *** p \num{< 0.01}},
 note{ }={Standard errors clustered by country in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.},
-note{  }={Panel window 2010–2024; effective estimation N varies by indicator availability (N = 34 across biennial 2021–2023 digital-skills waves; N = 181 for healthcare capacity models), with country and year fixed effects.},
+note{  }={Panel window 2010–2024 excluding derived EU27\_AVG aggregate rows; effective N by model: (1) 54, (2) 54, (3) 313, (4) 313, with country and year fixed effects.},
 note{   }={Estimates capture within-country conditional associations, not structural causality.},
-note{    }={Sources: Marco Crapanzano's elaboration on Eurostat Digital Society, Health Care Resources, and LFS datasets.},
+note{    }={Sources: Marco Crapanzano's elaboration on Eurostat (isoc\_sk\_dskl\_i21, hlth\_rs\_prsns, hlth\_rs\_bdsrg, lfsi\_emp\_a, trng\_lfse\_01) and World Bank WDI harmonization.},
 ]                     %% tabularray outer close
 {                     %% tabularray inner open
 colspec={Q[]Q[]Q[]Q[]Q[]},
@@ -18,19 +18,19 @@ column{2-5}={}{halign=c},
 column{1}={}{halign=l},
 }                     %% tabularray inner close
 & (1) Dig. Skills 55–74 & (2) Emp. Rate 55–64 & (3) Nurses/100k & (4) Beds/100k \\
-Older-Worker Employment Rate 55–64 (\%) & -0.354 &  & -3.359 & 1.027 \\
-& (0.695) &  & (4.248) & (1.501) \\
-Older-Adult Digital Skills 55–74 (\%) &  & -0.033 &  &  \\
-&  & (0.066) &  &  \\
-Adult Training Participation 55–64 (\%) & 0.029 & -0.289*** &  &  \\
-& (0.301) & (0.083) &  &  \\
-Practicing Nurses per 100,000 Inhabitants &  &  &  & 0.011 \\
-&  &  &  & (0.035) \\
-Hospital Beds per 100,000 Inhabitants &  &  & 0.055 &  \\
-&  &  & (0.159) &  \\
-Num.Obs. & 34 & 34 & 181 & 181 \\
-R2 & 0.984 & 0.995 & 0.974 & 0.973 \\
-R2 Within & 0.019 & 0.290 & 0.010 & 0.005 \\
+Older-Worker Employment Rate 55–64 (\%) & 0.267 &  & -2.680 & 1.623 \\
+& (0.473) &  & (2.404) & (1.271) \\
+Older-Adult Digital Skills 55–74 (\%) &  & 0.044 &  &  \\
+&  & (0.075) &  &  \\
+Adult Training Participation 55–64 (\%) & 0.436 & -0.178 &  &  \\
+& (0.335) & (0.115) &  &  \\
+Practicing Nurses per 100,000 Inhabitants &  &  &  & -0.010 \\
+&  &  &  & (0.043) \\
+Hospital Beds per 100,000 Inhabitants &  &  & -0.039 &  \\
+&  &  & (0.176) &  \\
+Num.Obs. & 54 & 54 & 313 & 313 \\
+R2 & 0.981 & 0.991 & 0.979 & 0.971 \\
+R2 Within & 0.050 & 0.050 & 0.012 & 0.017 \\
 FE: geo\_code & X & X & X & X \\
 FE: year & X & X & X & X \\
 \end{talltblr}

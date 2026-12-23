@@ -6,7 +6,7 @@
 #          publication-grade 600-DPI PNG grids ordered by 65+ population share.
 # ==============================================================================
 
-required_pkgs <- c("dplyr", "readr", "tidyr", "forcats", "scales")
+required_pkgs <- c("dplyr", "readr", "tidyr", "forcats", "scales", "ggplot2")
 missing_pkgs <- required_pkgs[
   !vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)
 ]
@@ -19,6 +19,7 @@ library(readr)
 library(tidyr)
 library(forcats)
 library(scales)
+library(ggplot2)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
@@ -55,6 +56,7 @@ panel <- read_csv(panel_path, show_col_types = FALSE) %>%
     sex_label = factor(sex_label, levels = c("Male", "Female"))
   )
 
+stopifnot("Chapter 1 Italy pyramid panel CSV is empty." = nrow(panel) > 0)
 latest_year <- max(panel$year, na.rm = TRUE)
 
 ranked_units <- panel %>%
@@ -79,6 +81,11 @@ max_abs_all <- ceiling(
   ) * 2
 ) / 2
 max_abs_all <- max(max_abs_all, 4.5)
+x_breaks <- unique(c(
+  -rev(seq(2, floor(max_abs_all), by = 2)),
+  0,
+  seq(2, floor(max_abs_all), by = 2)
+))
 
 render_italy_pyramid_slice <- function(
   unit_slice_df,
@@ -91,7 +98,7 @@ render_italy_pyramid_slice <- function(
   slice_plot_df <- panel %>%
     dplyr::filter(year == latest_year, nuts2_code %in% unit_slice_df$nuts2_code) %>%
     drop_na(age_label, sex_label, pyramid_share_pct) %>%
-    left_join(unit_slice_df %>% select(nuts2_code, facet_title), by = "nuts2_code") %>%
+    left_join(unit_slice_df %>% dplyr::select(nuts2_code, facet_title), by = "nuts2_code") %>%
     mutate(facet_title = factor(facet_title, levels = unit_slice_df$facet_title))
 
   p <- ggplot(slice_plot_df, aes(x = pyramid_share_pct, y = age_label, fill = sex_label)) +
@@ -106,7 +113,7 @@ render_italy_pyramid_slice <- function(
     ) +
     scale_x_continuous(
       limits = c(-max_abs_all, max_abs_all),
-      breaks = seq(-floor(max_abs_all), floor(max_abs_all), by = 2),
+      breaks = x_breaks,
       labels = function(x) sprintf("%.0f%%", abs(x))
     ) +
     labs(

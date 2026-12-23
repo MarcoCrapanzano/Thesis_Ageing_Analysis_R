@@ -4,7 +4,7 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-required_pkgs <- c("dplyr", "readr", "tidyr")
+required_pkgs <- c("dplyr", "readr", "tidyr", "ggplot2")
 missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) {
   stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
@@ -13,6 +13,7 @@ if (length(missing_pkgs) > 0) {
 library(dplyr)
 library(readr)
 library(tidyr)
+library(ggplot2)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
@@ -24,6 +25,7 @@ stopifnot("Chapter 4 panel CSV not found." = file.exists(panel_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
 panel <- read_csv(panel_path, show_col_types = FALSE)
+stopifnot("Chapter 4 workforce panel CSV is empty." = nrow(panel) > 0)
 
 GROUP_COLORS <- c(
   "Italy"     = WB_COLORS$italy,
@@ -31,11 +33,26 @@ GROUP_COLORS <- c(
   "OECD Only" = WB_COLORS$oecd_only
 )
 
+last_non_na <- function(x) {
+  vals <- x[!is.na(x)]
+  if (length(vals) == 0) return(x[NA_integer_])
+  vals[length(vals)]
+}
+
 latest_df <- panel %>%
   dplyr::filter(year >= 2021, year <= 2024) %>%
   arrange(geo_code, nace_r2, year) %>%
   group_by(geo_code, nace_r2) %>%
-  summarise(across(everything(), ~ dplyr::last(na.omit(.x))), .groups = "drop")
+  summarise(
+    country_name             = last_non_na(country_name),
+    group_category           = last_non_na(group_category),
+    sector_name              = last_non_na(sector_name),
+    mature_workforce_share_pct = last_non_na(mature_workforce_share_pct),
+    senior_65plus_share_pct  = last_non_na(senior_65plus_share_pct),
+    older_emp_rate_55_64_pct = last_non_na(older_emp_rate_55_64_pct),
+    training_rate_55_64_pct  = last_non_na(training_rate_55_64_pct),
+    .groups = "drop"
+  )
 
 # ==============================================================================
 # FIGURE 4.1: ITALY SECTORAL MATURE WORKFORCE SHARE (55+) — BASELINE VS LATEST
@@ -43,6 +60,8 @@ latest_df <- panel %>%
 it_sec <- panel %>%
   dplyr::filter(geo_code == "IT", nace_r2 != "TOTAL") %>%
   drop_na(mature_workforce_share_pct)
+
+stopifnot("Italy sectoral mature workforce series is empty." = nrow(it_sec) > 0)
 
 yr_s41 <- wb_year_span(it_sec, "mature_workforce_share_pct", 2005, 2024)
 yr_a41 <- min(it_sec$year)
@@ -57,7 +76,7 @@ it_comp <- it_sec %>%
   arrange(v_end) %>%
   mutate(
     sector_label = factor(sector_name, levels = sector_name),
-    delta_label  = sprintf("+%.1f pp", v_end - v_start)
+    delta_label  = sprintf("%+.1f pp", v_end - v_start)
   )
 
 it_pts <- it_comp %>%

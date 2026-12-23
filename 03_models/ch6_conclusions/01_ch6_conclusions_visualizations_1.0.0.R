@@ -4,7 +4,7 @@
 # Author: Marco Crapanzano
 # ==============================================================================
 
-required_pkgs <- c("dplyr", "readr", "tidyr")
+required_pkgs <- c("dplyr", "readr", "tidyr", "ggplot2")
 missing_pkgs <- required_pkgs[!vapply(required_pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs) > 0) {
   stop("Missing required packages: ", paste(missing_pkgs, collapse = ", "), call. = FALSE)
@@ -13,6 +13,7 @@ if (length(missing_pkgs) > 0) {
 library(dplyr)
 library(readr)
 library(tidyr)
+library(ggplot2)
 
 source("03_models/wb_style_theme.R")
 FONT_FAMILY <- register_project_fonts_r(getwd())
@@ -24,12 +25,13 @@ stopifnot("Chapter 6 synthesis CSV not found." = file.exists(synth_path))
 dir.create(DIR_OUTPUTS, recursive = TRUE, showWarnings = FALSE)
 
 synth <- read_csv(synth_path, show_col_types = FALSE)
+stopifnot("Chapter 6 synthesis CSV is empty." = nrow(synth) > 0)
 
 if (!"older_emp_rate_55_64_pct" %in% names(synth) && "emp_55_64_pct" %in% names(synth)) {
-  synth <- synth %>% mutate(older_emp_rate_55_64_pct = emp_55_64_pct)
+  synth <- synth %>% dplyr::mutate(older_emp_rate_55_64_pct = emp_55_64_pct)
 }
 if (!"training_rate_55_64_pct" %in% names(synth) && "trng_55_64_pct" %in% names(synth)) {
-  synth <- synth %>% mutate(training_rate_55_64_pct = trng_55_64_pct)
+  synth <- synth %>% dplyr::mutate(training_rate_55_64_pct = trng_55_64_pct)
 }
 
 GROUP_COLORS <- c(
@@ -43,7 +45,9 @@ GROUP_COLORS <- c(
 # ==============================================================================
 quad_df <- synth %>%
   drop_na(older_emp_rate_55_64_pct, dig_skills_55_74_pct) %>%
-  mutate(group_category = factor(group_category, levels = c("Italy", "EU & OECD", "OECD Only")))
+  dplyr::mutate(group_category = factor(group_category, levels = c("Italy", "EU & OECD", "OECD Only")))
+
+stopifnot("Figure 6.1 quadrant dataset is empty." = nrow(quad_df) > 0)
 
 med_x <- median(quad_df$older_emp_rate_55_64_pct, na.rm = TRUE)
 med_y <- median(quad_df$dig_skills_55_74_pct, na.rm = TRUE)
@@ -93,24 +97,28 @@ comp_cols <- c(
 )
 
 comp_df <- synth %>%
-  select(geo_code, group_category, all_of(names(comp_cols))) %>%
+  dplyr::select(geo_code, group_category, all_of(names(comp_cols))) %>%
   pivot_longer(cols = all_of(names(comp_cols)), names_to = "metric", values_to = "val") %>%
   drop_na(val) %>%
   group_by(metric) %>%
   summarise(
-    italy_val = first(val[geo_code == "IT"]),
+    italy_val = {
+      v <- val[geo_code == "IT"]
+      if (length(v) == 0) NA_real_ else v[1]
+    },
     peer_mean = mean(val[group_category == "EU & OECD"], na.rm = TRUE),
     .groups = "drop"
   ) %>%
-  mutate(
+  drop_na(italy_val, peer_mean) %>%
+  dplyr::mutate(
     metric_label = factor(comp_cols[metric], levels = rev(unname(comp_cols))),
     gap_pp       = italy_val - peer_mean
   )
 
 comp_pts <- comp_df %>%
-  select(metric_label, italy_val, peer_mean) %>%
+  dplyr::select(metric_label, italy_val, peer_mean) %>%
   pivot_longer(cols = c(italy_val, peer_mean), names_to = "series", values_to = "pct") %>%
-  mutate(series_label = ifelse(series == "italy_val", "Italy", "EU & OECD Mean"))
+  dplyr::mutate(series_label = ifelse(series == "italy_val", "Italy", "EU & OECD Mean"))
 
 p6_2 <- ggplot(comp_df) +
   geom_segment(
