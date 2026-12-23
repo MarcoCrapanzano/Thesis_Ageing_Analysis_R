@@ -101,10 +101,12 @@ Thesis_Ageing_Analysis_R/
 ├── docs/
 │   ├── audit/
 │   │   └── unified_audit_compliance_reproducibility_chapter_chapters_1_6.md
+│   │   └── unified_audit_compliance_reproducibility_chapter_chapters_1_6.pdf
 │   ├── methodology/
 │   │   └── unified_methodological_chapter_chapters_1_6.md
 │   ├── reference_frameworks/     # Draghi (2024), FAIR (2016), PEP 8, Tidyverse & R reference PDFs
 │   ├── mathematical_econometric_statistical_formulas_reference_verified_v2.md
+│   ├── mathematical_econometric_statistical_formulas_reference_verified_v2.pdf
 │   └── working_index_3.0.md
 ├── pyproject.toml                # Python package dependencies & Ruff linter configuration
 ├── LICENSE                       # Apache License, Version 2.0
