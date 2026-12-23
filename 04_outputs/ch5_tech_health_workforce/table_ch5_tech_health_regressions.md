@@ -36,12 +36,12 @@
 +===========================================+=======================+=====================+=================+===============+
 | Standard errors clustered by country in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.                                |
 +===========================================+=======================+=====================+=================+===============+
-| Panel window 2010–2024 excluding derived EU27_AVG aggregate rows; effective N by model: (1) 54, (2) 54, (3) 313, (4)      |
-| 313, with country and year fixed effects.                                                                                 |
+| Panel window 2010–2024 (Models 1–2 restricted to post-2021 DigComp 2.0 window (2021–2024)) excluding derived EU27_AVG     |
+| aggregate rows; effective N by model: (1) 54, (2) 54, (3) 313, (4) 313, with country and year fixed effects.              |
 +===========================================+=======================+=====================+=================+===============+
 | Estimates capture within-country conditional associations, not structural causality.                                      |
 +===========================================+=======================+=====================+=================+===============+
-| Sources: Marco Crapanzano's elaboration on Eurostat (isoc_sk_dskl_i21, hlth_rs_prsns, hlth_rs_bdsrg, lfsi_emp_a,          |
-| trng_lfse_01) and World Bank WDI harmonization.                                                                           |
+| Sources: Marco Crapanzano's elaboration on Eurostat (isoc_sk_dskl_i21, hlth_rs_prsns / hlth_res, hlth_rs_bdsrg /          |
+| hlth_res, lfsi_emp_a, trng_lfse_01) harmonized with World Bank WDI fallbacks (SH.MED.NUMW.P3).                            |
 +===========================================+=======================+=====================+=================+===============+
 Table: Table 5.1: Older-Adult Digital Skills, Workforce Ageing, and Healthcare Capacity Across European & OECD Economies (2010–2024)

@@ -51,27 +51,99 @@ panel <- panel %>%
 
 FOCUS_6_CODES <- c("ITA", "DEU", "USA", "JPN", "FRA", "EU27")
 
+# Apply DigComp 2.0 break filter when present so pre-2021 legacy observations
+# are not silently mixed into post-2021 digital-skills comparisons.
+panel_dig <- if ("dig_skills_series_break" %in% names(panel)) {
+  panel %>% dplyr::filter(dig_skills_series_break == "post_2021_digcomp_2_0")
+} else {
+  warning("Column 'dig_skills_series_break' not found; using 2021–2024 filter only.", call. = FALSE)
+  panel %>% dplyr::filter(year >= 2021, year <= 2024)
+}
+
+# Log provenance counts for Focus-6 healthcare indicators
+src_cols_present <- intersect(
+  c("nurses_per_100k_source", "doctors_per_100k_source", "fertility_rate_tfr_source"),
+  names(panel)
+)
+if (length(src_cols_present) > 0) {
+  message("INFO: Focus-6 provenance counts:")
+  for (sc in src_cols_present) {
+    tbl <- table(panel[[sc]][panel$iso3_code %in% FOCUS_6_CODES], useNA = "ifany")
+    message("  ", sc, ": ", paste(names(tbl), as.integer(tbl), sep = "=", collapse = ", "))
+  }
+}
+
 latest_single <- function(df, col_name, min_yr = 2020, max_yr = 2024) {
-  df %>%
+  out <- df %>%
     dplyr::filter(year >= min_yr, year <= max_yr, !is.na(.data[[col_name]])) %>%
     arrange(iso3_code, year) %>%
     group_by(iso3_code) %>%
     slice_tail(n = 1) %>%
     ungroup() %>%
     dplyr::select(geo_code, iso3_code, country_name, bench_group, year, all_of(col_name))
+  if (nrow(out) == 0) {
+    stop(sprintf("No non-missing rows for '%s' in %d–%d.", col_name, min_yr, max_yr), call. = FALSE)
+  }
+  out
+}
+
+# Align Focus-6 cross-sections to a single common year (or explicit target_year)
+# so bars compare identical vintages rather than mixed per-country latest years.
+common_year_slice <- function(df, col_name, codes, min_yr = 2010, max_yr = 2024, target_year = NULL) {
+  sub <- df %>%
+    dplyr::filter(iso3_code %in% codes, year >= min_yr, year <= max_yr, !is.na(.data[[col_name]]))
+
+  available_years <- sub %>%
+    group_by(year) %>%
+    summarise(n_units = n_distinct(iso3_code), .groups = "drop") %>%
+    dplyr::filter(n_units == length(codes)) %>%
+    arrange(desc(year))
+
+  chosen_year <- if (!is.null(target_year)) {
+    target_year
+  } else if (nrow(available_years) > 0) {
+    available_years$year[1]
+  } else {
+    NA_integer_
+  }
+
+  if (is.na(chosen_year)) {
+    warning(
+      sprintf("No common year covers all %d units for '%s'; falling back to per-unit latest.", length(codes), col_name),
+      call. = FALSE
+    )
+    fallback_df <- latest_single(df, col_name, min_yr, max_yr) %>%
+      dplyr::filter(iso3_code %in% codes)
+    return(list(
+      data = fallback_df,
+      year_label = wb_year_span(sub, col_name, min_yr, max_yr),
+      aligned = FALSE
+    ))
+  }
+
+  out <- sub %>%
+    dplyr::filter(year == chosen_year) %>%
+    distinct(iso3_code, .keep_all = TRUE) %>%
+    dplyr::select(geo_code, iso3_code, country_name, bench_group, year, all_of(col_name))
+
+  if (nrow(out) == 0) {
+    stop(sprintf("No rows for '%s' in target year %d.", col_name, chosen_year), call. = FALSE)
+  }
+
+  list(data = out, year_label = as.character(chosen_year), aligned = TRUE)
 }
 
 # ==============================================================================
 # FIGURE 5.1: OLDER-ADULT DIGITAL SKILLS (55–74) ACROSS COUNTRIES
 # ==============================================================================
-dig_55 <- latest_single(panel, "dig_skills_55_74_pct", 2021, 2024) %>%
+dig_55 <- latest_single(panel_dig, "dig_skills_55_74_pct", 2021, 2024) %>%
   arrange(dig_skills_55_74_pct) %>%
   mutate(
     country_label = factor(country_name, levels = country_name),
     val_label     = sprintf("%.1f%%", dig_skills_55_74_pct)
   )
 
-yr_s51 <- wb_year_span(panel, "dig_skills_55_74_pct", 2021, 2024)
+yr_s51 <- wb_year_span(panel_dig, "dig_skills_55_74_pct", 2021, 2024)
 
 p5_1 <- ggplot(dig_55, aes(x = dig_skills_55_74_pct, y = country_label, fill = bench_group)) +
   geom_col(width = 0.68, alpha = 0.92) +
@@ -86,10 +158,10 @@ p5_1 <- ggplot(dig_55, aes(x = dig_skills_55_74_pct, y = country_label, fill = b
   ) +
   labs(
     title    = "Older-Adult Digital Skills Across Italy, EU & OECD Peers (Ages 55–74)",
-    subtitle = sprintf("Basic or above basic digital skills, ages 55–74 (ind_type Y55_74), latest available (%s)", yr_s51),
+    subtitle = sprintf("Basic or above basic digital skills (DigComp 2.0, Y55_74), latest available (%s)", yr_s51),
     x        = "Share of Individuals Aged 55–74 (%)",
     y        = NULL,
-    caption  = wb_source_caption("Eurostat Digital Society Statistics (isoc_sk_dskl_i21)", yr_s51)
+    caption  = wb_source_caption("Eurostat Digital Society Statistics (isoc_sk_dskl_i21, post-2021 break)", yr_s51)
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
 
@@ -98,7 +170,7 @@ save_wb_plot(p5_1, file.path(DIR_OUTPUTS, "fig_ch5_older_worker_digital_skills.p
 # ==============================================================================
 # FIGURE 5.2: DIGITAL SKILLS AGE GAP (25–54 VS. 55–74)
 # ==============================================================================
-dig_paired <- panel %>%
+dig_paired <- panel_dig %>%
   dplyr::filter(year >= 2021, year <= 2024, !is.na(dig_skills_55_74_pct), !is.na(dig_skills_25_54_pct)) %>%
   arrange(iso3_code, year) %>%
   group_by(iso3_code) %>%
@@ -110,6 +182,10 @@ dig_paired <- panel %>%
   ) %>%
   arrange(dig_skills_55_74_pct) %>%
   mutate(country_label = factor(country_name, levels = country_name))
+
+if (nrow(dig_paired) == 0) {
+  stop("No non-missing paired digital-skills rows in 2021–2024.", call. = FALSE)
+}
 
 dig_pts <- dig_paired %>%
   dplyr::select(country_label, dig_skills_55_74_pct, dig_skills_25_54_pct) %>%
@@ -138,10 +214,10 @@ p5_2 <- ggplot(dig_paired) +
   scale_x_continuous(limits = c(10, max(100, max_x52)), breaks = seq(20, 90, 20)) +
   labs(
     title    = "Generational Digital Skills Gap: Older Adults (55–74) vs. Prime Age (25–54)",
-    subtitle = sprintf("Basic or above basic digital skills by age cohort, latest available (%s)", yr_s51),
+    subtitle = sprintf("Basic or above basic digital skills by age cohort (DigComp 2.0), latest available (%s)", yr_s51),
     x        = "Share of Age Cohort (%)",
     y        = NULL,
-    caption  = wb_source_caption("Eurostat Digital Society Statistics (isoc_sk_dskl_i21)", yr_s51)
+    caption  = wb_source_caption("Eurostat Digital Society Statistics (isoc_sk_dskl_i21, post-2021 break)", yr_s51)
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
 
@@ -150,15 +226,15 @@ save_wb_plot(p5_2, file.path(DIR_OUTPUTS, "fig_ch5_digital_skills_age_gap.png"),
 # ==============================================================================
 # FIGURE 5.3 (FOCUS 6): PRACTICING NURSES PER 100,000 INHABITANTS
 # ==============================================================================
-nurs_focus <- latest_single(panel, "nurses_per_100k", 2010, 2024) %>%
-  dplyr::filter(iso3_code %in% FOCUS_6_CODES) %>%
+nurs_res   <- common_year_slice(panel, "nurses_per_100k", FOCUS_6_CODES, 2010, 2024)
+nurs_focus <- nurs_res$data %>%
   arrange(nurses_per_100k) %>%
   mutate(
     country_label = factor(country_name, levels = country_name),
-    val_label     = sprintf("%.0f (%d)", nurses_per_100k, year)
+    val_label     = if (nurs_res$aligned) sprintf("%.0f", nurses_per_100k) else sprintf("%.0f (%d)", nurses_per_100k, year)
   )
 
-yr_s53   <- wb_year_span(panel %>% dplyr::filter(iso3_code %in% FOCUS_6_CODES), "nurses_per_100k", 2010, 2024)
+yr_s53   <- nurs_res$year_label
 max_nurs <- max(nurs_focus$nurses_per_100k, na.rm = TRUE)
 
 p5_3 <- ggplot(nurs_focus, aes(x = nurses_per_100k, y = country_label, fill = bench_group)) +
@@ -171,10 +247,10 @@ p5_3 <- ggplot(nurs_focus, aes(x = nurses_per_100k, y = country_label, fill = be
   scale_x_continuous(limits = c(0, max_nurs * 1.24), expand = c(0, 0)) +
   labs(
     title    = "Practicing Nurse Density: Italy vs. G7 Benchmark Peers & EU-27 Average",
-    subtitle = sprintf("Nurses per 100,000 inhabitants, latest available observation (%s); EU-27 = unweighted member mean", yr_s53),
+    subtitle = sprintf("Nurses per 100,000 inhabitants, %s observation; EU-27 = unweighted member mean", yr_s53),
     x        = "Nurses per 100,000 Inhabitants",
     y        = NULL,
-    caption  = wb_source_caption("Eurostat (hlth_rs_prsns) harmonized with World Bank WDI (SH.MED.NUMW.P3)", yr_s53)
+    caption  = wb_source_caption("Eurostat (hlth_rs_prsns / hlth_res) harmonized with World Bank WDI (SH.MED.NUMW.P3)", yr_s53)
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
 
@@ -183,15 +259,15 @@ save_wb_plot(p5_3, file.path(DIR_OUTPUTS, "fig_ch5_practicing_nurses_per_100k.pn
 # ==============================================================================
 # FIGURE 5.3B (FOCUS 6): DOCTORS / PHYSICIANS PER 100,000 INHABITANTS
 # ==============================================================================
-docs_focus <- latest_single(panel, "doctors_per_100k", 2010, 2024) %>%
-  dplyr::filter(iso3_code %in% FOCUS_6_CODES) %>%
+docs_res   <- common_year_slice(panel, "doctors_per_100k", FOCUS_6_CODES, 2010, 2024)
+docs_focus <- docs_res$data %>%
   arrange(doctors_per_100k) %>%
   mutate(
     country_label = factor(country_name, levels = country_name),
-    val_label     = sprintf("%.0f (%d)", doctors_per_100k, year)
+    val_label     = if (docs_res$aligned) sprintf("%.0f", doctors_per_100k) else sprintf("%.0f (%d)", doctors_per_100k, year)
   )
 
-yr_s53b  <- wb_year_span(panel %>% dplyr::filter(iso3_code %in% FOCUS_6_CODES), "doctors_per_100k", 2010, 2024)
+yr_s53b  <- docs_res$year_label
 max_docs <- max(docs_focus$doctors_per_100k, na.rm = TRUE)
 
 p5_3b <- ggplot(docs_focus, aes(x = doctors_per_100k, y = country_label, fill = bench_group)) +
@@ -204,10 +280,10 @@ p5_3b <- ggplot(docs_focus, aes(x = doctors_per_100k, y = country_label, fill = 
   scale_x_continuous(limits = c(0, max_docs * 1.24), expand = c(0, 0)) +
   labs(
     title    = "Physician Density: Italy vs. G7 Benchmark Peers & EU-27 Average",
-    subtitle = sprintf("Doctors per 100,000 inhabitants, latest available observation (%s); EU-27 = unweighted member mean", yr_s53b),
+    subtitle = sprintf("Doctors per 100,000 inhabitants, %s observation; EU-27 = unweighted member mean", yr_s53b),
     x        = "Doctors per 100,000 Inhabitants",
     y        = NULL,
-    caption  = wb_source_caption("Eurostat health workforce harmonized with World Bank WDI (SH.MED.PHYS.ZS)", yr_s53b)
+    caption  = wb_source_caption("Eurostat (hlth_rs_prsrg / hlth_res) harmonized with World Bank WDI (SH.MED.PHYS.ZS)", yr_s53b)
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "x")
 
@@ -267,7 +343,7 @@ p5_3c <- ggplot(tfr_focus, aes(x = year, y = fertility_rate_tfr, group = iso3_co
     subtitle = sprintf("Births per woman (%s); EU-27 = unweighted member mean", yr_s53c),
     x        = "Calendar Year",
     y        = "Total Fertility Rate (Births per Woman)",
-    caption  = wb_source_caption("World Bank WDI (SP.DYN.TFRT.IN) with Eurostat fallback", yr_s53c)
+    caption  = wb_source_caption("World Bank WDI (SP.DYN.TFRT.IN) with Eurostat (demo_frate) fallback", yr_s53c)
   ) +
   theme_wb(base_family = FONT_FAMILY, grid_axis = "y")
 
@@ -313,7 +389,7 @@ p5_4 <- ggplot(sub_54, aes(x = emp_55_val, y = dig_skills_55_74_pct)) +
   scale_fill_manual(values = GROUP_COLORS, drop = TRUE) +
   labs(
     title    = "Older-Worker Employment (55–64) vs. Older-Adult Digital Skills (55–74)",
-    subtitle = sprintf("Older-worker employment rate (%s) vs. basic/above-basic digital skills (%s)", yr_s54, yr_s51),
+    subtitle = sprintf("Older-worker employment rate (%s) vs. DigComp 2.0 digital skills (%s)", yr_s54, yr_s51),
     x        = "Older-Worker Employment Rate, Ages 55–64 (%)",
     y        = "Older-Adult Digital Skills, Ages 55–74 (%)",
     caption  = wb_source_caption(sprintf("Eurostat LFS & Digital Society (lfsi_emp_a [%s], isoc_sk_dskl_i21 [%s])", yr_s54, yr_s51))

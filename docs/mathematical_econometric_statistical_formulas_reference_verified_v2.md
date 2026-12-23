@@ -167,28 +167,33 @@ $$Y_{i,s,t}^{\text{sector}} = \mathbf{X}_{i,s,t}'\boldsymbol{\beta} + \alpha_{i,
 ## 6. Chapter 5 Formulas: Tech, Health Workforce & Fertility
 
 **Verified Source Scripts:**
-* `05_scripts/ch5_tech_health_workforce/tech_health_workforce_ingestion.py` *(WDI `SH.MED.NUMW.P3`, `SH.MED.PHYS.ZS`, `SP.DYN.TFRT.IN`, `2000–2024` + Eurostat merge)*
+* `05_scripts/ch5_tech_health_workforce/tech_health_workforce_ingestion.py` *(Eurostat `isoc_sk_dskl_i21`, `hlth_rs_* / hlth_res`, `lfsi_emp_a`, `trng_lfse_01` + WDI `SH.MED.NUMW.P3`, `SH.MED.PHYS.ZS`, `SP.DYN.TFRT.IN` fallback)*
 * `03_models/ch5_tech_health_workforce/01_ch5_tech_health_workforce_econometrics_1.0.0.R`
+* `03_models/ch5_tech_health_workforce/02_ch5_tech_health_workforce_visualizations_1.0.0.R`
 
-### 6.1 WDI Health Workforce Density Standardization (per 100,000 Inhabitants)
+### 6.1 Health Workforce Density Standardization & Harmonization (per 100,000 Inhabitants)
 
-$$\text{nurses\_per\_100k}_{i,t} = \text{nurses\_per\_1k\_wdi}_{i,t} \times 100, \qquad \text{doctors\_per\_100k}_{i,t} = \text{physicians\_per\_1k\_wdi}_{i,t} \times 100$$
+$$\text{nurses\_per\_100k}_{i,t} = \begin{cases} \text{Eurostat}_{i,t}^{(\text{hlth\_rs\_prsns / hlth\_res})} & \text{if observed} \\ \text{SH.MED.NUMW.P3}_{i,t} \times 100 & \text{otherwise (WDI fallback)} \end{cases}$$
 
-$$\text{fertility\_rate\_tfr}_{i,t} = \text{SP.DYN.TFRT.IN}_{i,t}$$
+$$\text{doctors\_per\_100k}_{i,t} = \begin{cases} \text{Eurostat}_{i,t}^{(\text{hlth\_rs\_prsrg / hlth\_res})} & \text{if observed} \\ \text{SH.MED.PHYS.ZS}_{i,t} \times 100 & \text{otherwise (WDI fallback)} \end{cases}$$
 
-*Fetched for the canonical G7 + EU-27 peer group (`ITA`, `DEU`, `FRA`, `JPN`, `USA`, `EUU`, `YEARS_WDI = 2000–2024`). When merging into `ch5_tech_health_panel.csv`, `nurses_per_100k_wdi` takes priority over Eurostat values via `combine_first()`.*
+$$\text{fertility\_rate\_tfr}_{i,t} = \begin{cases} \text{SP.DYN.TFRT.IN}_{i,t} & \text{if observed (WDI primary)} \\ \text{Eurostat}_{i,t}^{(\text{demo\_frate})} & \text{otherwise (Eurostat fallback)} \end{cases}$$
 
-### 6.2 Generational Digital Skills Gap (`25–54` vs. `55–74`)
+*Each harmonized column carries an explicit `*_source` provenance tag (e.g., `Eurostat:hlth_rs_prsns`, `WorldBank_WDI`, `Derived_EU27_Mean:*`, or `Derived_EU27_Mean_Mixed` for `EU27_AVG`). Focus-6 bar charts apply `common_year_slice()` for strict common-year alignment (`2020` for nurses, `2022` for physicians).*
+
+### 6.2 Generational Digital Skills Gap (`25–54` vs. `55–74`) & DigComp 2.0 Break
 
 $$\text{DigitalAgeGap}_{i,t} = \text{DigSkills}_{i,t}^{(25\text{–}54)} - \text{DigSkills}_{i,t}^{(55\text{–}74)}$$
 
-*Filtered strictly on `ind_type == "Y25_54"` and `ind_type == "Y55_74"` from Eurostat `isoc_sk_dskl_i21` (`I_DSK2_BAB`, `PC_IND`). Off-survey biennial years remain `NA`.*
+*Filtered strictly on `ind_type == "Y25_54"` and `ind_type == "Y55_74"` from Eurostat `isoc_sk_dskl_i21` (`I_DSK2_BAB`, `PC_IND`). A `dig_skills_series_break` flag separates `pre_2021_legacy_break` (`year < 2021`) from `post_2021_digcomp_2_0` (`year >= 2021`). Off-survey biennial years remain `NA`.*
 
 ### 6.3 Technology, Training & Healthcare Capacity Two-Way Fixed-Effects Models
 
 $$Y_{i,t}^{\text{Ch5}} = \mathbf{W}_{i,t}'\boldsymbol{\beta} + \alpha_i + \gamma_t + \varepsilon_{i,t}$$
 
-*Estimated via `fixest::feols(..., cluster = ~geo_code)` ($N = 34$ for biennial `2021–2023` digital waves; $N = 181$ for healthcare capacity).*
+*Estimated via `fixest::feols(..., cluster = ~geo_code)` excluding `EU27_AVG` aggregate rows:*
+* **`Table 5.1` (Core):** Models (1)–(2) restrict to `dig_skills_series_break == "post_2021_digcomp_2_0"` ($N = 54$); Models (3)–(4) estimate healthcare capacity across `2010–2024` ($N = 313$).
+* **`Table 5.2` (Supplementary):** `Doctors/100k` ($N = 373$) and `Fertility (TFR)` ($N = 407$) across `2010–2024`.
 
 ---
 

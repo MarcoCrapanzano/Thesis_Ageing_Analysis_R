@@ -1,496 +1,496 @@
-geo_code,iso3_code,country_name,group_category,is_eu27,is_focus_6,year,dig_skills_55_74_pct,dig_skills_25_54_pct,nurses_per_100k,nurses_per_100k_source,doctors_per_100k,doctors_per_100k_source,fertility_rate_tfr,fertility_rate_tfr_source,hospital_beds_per_100k,older_emp_rate_55_64_pct,training_rate_55_64_pct,digital_age_gap_pp
-AT,AUT,Austria,EU & OECD,True,False,2010,,,366.465,Eurostat,284.81,Eurostat,1.44,WorldBank_WDI,765.33,41.75,6.7,
-AT,AUT,Austria,EU & OECD,True,False,2011,,,371.573,Eurostat,288.086,Eurostat,1.43,WorldBank_WDI,767.63,40.75,6.4,
-AT,AUT,Austria,EU & OECD,True,False,2012,,,373.479,Eurostat,290.762,Eurostat,1.44,WorldBank_WDI,767.39,42.400000000000006,6.8,
-AT,AUT,Austria,EU & OECD,True,False,2013,,,343.9718181818182,Eurostat,293.836,Eurostat,1.44,WorldBank_WDI,764.46,44.7,6.7,
-AT,AUT,Austria,EU & OECD,True,False,2014,,,349.01363636363635,Eurostat,297.892,Eurostat,1.46,WorldBank_WDI,758.39,46.05,7.1,
-AT,AUT,Austria,EU & OECD,True,False,2015,,,379.731,Eurostat,299.87800000000004,Eurostat,1.49,WorldBank_WDI,753.68,47.55,7.5,
-AT,AUT,Austria,EU & OECD,True,False,2016,,,378.31,Eurostat,284.83000000000004,Eurostat,1.53,WorldBank_WDI,742.14,50.55,7.8,
-AT,AUT,Austria,EU & OECD,True,False,2017,,,382.286,Eurostat,518.28,Eurostat,1.52,WorldBank_WDI,736.62,52.55,8.1,
-AT,AUT,Austria,EU & OECD,True,False,2018,,,382.65500000000003,Eurostat,524.14,Eurostat,1.47,WorldBank_WDI,727.16,55.15,8.5,
-AT,AUT,Austria,EU & OECD,True,False,2019,,,791.7277272727272,Eurostat,531.81,Eurostat,1.46,WorldBank_WDI,718.9,55.5,7.6,
-AT,AUT,Austria,EU & OECD,True,False,2020,,,808.7472727272726,Eurostat,535.6,Eurostat,1.44,WorldBank_WDI,706.35,55.5,5.2,
-AT,AUT,Austria,EU & OECD,True,False,2021,45.33,70.38,29.680000000000003,Eurostat,543.2,WorldBank_WDI,1.48,WorldBank_WDI,,56.9,6.8,25.049999999999997
-AT,AUT,Austria,EU & OECD,True,False,2022,,,1128.0,WorldBank_WDI,543.2,WorldBank_WDI,1.41,WorldBank_WDI,,57.5,8.0,
-AT,AUT,Austria,EU & OECD,True,False,2023,48.88,72.11,,,551.5,WorldBank_WDI,1.32,WorldBank_WDI,,58.55,8.8,23.229999999999997
-AT,AUT,Austria,EU & OECD,True,False,2024,,,,,,,1.31,WorldBank_WDI,,59.95,9.5,
-BE,BEL,Belgium,EU & OECD,True,False,2010,,,905.8416666666667,Eurostat,162.445,Eurostat,1.86,WorldBank_WDI,610.29,38.25,4.0,
-BE,BEL,Belgium,EU & OECD,True,False,2011,,,939.8475,Eurostat,161.135,Eurostat,1.81,WorldBank_WDI,605.03,39.5,4.0,
-BE,BEL,Belgium,EU & OECD,True,False,2012,,,979.065,Eurostat,177.65,Eurostat,1.8,WorldBank_WDI,598.52,40.45,3.6,
-BE,BEL,Belgium,EU & OECD,True,False,2013,,,1018.84,Eurostat,179.71333333333334,Eurostat,1.76,WorldBank_WDI,592.76,42.900000000000006,3.9,
-BE,BEL,Belgium,EU & OECD,True,False,2014,,,1060.4791666666667,Eurostat,185.28,Eurostat,1.74,WorldBank_WDI,585.15,43.900000000000006,3.8,
-BE,BEL,Belgium,EU & OECD,True,False,2015,,,1150.902857142857,Eurostat,188.83,Eurostat,1.7,WorldBank_WDI,583.22,45.35,4.0,
-BE,BEL,Belgium,EU & OECD,True,False,2016,,,1193.515,Eurostat,307.41,Eurostat,1.68,WorldBank_WDI,576.4,46.8,3.6,
-BE,BEL,Belgium,EU & OECD,True,False,2017,,,1150.4972727272727,Eurostat,308.29,Eurostat,1.65,WorldBank_WDI,566.35,49.8,4.8,
-BE,BEL,Belgium,EU & OECD,True,False,2018,,,1144.146923076923,Eurostat,312.96,Eurostat,1.62,WorldBank_WDI,562.24,51.45,4.4,
-BE,BEL,Belgium,EU & OECD,True,False,2019,,,862.2033333333334,Eurostat,316.33,Eurostat,1.6,WorldBank_WDI,556.72,53.25,4.0,
-BE,BEL,Belgium,EU & OECD,True,False,2020,,,1278.975,Eurostat,321.88,Eurostat,1.55,WorldBank_WDI,554.11,54.3,3.7,
-BE,BEL,Belgium,EU & OECD,True,False,2021,34.1,62.95,1311.13,Eurostat,353.7,WorldBank_WDI,1.6,WorldBank_WDI,550.18,55.8,5.4,28.85
-BE,BEL,Belgium,EU & OECD,True,False,2022,,,,,357.4,WorldBank_WDI,1.53,WorldBank_WDI,,57.7,5.9,
-BE,BEL,Belgium,EU & OECD,True,False,2023,44.6,66.23,,,,,1.47,WorldBank_WDI,,58.849999999999994,6.0,21.630000000000003
-BE,BEL,Belgium,EU & OECD,True,False,2024,,,,,,,1.44,WorldBank_WDI,,60.45,9.1,
-BG,BGR,Bulgaria,EU Only,True,False,2010,,,271.8957142857143,Eurostat,239.2525,Eurostat,1.57,WorldBank_WDI,661.66,46.650000000000006,,
-BG,BGR,Bulgaria,EU Only,True,False,2011,,,271.91142857142853,Eurostat,242.895,Eurostat,1.51,WorldBank_WDI,644.92,46.35,,
-BG,BGR,Bulgaria,EU Only,True,False,2012,,,277.06142857142856,Eurostat,246.1975,Eurostat,1.5,WorldBank_WDI,661.22,48.0,,
-BG,BGR,Bulgaria,EU Only,True,False,2013,,,281.1657142857143,Eurostat,252.255,Eurostat,1.54,WorldBank_WDI,681.64,50.4,,
-BG,BGR,Bulgaria,EU Only,True,False,2014,,,266.1722222222222,Eurostat,251.12,Eurostat,1.62,WorldBank_WDI,712.98,52.95,,
-BG,BGR,Bulgaria,EU Only,True,False,2015,,,269.2688888888889,Eurostat,253.665,Eurostat,1.64,WorldBank_WDI,723.5,55.05,,
-BG,BGR,Bulgaria,EU Only,True,False,2016,,,268.67,Eurostat,410.66,Eurostat,1.67,WorldBank_WDI,726.95,56.25,,
-BG,BGR,Bulgaria,EU Only,True,False,2017,,,270.09444444444443,Eurostat,418.4,Eurostat,1.71,WorldBank_WDI,745.4,59.55,,
-BG,BGR,Bulgaria,EU Only,True,False,2018,,,269.3744444444444,Eurostat,421.71,Eurostat,1.73,WorldBank_WDI,756.91,61.7,,
-BG,BGR,Bulgaria,EU Only,True,False,2019,,,272.18888888888887,Eurostat,423.6,Eurostat,1.79,WorldBank_WDI,774.07,65.15,,
-BG,BGR,Bulgaria,EU Only,True,False,2020,,,262.4922222222222,Eurostat,426.61,Eurostat,1.77,WorldBank_WDI,779.92,65.15,,
-BG,BGR,Bulgaria,EU Only,True,False,2021,12.67,39.06,55.43,Eurostat,429.6,WorldBank_WDI,1.8,WorldBank_WDI,,66.35,,26.39
-BG,BGR,Bulgaria,EU Only,True,False,2022,,,470.4,WorldBank_WDI,432.8,WorldBank_WDI,1.78,WorldBank_WDI,,69.55,,
-BG,BGR,Bulgaria,EU Only,True,False,2023,15.31,46.1,420.4,WorldBank_WDI,,,1.81,WorldBank_WDI,,70.8,0.3,30.79
-BG,BGR,Bulgaria,EU Only,True,False,2024,,,,,,,1.72,WorldBank_WDI,,71.05000000000001,0.6,
-CH,CHE,Switzerland,OECD Only,False,False,2010,,,1020.8433333333334,Eurostat,529.515,Eurostat,1.52,WorldBank_WDI,519.14,67.4,22.4,
-CH,CHE,Switzerland,OECD Only,False,False,2011,,,1049.1122222222223,Eurostat,544.575,Eurostat,1.52,WorldBank_WDI,504.74,68.65,21.7,
-CH,CHE,Switzerland,OECD Only,False,False,2012,,,1075.878888888889,Eurostat,556.4225,Eurostat,1.52,WorldBank_WDI,497.48,69.4,21.5,
-CH,CHE,Switzerland,OECD Only,False,False,2013,,,1094.9888888888888,Eurostat,569.31,Eurostat,1.52,WorldBank_WDI,484.98,70.44999999999999,21.8,
-CH,CHE,Switzerland,OECD Only,False,False,2014,,,1107.1888888888889,Eurostat,576.12,Eurostat,1.54,WorldBank_WDI,473.39,70.4,23.6,
-CH,CHE,Switzerland,OECD Only,False,False,2015,,,1175.96875,Eurostat,587.8375,Eurostat,1.54,WorldBank_WDI,473.0,71.75,23.7,
-CH,CHE,Switzerland,OECD Only,False,False,2016,,,1201.47,Eurostat,425.06,Eurostat,1.54,WorldBank_WDI,468.8,72.9,24.3,
-CH,CHE,Switzerland,OECD Only,False,False,2017,,,1211.2125,Eurostat,429.78,Eurostat,1.52,WorldBank_WDI,465.34,73.65,23.9,
-CH,CHE,Switzerland,OECD Only,False,False,2018,,,1229.57375,Eurostat,433.86,Eurostat,1.52,WorldBank_WDI,462.76,74.1,23.6,
-CH,CHE,Switzerland,OECD Only,False,False,2019,,,1251.08125,Eurostat,434.97,Eurostat,1.48,WorldBank_WDI,459.34,74.5,24.3,
-CH,CHE,Switzerland,OECD Only,False,False,2020,,,1278.815,Eurostat,440.52,Eurostat,1.46,WorldBank_WDI,449.74,75.0,18.9,
-CH,CHE,Switzerland,OECD Only,False,False,2021,64.94,82.81,1873.0,WorldBank_WDI,445.51,Eurostat,1.52,WorldBank_WDI,,74.4,14.8,17.870000000000005
-CH,CHE,Switzerland,OECD Only,False,False,2022,,,1876.0000000000002,WorldBank_WDI,447.70000000000005,WorldBank_WDI,1.39,WorldBank_WDI,,74.85,14.0,
-CH,CHE,Switzerland,OECD Only,False,False,2023,64.99,82.43,,,,,1.33,WorldBank_WDI,,76.2,19.3,17.440000000000012
-CH,CHE,Switzerland,OECD Only,False,False,2024,,,,,,,1.29,WorldBank_WDI,,76.44999999999999,19.3,
-CY,CYP,Cyprus,EU Only,True,False,2010,,,321.34,Eurostat,103.32000000000001,Eurostat,1.434,WorldBank_WDI,356.62,57.7,3.5,
-CY,CYP,Cyprus,EU Only,True,False,2011,,,328.9644444444445,Eurostat,105.30250000000001,Eurostat,1.36,WorldBank_WDI,351.17,56.2,4.0,
-CY,CYP,Cyprus,EU Only,True,False,2012,,,321.5733333333333,Eurostat,107.27,Eurostat,1.382,WorldBank_WDI,346.09,53.400000000000006,3.1,
-CY,CYP,Cyprus,EU Only,True,False,2013,,,338.745,Eurostat,192.03199999999998,Eurostat,1.304,WorldBank_WDI,340.86,53.1,3.3,
-CY,CYP,Cyprus,EU Only,True,False,2014,,,348.48277777777776,Eurostat,213.37199999999999,Eurostat,1.312,WorldBank_WDI,341.58,51.45,2.8,
-CY,CYP,Cyprus,EU Only,True,False,2015,,,366.1694444444445,Eurostat,237.996,Eurostat,1.323,WorldBank_WDI,341.53,52.95,3.5,
-CY,CYP,Cyprus,EU Only,True,False,2016,,,368.08833333333337,Eurostat,376.84,Eurostat,1.357,WorldBank_WDI,342.67,55.6,3.2,
-CY,CYP,Cyprus,EU Only,True,False,2017,,,377.68388888888893,Eurostat,386.84,Eurostat,1.323,WorldBank_WDI,329.6,57.65,2.9,
-CY,CYP,Cyprus,EU Only,True,False,2018,,,380.8016666666667,Eurostat,407.32,Eurostat,1.319,WorldBank_WDI,318.25,62.8,2.9,
-CY,CYP,Cyprus,EU Only,True,False,2019,,,382.7927777777778,Eurostat,427.23,Eurostat,1.33,WorldBank_WDI,311.47,63.099999999999994,2.6,
-CY,CYP,Cyprus,EU Only,True,False,2020,,,385.0,WorldBank_WDI,319.7,WorldBank_WDI,1.361,WorldBank_WDI,,62.400000000000006,1.3,
-CY,CYP,Cyprus,EU Only,True,False,2021,21.85,58.35,378.7,WorldBank_WDI,335.5,WorldBank_WDI,1.392,WorldBank_WDI,,64.05000000000001,4.1,36.5
-CY,CYP,Cyprus,EU Only,True,False,2022,,,389.40000000000003,WorldBank_WDI,355.6,WorldBank_WDI,1.393,WorldBank_WDI,,66.5,5.4,
-CY,CYP,Cyprus,EU Only,True,False,2023,18.39,59.63,,,,,1.389,WorldBank_WDI,,68.30000000000001,4.8,41.24
-CY,CYP,Cyprus,EU Only,True,False,2024,,,,,,,1.38,WorldBank_WDI,,71.05000000000001,6.2,
-CZ,CZE,Czechia,EU & OECD,True,False,2010,,,634.3199999999999,Eurostat,282.2,Eurostat,1.51,WorldBank_WDI,729.52,48.1,2.6,
-CZ,CZE,Czechia,EU & OECD,True,False,2011,,,640.1036363636363,Eurostat,282.562,Eurostat,1.43,WorldBank_WDI,706.32,49.150000000000006,5.1,
-CZ,CZE,Czechia,EU & OECD,True,False,2012,,,629.5354545454546,Eurostat,284.45,Eurostat,1.45,WorldBank_WDI,693.02,50.849999999999994,4.8,
-CZ,CZE,Czechia,EU & OECD,True,False,2013,,,631.1727272727272,Eurostat,283.696,Eurostat,1.46,WorldBank_WDI,670.16,53.2,4.5,
-CZ,CZE,Czechia,EU & OECD,True,False,2014,,,631.2154545454546,Eurostat,262.945,Eurostat,1.53,WorldBank_WDI,667.63,55.4,4.4,
-CZ,CZE,Czechia,EU & OECD,True,False,2015,,,669.4100000000001,Eurostat,267.28000000000003,Eurostat,1.57,WorldBank_WDI,666.72,56.75,3.7,
-CZ,CZE,Czechia,EU & OECD,True,False,2016,,,707.8689999999999,Eurostat,401.94,WorldBank_WDI,1.63,WorldBank_WDI,666.45,59.65,4.1,
-CZ,CZE,Czechia,EU & OECD,True,False,2017,,,600.54125,Eurostat,406.76,WorldBank_WDI,1.69,WorldBank_WDI,662.74,62.85,4.7,
-CZ,CZE,Czechia,EU & OECD,True,False,2018,,,603.03,Eurostat,403.76,Eurostat,1.71,WorldBank_WDI,661.82,65.8,4.1,
-CZ,CZE,Czechia,EU & OECD,True,False,2019,,,605.73375,Eurostat,406.67,Eurostat,1.71,WorldBank_WDI,658.04,67.35,4.3,
-CZ,CZE,Czechia,EU & OECD,True,False,2020,,,613.8887500000001,Eurostat,409.67,Eurostat,1.74,WorldBank_WDI,649.81,68.9,2.8,
-CZ,CZE,Czechia,EU & OECD,True,False,2021,32.45,70.58,933.9000000000001,WorldBank_WDI,424.6,WorldBank_WDI,1.83,WorldBank_WDI,,70.69999999999999,2.9,38.129999999999995
-CZ,CZE,Czechia,EU & OECD,True,False,2022,,,952.9999999999999,WorldBank_WDI,435.20000000000005,WorldBank_WDI,1.64,WorldBank_WDI,,73.65,5.7,
-CZ,CZE,Czechia,EU & OECD,True,False,2023,42.11,79.7,,,,,1.46,WorldBank_WDI,,74.8,6.1,37.59
-CZ,CZE,Czechia,EU & OECD,True,False,2024,,,,,,,1.36,WorldBank_WDI,,77.75,7.0,
-DE,DEU,Germany,Focus Cohort,True,True,2010,,,781.16,Eurostat,390.97200000000004,Eurostat,1.39,WorldBank_WDI,832.56,59.15,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2011,,,835.2528571428572,Eurostat,400.83599999999996,Eurostat,1.39,WorldBank_WDI,837.84,61.05,2.9,
-DE,DEU,Germany,Focus Cohort,True,True,2012,,,800.1141666666667,Eurostat,406.24,Eurostat,1.41,WorldBank_WDI,833.62,62.45,2.9,
-DE,DEU,Germany,Focus Cohort,True,True,2013,,,868.7021428571428,Eurostat,418.15,Eurostat,1.42,WorldBank_WDI,827.77,64.45,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2014,,,840.7183333333334,Eurostat,478.1375,Eurostat,1.47,WorldBank_WDI,822.82,66.19999999999999,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2015,,,896.3714285714286,Eurostat,481.5825,Eurostat,1.5,WorldBank_WDI,813.31,66.7,3.1,
-DE,DEU,Germany,Focus Cohort,True,True,2016,,,858.7458333333334,Eurostat,418.65,Eurostat,1.6,WorldBank_WDI,806.26,68.85,3.4,
-DE,DEU,Germany,Focus Cohort,True,True,2017,,,932.2521428571429,Eurostat,424.88,Eurostat,1.57,WorldBank_WDI,800.23,70.30000000000001,3.3,
-DE,DEU,Germany,Focus Cohort,True,True,2018,,,896.2991666666667,Eurostat,431.09,Eurostat,1.57,WorldBank_WDI,798.35,71.45,3.2,
-DE,DEU,Germany,Focus Cohort,True,True,2019,,,977.5621428571429,Eurostat,439.39,Eurostat,1.54,WorldBank_WDI,791.48,72.6,3.3,
-DE,DEU,Germany,Focus Cohort,True,True,2020,,,1062.399,Eurostat,446.76,Eurostat,1.53,WorldBank_WDI,781.76,71.75,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2021,36.18,55.9,1226.0,WorldBank_WDI,450.3,WorldBank_WDI,1.58,WorldBank_WDI,,73.0,3.0,19.72
-DE,DEU,Germany,Focus Cohort,True,True,2022,,,1225.0,WorldBank_WDI,453.4,WorldBank_WDI,1.455,WorldBank_WDI,,74.35,3.4,
-DE,DEU,Germany,Focus Cohort,True,True,2023,39.48,60.22,,,,,1.39,WorldBank_WDI,,75.4,3.6,20.740000000000002
-DE,DEU,Germany,Focus Cohort,True,True,2024,,,,,,,1.36,WorldBank_WDI,,75.9,4.4,
-DK,DNK,Denmark,EU & OECD,True,False,2010,,,1089.6825000000001,Eurostat,451.172,Eurostat,1.87,WorldBank_WDI,349.79,57.2,25.1,
-DK,DNK,Denmark,EU & OECD,True,False,2011,,,1088.4720833333333,Eurostat,457.31000000000006,Eurostat,1.75,WorldBank_WDI,312.95,58.7,24.0,
-DK,DNK,Denmark,EU & OECD,True,False,2012,,,1095.42125,Eurostat,465.48400000000004,Eurostat,1.73,WorldBank_WDI,,59.7,23.9,
-DK,DNK,Denmark,EU & OECD,True,False,2013,,,1100.9216666666666,Eurostat,470.57,Eurostat,1.67,WorldBank_WDI,307.06,60.5,22.9,
-DK,DNK,Denmark,EU & OECD,True,False,2014,,,1125.139090909091,Eurostat,475.95,Eurostat,1.69,WorldBank_WDI,268.88,62.35,23.8,
-DK,DNK,Denmark,EU & OECD,True,False,2015,,,1131.935,Eurostat,392.93,Eurostat,1.71,WorldBank_WDI,253.01,64.45,23.7,
-DK,DNK,Denmark,EU & OECD,True,False,2016,,,1140.7586363636365,Eurostat,399.82,Eurostat,1.79,WorldBank_WDI,259.62,67.19999999999999,20.3,
-DK,DNK,Denmark,EU & OECD,True,False,2017,,,1147.6518181818183,Eurostat,410.89,Eurostat,1.75,WorldBank_WDI,260.83,69.5,18.7,
-DK,DNK,Denmark,EU & OECD,True,False,2018,,,1154.580909090909,Eurostat,419.44,Eurostat,1.73,WorldBank_WDI,0.0,70.5,16.3,
-DK,DNK,Denmark,EU & OECD,True,False,2019,,,1155.2177272727274,Eurostat,425.06,Eurostat,1.7,WorldBank_WDI,259.29,72.55,18.3,
-DK,DNK,Denmark,EU & OECD,True,False,2020,,,1202.0,WorldBank_WDI,437.7,WorldBank_WDI,1.68,WorldBank_WDI,259.14,73.0,13.6,
-DK,DNK,Denmark,EU & OECD,True,False,2021,51.71,75.59,1219.0,WorldBank_WDI,449.8,WorldBank_WDI,1.72,WorldBank_WDI,252.73,73.8,15.3,23.880000000000003
-DK,DNK,Denmark,EU & OECD,True,False,2022,,,,,,,1.55,WorldBank_WDI,,74.0,21.2,
-DK,DNK,Denmark,EU & OECD,True,False,2023,55.39,75.72,,,,,1.5,WorldBank_WDI,,75.35,24.2,20.33
-DK,DNK,Denmark,EU & OECD,True,False,2024,,,,,,,1.47,WorldBank_WDI,,76.5,25.6,
-EE,EST,Estonia,EU & OECD,True,False,2010,,,498.73066666666665,Eurostat,227.824,Eurostat,1.72,WorldBank_WDI,527.39,59.05,4.7,
-EE,EST,Estonia,EU & OECD,True,False,2011,,,514.112,Eurostat,231.336,Eurostat,1.61,WorldBank_WDI,535.92,61.3,4.7,
-EE,EST,Estonia,EU & OECD,True,False,2012,,,518.3893333333333,Eurostat,231.10399999999998,Eurostat,1.56,WorldBank_WDI,552.58,62.8,5.6,
-EE,EST,Estonia,EU & OECD,True,False,2013,,,507.73400000000004,Eurostat,221.95800000000003,Eurostat,1.52,WorldBank_WDI,490.29,64.6,5.3,
-EE,EST,Estonia,EU & OECD,True,False,2014,,,521.024,Eurostat,225.43200000000002,Eurostat,1.54,WorldBank_WDI,489.53,65.85,4.8,
-EE,EST,Estonia,EU & OECD,True,False,2015,,,557.4164285714286,Eurostat,234.77200000000002,Eurostat,1.58,WorldBank_WDI,482.13,66.19999999999999,4.5,
-EE,EST,Estonia,EU & OECD,True,False,2016,,,567.985,Eurostat,345.65,Eurostat,1.6,WorldBank_WDI,468.62,67.95,9.3,
-EE,EST,Estonia,EU & OECD,True,False,2017,,,579.1935714285714,Eurostat,346.82,Eurostat,1.59,WorldBank_WDI,460.61,70.0,8.6,
-EE,EST,Estonia,EU & OECD,True,False,2018,,,589.5342857142857,Eurostat,348.34,Eurostat,1.67,WorldBank_WDI,453.49,70.4,10.4,
-EE,EST,Estonia,EU & OECD,True,False,2019,,,595.1049999999999,Eurostat,346.9,Eurostat,1.66,WorldBank_WDI,453.01,73.4,10.6,
-EE,EST,Estonia,EU & OECD,True,False,2020,,,608.902142857143,Eurostat,347.90000000000003,WorldBank_WDI,1.58,WorldBank_WDI,,73.9,8.9,
-EE,EST,Estonia,EU & OECD,True,False,2021,27.69,68.26,744.5266666666666,Eurostat,343.0,WorldBank_WDI,1.61,WorldBank_WDI,,74.1,10.5,40.57000000000001
-EE,EST,Estonia,EU & OECD,True,False,2022,,,696.1999999999999,WorldBank_WDI,346.9,WorldBank_WDI,1.41,WorldBank_WDI,,75.55000000000001,11.4,
-EE,EST,Estonia,EU & OECD,True,False,2023,34.45,73.47,665.8000000000001,WorldBank_WDI,,,1.31,WorldBank_WDI,,78.3,15.0,39.019999999999996
-EE,EST,Estonia,EU & OECD,True,False,2024,,,,,,,1.18,WorldBank_WDI,,78.30000000000001,16.4,
-EL,GRC,Greece,EU & OECD,True,False,2010,,,208.40555555555557,Eurostat,244.484,Eurostat,1.48,WorldBank_WDI,448.04,43.650000000000006,0.5,
-EL,GRC,Greece,EU & OECD,True,False,2011,,,208.36333333333334,Eurostat,246.098,Eurostat,1.4,WorldBank_WDI,447.48,41.15,0.4,
-EL,GRC,Greece,EU & OECD,True,False,2012,,,200.72333333333333,Eurostat,244.27000000000004,Eurostat,1.34,WorldBank_WDI,444.54,39.05,0.7,
-EL,GRC,Greece,EU & OECD,True,False,2013,,,197.07666666666668,Eurostat,245.35399999999998,Eurostat,1.29,WorldBank_WDI,424.16,38.8,0.6,
-EL,GRC,Greece,EU & OECD,True,False,2014,,,194.18222222222224,Eurostat,245.81,Eurostat,1.3,WorldBank_WDI,423.78,37.45,0.5,
-EL,GRC,Greece,EU & OECD,True,False,2015,,,209.08625,Eurostat,245.82,Eurostat,1.33,WorldBank_WDI,424.6,37.95,0.5,
-EL,GRC,Greece,EU & OECD,True,False,2016,,,212.27,Eurostat,612.21,Eurostat,1.38,WorldBank_WDI,420.13,40.45,0.9,
-EL,GRC,Greece,EU & OECD,True,False,2017,,,215.97625,Eurostat,606.62,Eurostat,1.35,WorldBank_WDI,420.91,42.400000000000006,1.2,
-EL,GRC,Greece,EU & OECD,True,False,2018,,,219.945,Eurostat,610.4,Eurostat,1.35,WorldBank_WDI,419.77,44.55,1.2,
-EL,GRC,Greece,EU & OECD,True,False,2019,,,220.74875,Eurostat,616.12,Eurostat,1.34,WorldBank_WDI,418.01,46.349999999999994,0.8,
-EL,GRC,Greece,EU & OECD,True,False,2020,,,392.7,WorldBank_WDI,618.46,Eurostat,1.39,WorldBank_WDI,,45.85,0.8,
-EL,GRC,Greece,EU & OECD,True,False,2021,21.9,65.33,403.4,WorldBank_WDI,636.5999999999999,WorldBank_WDI,1.43,WorldBank_WDI,,51.349999999999994,0.7,43.43
-EL,GRC,Greece,EU & OECD,True,False,2022,,,411.4,WorldBank_WDI,657.5999999999999,WorldBank_WDI,1.32,WorldBank_WDI,,54.5,0.7,
-EL,GRC,Greece,EU & OECD,True,False,2023,24.22,64.63,,,,,1.26,WorldBank_WDI,,56.1,0.9,40.41
-EL,GRC,Greece,EU & OECD,True,False,2024,,,,,,,1.24,WorldBank_WDI,,59.5,1.3,
-ES,ESP,Spain,EU & OECD,True,False,2010,,,515.671875,Eurostat,232.97199999999998,Eurostat,1.37,WorldBank_WDI,311.21,47.1,5.1,
-ES,ESP,Spain,EU & OECD,True,False,2011,,,527.41625,Eurostat,237.36800000000002,Eurostat,1.34,WorldBank_WDI,304.63,48.45,5.0,
-ES,ESP,Spain,EU & OECD,True,False,2012,,,521.703125,Eurostat,239.208,Eurostat,1.32,WorldBank_WDI,299.09,48.7,5.2,
-ES,ESP,Spain,EU & OECD,True,False,2013,,,511.55,Eurostat,238.724,Eurostat,1.27,WorldBank_WDI,296.34,48.650000000000006,5.3,
-ES,ESP,Spain,EU & OECD,True,False,2014,,,508.96375,Eurostat,241.02599999999998,Eurostat,1.32,WorldBank_WDI,296.63,49.849999999999994,4.0,
-ES,ESP,Spain,EU & OECD,True,False,2015,,,460.14071428571424,Eurostat,247.002,Eurostat,1.33,WorldBank_WDI,297.92,52.25,4.0,
-ES,ESP,Spain,EU & OECD,True,False,2016,,,473.2692857142857,Eurostat,382.35,Eurostat,1.33,WorldBank_WDI,296.59,54.150000000000006,3.7,
-ES,ESP,Spain,EU & OECD,True,False,2017,,,489.54285714285714,Eurostat,387.68,Eurostat,1.31,WorldBank_WDI,297.43,55.05,4.1,
-ES,ESP,Spain,EU & OECD,True,False,2018,,,503.5414285714286,Eurostat,402.08,Eurostat,1.26,WorldBank_WDI,297.15,56.35,4.7,
-ES,ESP,Spain,EU & OECD,True,False,2019,,,512.7485714285714,Eurostat,440.36,Eurostat,1.23,WorldBank_WDI,294.6,57.7,4.8,
-ES,ESP,Spain,EU & OECD,True,False,2020,,,529.61,Eurostat,457.96,Eurostat,1.18,WorldBank_WDI,295.64,58.6,4.9,
-ES,ESP,Spain,EU & OECD,True,False,2021,40.57,72.99,650.1999999999999,WorldBank_WDI,445.7,WorldBank_WDI,1.18,WorldBank_WDI,,60.1,6.9,32.419999999999995
-ES,ESP,Spain,EU & OECD,True,False,2022,,,640.6,WorldBank_WDI,429.4,WorldBank_WDI,1.16,WorldBank_WDI,,61.550000000000004,7.9,
-ES,ESP,Spain,EU & OECD,True,False,2023,44.98,74.67,,,,,1.12,WorldBank_WDI,,63.3,8.9,29.690000000000005
-ES,ESP,Spain,EU & OECD,True,False,2024,,,,,,,1.1,WorldBank_WDI,,64.7,8.8,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2010,,,605.6925861992945,Derived_EU27_Mean,269.6405,Derived_EU27_Mean,1.5834814814814815,Derived_EU27_Mean,536.5655555555555,46.42962962962962,5.278260869565218,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2011,,,617.7469858238469,Derived_EU27_Mean,273.784962962963,Derived_EU27_Mean,1.541851851851852,Derived_EU27_Mean,530.3811111111111,47.11296296296296,5.4750000000000005,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2012,,,623.5954203476564,Derived_EU27_Mean,276.62770370370373,Derived_EU27_Mean,1.544888888888889,Derived_EU27_Mean,535.4753846153847,48.19814814814816,5.388,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2013,,,628.7870236900075,Derived_EU27_Mean,280.7417901234568,Derived_EU27_Mean,1.5182962962962963,Derived_EU27_Mean,519.6425925925926,49.538888888888884,5.584615384615384,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2014,,,639.1509123474768,Derived_EU27_Mean,278.15844444444446,Derived_EU27_Mean,1.541925925925926,Derived_EU27_Mean,513.937037037037,50.979629629629635,5.904,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2015,,,664.2686822318627,Derived_EU27_Mean,284.78985185185184,Derived_EU27_Mean,1.5467777777777778,Derived_EU27_Mean,510.08,52.553703703703704,6.308333333333334,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2016,,,675.0162532739894,Derived_EU27_Mean,356.60201851851855,Derived_EU27_Mean,1.5695185185185185,Derived_EU27_Mean,505.5503703703704,54.53148148148148,6.367999999999999,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2017,,,684.4488418089112,Derived_EU27_Mean,378.81148148148145,Derived_EU27_Mean,1.5560370370370369,Derived_EU27_Mean,499.1118518518519,56.49444444444444,6.891666666666667,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2018,,,700.2823860254971,Derived_EU27_Mean,387.82,Derived_EU27_Mean,1.5432962962962962,Derived_EU27_Mean,484.73629629629625,58.51481481481482,6.916,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2019,,,713.8067485272741,Derived_EU27_Mean,398.32192307692304,Derived_EU27_Mean,1.5262962962962963,Derived_EU27_Mean,492.97076923076924,59.88148148148148,6.888461538461538,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2020,,,769.5902289588525,Derived_EU27_Mean,398.78038461538466,Derived_EU27_Mean,1.5092962962962961,Derived_EU27_Mean,500.3719047619047,60.6462962962963,5.744,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2021,34.23148148148148,65.38407407407408,787.3279344729344,Derived_EU27_Mean,408.6334615384615,Derived_EU27_Mean,1.5415555555555556,Derived_EU27_Mean,401.455,62.196296296296296,7.1160000000000005,31.152592592592594
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2022,,,811.7727272727273,Derived_EU27_Mean,411.004347826087,Derived_EU27_Mean,1.4554814814814816,Derived_EU27_Mean,,64.08333333333333,8.323076923076924,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2023,35.985925925925926,66.8711111111111,926.9166666666666,Derived_EU27_Mean,447.3666666666666,Derived_EU27_Mean,1.3921851851851852,Derived_EU27_Mean,,65.60740740740741,8.74074074074074,30.885185185185183
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2024,,,,Derived_EU27_Mean,,Derived_EU27_Mean,1.3455555555555554,Derived_EU27_Mean,,66.91111111111111,9.833333333333334,
-FI,FIN,Finland,EU & OECD,True,False,2010,,,1504.7555555555555,Eurostat,355.37399999999997,Eurostat,1.87,WorldBank_WDI,585.38,57.4,13.0,
-FI,FIN,Finland,EU & OECD,True,False,2011,,,1525.6455555555556,Eurostat,362.506,Eurostat,1.83,WorldBank_WDI,552.14,58.1,13.5,
-FI,FIN,Finland,EU & OECD,True,False,2012,,,1547.93,Eurostat,325.05,Eurostat,1.8,WorldBank_WDI,529.83,59.45,14.1,
-FI,FIN,Finland,EU & OECD,True,False,2013,,,1369.2068421052631,Eurostat,330.98,Eurostat,1.75,WorldBank_WDI,487.21,60.0,14.6,
-FI,FIN,Finland,EU & OECD,True,False,2014,,,1372.2852631578946,Eurostat,338.07,Eurostat,1.71,WorldBank_WDI,453.01,60.8,15.3,
-FI,FIN,Finland,EU & OECD,True,False,2015,,,1569.9061538461538,Eurostat,341.11,Eurostat,1.65,WorldBank_WDI,435.33,61.7,15.6,
-FI,FIN,Finland,EU & OECD,True,False,2016,,,1585.533846153846,Eurostat,341.67,Eurostat,1.57,WorldBank_WDI,397.34,63.099999999999994,16.5,
-FI,FIN,Finland,EU & OECD,True,False,2017,,,1615.5646153846153,Eurostat,346.05,Eurostat,1.49,WorldBank_WDI,328.09,64.35,17.7,
-FI,FIN,Finland,EU & OECD,True,False,2018,,,1657.8023076923077,Eurostat,348.02,Eurostat,1.41,WorldBank_WDI,320.66,67.0,18.8,
-FI,FIN,Finland,EU & OECD,True,False,2019,,,1465.9366666666665,Eurostat,356.59999999999997,WorldBank_WDI,1.35,WorldBank_WDI,330.36,68.25,19.3,
-FI,FIN,Finland,EU & OECD,True,False,2020,,,1487.96,Eurostat,361.0,WorldBank_WDI,1.37,WorldBank_WDI,282.81,69.3,17.0,
-FI,FIN,Finland,EU & OECD,True,False,2021,60.31,88.48,1401.0,WorldBank_WDI,360.9,WorldBank_WDI,1.46,WorldBank_WDI,,71.05,18.6,28.17
-FI,FIN,Finland,EU & OECD,True,False,2022,,,,,,,1.32,WorldBank_WDI,,74.0,15.3,
-FI,FIN,Finland,EU & OECD,True,False,2023,62.24,92.06,,,,,1.26,WorldBank_WDI,,74.5,15.7,29.82
-FI,FIN,Finland,EU & OECD,True,False,2024,,,,,,,1.25,WorldBank_WDI,,74.7,18.8,
-FR,FRA,France,Focus Cohort,True,True,2010,,,879.5655555555555,Eurostat,298.716,Eurostat,2.03,WorldBank_WDI,642.88,42.3,2.0,
-FR,FRA,France,Focus Cohort,True,True,2011,,,817.1949999999999,Eurostat,304.51200000000006,Eurostat,2.01,WorldBank_WDI,635.99,44.05,2.4,
-FR,FRA,France,Focus Cohort,True,True,2012,,,830.233,Eurostat,313.488,Eurostat,2.01,WorldBank_WDI,633.94,47.349999999999994,2.6,
-FR,FRA,France,Focus Cohort,True,True,2013,,,846.512,Eurostat,319.696,Eurostat,1.99,WorldBank_WDI,627.18,48.7,11.8,
-FR,FRA,France,Focus Cohort,True,True,2014,,,871.5440000000001,Eurostat,325.836,Eurostat,2.0,WorldBank_WDI,619.68,50.150000000000006,12.6,
-FR,FRA,France,Focus Cohort,True,True,2015,,,883.275,Eurostat,333.02799999999996,Eurostat,1.96,WorldBank_WDI,613.46,52.1,12.8,
-FR,FRA,France,Focus Cohort,True,True,2016,,,934.3499999999999,Eurostat,391.39750000000004,Eurostat,1.92,WorldBank_WDI,605.85,53.150000000000006,13.0,
-FR,FRA,France,Focus Cohort,True,True,2017,,,969.0922222222222,Eurostat,334.6,Eurostat,1.89,WorldBank_WDI,597.54,54.45,13.6,
-FR,FRA,France,Focus Cohort,True,True,2018,,,998.2555555555555,Eurostat,333.77,Eurostat,1.87,WorldBank_WDI,589.66,55.55,13.6,
-FR,FRA,France,Focus Cohort,True,True,2019,,,1016.0966666666666,Eurostat,336.4,Eurostat,1.86,WorldBank_WDI,583.79,56.5,14.3,
-FR,FRA,France,Focus Cohort,True,True,2020,,,1010.5255555555555,Eurostat,337.06,Eurostat,1.82,WorldBank_WDI,574.74,56.900000000000006,8.4,
-FR,FRA,France,Focus Cohort,True,True,2021,42.93,69.22,942.2,WorldBank_WDI,326.4,WorldBank_WDI,1.83,WorldBank_WDI,,57.9,5.6,26.29
-FR,FRA,France,Focus Cohort,True,True,2022,,,,,328.1,WorldBank_WDI,1.78,WorldBank_WDI,,58.599999999999994,8.0,
-FR,FRA,France,Focus Cohort,True,True,2023,41.76,66.34,,,,,1.66,WorldBank_WDI,,60.15,9.3,24.580000000000005
-FR,FRA,France,Focus Cohort,True,True,2024,,,,,,,1.61,WorldBank_WDI,,62.05,9.7,
-HR,HRV,Croatia,EU Only,True,False,2010,,,319.398,Eurostat,213.584,Eurostat,1.46,WorldBank_WDI,577.96,40.05,,
-HR,HRV,Croatia,EU Only,True,False,2011,,,324.822,Eurostat,218.14600000000002,Eurostat,1.41,WorldBank_WDI,595.08,39.75,,
-HR,HRV,Croatia,EU Only,True,False,2012,,,333.38800000000003,Eurostat,222.71600000000004,Eurostat,1.52,WorldBank_WDI,588.63,39.7,0.3,
-HR,HRV,Croatia,EU Only,True,False,2013,,,342.884,Eurostat,226.68400000000003,Eurostat,1.46,WorldBank_WDI,586.04,39.849999999999994,0.2,
-HR,HRV,Croatia,EU Only,True,False,2014,,,345.161,Eurostat,230.342,Eurostat,1.46,WorldBank_WDI,590.62,38.75,,
-HR,HRV,Croatia,EU Only,True,False,2015,,,411.19818181818187,Eurostat,233.17,Eurostat,1.41,WorldBank_WDI,556.3,41.5,,
-HR,HRV,Croatia,EU Only,True,False,2016,,,440.87454545454545,Eurostat,323.65,Eurostat,1.43,WorldBank_WDI,549.25,39.75,0.3,
-HR,HRV,Croatia,EU Only,True,False,2017,,,451.58090909090913,Eurostat,336.21,Eurostat,1.42,WorldBank_WDI,553.97,41.45,,
-HR,HRV,Croatia,EU Only,True,False,2018,,,464.66,Eurostat,344.06,Eurostat,1.47,WorldBank_WDI,561.25,43.2,0.4,
-HR,HRV,Croatia,EU Only,True,False,2019,,,478.8109090909091,Eurostat,351.89,Eurostat,1.47,WorldBank_WDI,566.48,44.3,0.5,
-HR,HRV,Croatia,EU Only,True,False,2020,,,488.40090909090907,Eurostat,351.29,Eurostat,1.48,WorldBank_WDI,564.86,46.55,0.4,
-HR,HRV,Croatia,EU Only,True,False,2021,31.04,80.12,366.44,Eurostat,373.4,WorldBank_WDI,1.62,WorldBank_WDI,,50.150000000000006,1.5,49.080000000000005
-HR,HRV,Croatia,EU Only,True,False,2022,,,799.9,WorldBank_WDI,390.9,WorldBank_WDI,1.53,WorldBank_WDI,,52.55,1.6,
-HR,HRV,Croatia,EU Only,True,False,2023,27.26,74.35,,,,,1.46,WorldBank_WDI,,52.8,2.4,47.08999999999999
-HR,HRV,Croatia,EU Only,True,False,2024,,,,,,,1.46,WorldBank_WDI,,54.8,2.8,
-HU,HUN,Hungary,EU & OECD,True,False,2010,,,415.9533333333333,Eurostat,213.42600000000002,Eurostat,1.25,WorldBank_WDI,718.18,35.05,0.3,
-HU,HUN,Hungary,EU & OECD,True,False,2011,,,425.12666666666667,Eurostat,215.22200000000004,Eurostat,1.23,WorldBank_WDI,719.65,37.05,0.5,
-HU,HUN,Hungary,EU & OECD,True,False,2012,,,430.2877777777778,Eurostat,220.558,Eurostat,1.34,WorldBank_WDI,700.07,37.8,0.6,
-HU,HUN,Hungary,EU & OECD,True,False,2013,,,537.4693333333333,Eurostat,229.83800000000002,Eurostat,1.36,WorldBank_WDI,703.73,39.55,0.6,
-HU,HUN,Hungary,EU & OECD,True,False,2014,,,548.972,Eurostat,232.856,Eurostat,1.45,WorldBank_WDI,698.43,43.2,1.1,
-HU,HUN,Hungary,EU & OECD,True,False,2015,,,581.01,Eurostat,227.85,Eurostat,1.46,WorldBank_WDI,699.41,46.7,3.1,
-HU,HUN,Hungary,EU & OECD,True,False,2016,,,586.0185714285715,Eurostat,321.12,Eurostat,1.55,WorldBank_WDI,700.15,50.95,3.1,
-HU,HUN,Hungary,EU & OECD,True,False,2017,,,599.0114285714286,Eurostat,332.48,Eurostat,1.56,WorldBank_WDI,701.9,52.650000000000006,2.8,
-HU,HUN,Hungary,EU & OECD,True,False,2018,,,611.2671428571429,Eurostat,338.37,Eurostat,1.57,WorldBank_WDI,695.07,55.3,2.6,
-HU,HUN,Hungary,EU & OECD,True,False,2019,,,619.7664285714285,Eurostat,349.37,Eurostat,1.58,WorldBank_WDI,690.75,57.55,2.5,
-HU,HUN,Hungary,EU & OECD,True,False,2020,,,623.9114285714286,Eurostat,313.32,Eurostat,1.61,WorldBank_WDI,674.4,60.6,1.9,
-HU,HUN,Hungary,EU & OECD,True,False,2021,26.71,57.49,645.23,Eurostat,329.9,WorldBank_WDI,1.63,WorldBank_WDI,,63.95,2.8,30.78
-HU,HUN,Hungary,EU & OECD,True,False,2022,,,566.5,WorldBank_WDI,345.6,WorldBank_WDI,1.57,WorldBank_WDI,,66.65,4.6,
-HU,HUN,Hungary,EU & OECD,True,False,2023,36.01,67.92,,,,,1.55,WorldBank_WDI,,70.4,6.4,31.910000000000004
-HU,HUN,Hungary,EU & OECD,True,False,2024,,,,,,,1.41,WorldBank_WDI,,71.7,8.4,
-IE,IRL,Ireland,EU & OECD,True,False,2010,,,845.6775,Eurostat,399.74399999999997,Eurostat,2.05,WorldBank_WDI,272.67,52.6,3.4,
-IE,IRL,Ireland,EU & OECD,True,False,2011,,,846.1218181818182,Eurostat,400.25,Eurostat,2.03,WorldBank_WDI,262.18,52.8,3.3,
-IE,IRL,Ireland,EU & OECD,True,False,2012,,,817.69875,Eurostat,397.992,Eurostat,1.98,WorldBank_WDI,254.2,52.150000000000006,3.3,
-IE,IRL,Ireland,EU & OECD,True,False,2013,,,797.0125,Eurostat,392.93600000000004,Eurostat,1.93,WorldBank_WDI,256.0,54.3,3.6,
-IE,IRL,Ireland,EU & OECD,True,False,2014,,,777.33375,Eurostat,384.636,Eurostat,1.89,WorldBank_WDI,257.4,55.400000000000006,3.2,
-IE,IRL,Ireland,EU & OECD,True,False,2015,,,782.62625,Eurostat,385.36800000000005,Eurostat,1.85,WorldBank_WDI,292.01,57.75,2.9,
-IE,IRL,Ireland,EU & OECD,True,False,2016,,,809.4642857142857,Eurostat,395.188,Eurostat,1.81,WorldBank_WDI,295.94,58.7,3.0,
-IE,IRL,Ireland,EU & OECD,True,False,2017,,,951.467,Eurostat,325.75,Eurostat,1.76,WorldBank_WDI,297.02,60.099999999999994,5.2,
-IE,IRL,Ireland,EU & OECD,True,False,2018,,,878.35,Eurostat,327.94,Eurostat,1.74,WorldBank_WDI,297.39,61.7,8.3,
-IE,IRL,Ireland,EU & OECD,True,False,2019,,,1007.809,Eurostat,331.68,Eurostat,1.69,WorldBank_WDI,288.04,62.85,8.6,
-IE,IRL,Ireland,EU & OECD,True,False,2020,,,1089.8614285714286,Eurostat,347.09,Eurostat,1.6,WorldBank_WDI,290.3,62.05,6.9,
-IE,IRL,Ireland,EU & OECD,True,False,2021,55.14,79.76,1016.7792307692307,Eurostat,404.56,Eurostat,1.72,WorldBank_WDI,,64.7,7.7,24.620000000000005
-IE,IRL,Ireland,EU & OECD,True,False,2022,,,1409.0,WorldBank_WDI,336.2,WorldBank_WDI,1.51,WorldBank_WDI,,68.05000000000001,7.6,
-IE,IRL,Ireland,EU & OECD,True,False,2023,47.05,85.24,1478.0,WorldBank_WDI,387.5,WorldBank_WDI,1.5,WorldBank_WDI,,68.80000000000001,8.1,38.19
-IE,IRL,Ireland,EU & OECD,True,False,2024,,,,,,,1.47,WorldBank_WDI,,69.15,10.0,
-IT,ITA,Italy,Focus Cohort,True,True,2010,,,406.9988888888889,Eurostat,318.83000000000004,Eurostat,1.44,WorldBank_WDI,364.35,36.900000000000006,2.5,
-IT,ITA,Italy,Focus Cohort,True,True,2011,,,490.252,Eurostat,326.4375,Eurostat,1.42,WorldBank_WDI,351.73,38.3,2.4,
-IT,ITA,Italy,Focus Cohort,True,True,2012,,,513.6666666666666,Eurostat,323.85249999999996,Eurostat,1.42,WorldBank_WDI,342.16,41.0,3.0,
-IT,ITA,Italy,Focus Cohort,True,True,2013,,,581.0134782608695,Eurostat,278.69,Eurostat,1.39,WorldBank_WDI,331.17,43.5,2.9,
-IT,ITA,Italy,Focus Cohort,True,True,2014,,,598.1065217391305,Eurostat,283.815,Eurostat,1.38,WorldBank_WDI,321.09,47.25,4.5,
-IT,ITA,Italy,Focus Cohort,True,True,2015,,,591.8695454545455,Eurostat,286.8675,Eurostat,1.36,WorldBank_WDI,319.55,49.25,4.0,
-IT,ITA,Italy,Focus Cohort,True,True,2016,,,613.675909090909,Eurostat,286.645,Eurostat,1.36,WorldBank_WDI,317.21,51.45,5.1,
-IT,ITA,Italy,Focus Cohort,True,True,2017,,,627.615,Eurostat,398.95,Eurostat,1.34,WorldBank_WDI,318.07,53.5,4.8,
-IT,ITA,Italy,Focus Cohort,True,True,2018,,,632.8281818181817,Eurostat,399.5,Eurostat,1.31,WorldBank_WDI,315.46,55.25,5.0,
-IT,ITA,Italy,Focus Cohort,True,True,2019,,,643.8727272727273,Eurostat,405.07,Eurostat,1.27,WorldBank_WDI,316.28,55.75,4.8,
-IT,ITA,Italy,Focus Cohort,True,True,2020,,,644.4018181818182,Eurostat,398.79,Eurostat,1.24,WorldBank_WDI,317.35,54.849999999999994,3.9,
-IT,ITA,Italy,Focus Cohort,True,True,2021,28.56,53.96,480.71166666666664,Eurostat,412.51,Eurostat,1.25,WorldBank_WDI,,54.95,6.1,25.400000000000002
-IT,ITA,Italy,Focus Cohort,True,True,2022,,,675.5,WorldBank_WDI,419.09999999999997,WorldBank_WDI,1.24,WorldBank_WDI,,56.4,5.7,
-IT,ITA,Italy,Focus Cohort,True,True,2023,30.09,53.78,,,,,1.21,WorldBank_WDI,,58.7,7.3,23.69
-IT,ITA,Italy,Focus Cohort,True,True,2024,,,,,,,1.18,WorldBank_WDI,,60.15,6.8,
-JP,JPN,Japan,Focus Cohort,False,True,2010,,,1030.0,WorldBank_WDI,221.20000000000002,WorldBank_WDI,1.39,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2011,,,,,,,1.39,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2012,,,1073.0,WorldBank_WDI,228.29999999999998,WorldBank_WDI,1.41,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2013,,,,,,,1.43,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2014,,,1118.0,WorldBank_WDI,235.4,WorldBank_WDI,1.42,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2015,,,,,,,1.45,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2016,,,1157.0,WorldBank_WDI,242.3,WorldBank_WDI,1.44,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2017,,,,,,,1.43,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2018,,,1198.0,WorldBank_WDI,248.5,WorldBank_WDI,1.42,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2019,,,,,,,1.36,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2020,,,1235.0,WorldBank_WDI,259.2,WorldBank_WDI,1.33,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2021,,,,,,,1.3,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2022,,,1298.0,WorldBank_WDI,264.9,WorldBank_WDI,1.26,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2023,,,,,,,1.2,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2024,,,,,,,1.15,WorldBank_WDI,,,,
-LT,LTU,Lithuania,EU & OECD,True,False,2010,,,492.0961111111111,Eurostat,284.794,Eurostat,1.5,WorldBank_WDI,716.43,52.4,,
-LT,LTU,Lithuania,EU & OECD,True,False,2011,,,531.1633333333333,Eurostat,293.748,Eurostat,1.55,WorldBank_WDI,743.4,54.1,2.1,
-LT,LTU,Lithuania,EU & OECD,True,False,2012,,,541.2412499999999,Eurostat,300.966,Eurostat,1.6,WorldBank_WDI,744.57,55.2,1.9,
-LT,LTU,Lithuania,EU & OECD,True,False,2013,,,547.2975,Eurostat,301.824,Eurostat,1.59,WorldBank_WDI,731.25,56.75,2.3,
-LT,LTU,Lithuania,EU & OECD,True,False,2014,,,553.6320833333333,Eurostat,304.636,Eurostat,1.57,WorldBank_WDI,726.38,59.6,2.4,
-LT,LTU,Lithuania,EU & OECD,True,False,2015,,,590.1922727272727,Eurostat,308.43600000000004,Eurostat,1.63,WorldBank_WDI,696.61,63.3,3.1,
-LT,LTU,Lithuania,EU & OECD,True,False,2016,,,591.8336363636364,Eurostat,446.69,Eurostat,1.63,WorldBank_WDI,669.16,67.3,3.2,
-LT,LTU,Lithuania,EU & OECD,True,False,2017,,,590.8127272727272,Eurostat,455.63,Eurostat,1.57,WorldBank_WDI,655.78,68.69999999999999,3.5,
-LT,LTU,Lithuania,EU & OECD,True,False,2018,,,592.320909090909,Eurostat,459.78,Eurostat,1.53,WorldBank_WDI,643.4,71.15,4.3,
-LT,LTU,Lithuania,EU & OECD,True,False,2019,,,591.5768181818182,Eurostat,456.96,Eurostat,1.43,WorldBank_WDI,634.65,70.9,4.1,
-LT,LTU,Lithuania,EU & OECD,True,False,2020,,,579.68,Eurostat,448.41,Eurostat,1.36,WorldBank_WDI,601.34,71.3,4.2,
-LT,LTU,Lithuania,EU & OECD,True,False,2021,21.86,60.06,635.0266666666666,Eurostat,448.50000000000006,WorldBank_WDI,1.36,WorldBank_WDI,,71.05,4.7,38.2
-LT,LTU,Lithuania,EU & OECD,True,False,2022,,,784.3,WorldBank_WDI,446.6,WorldBank_WDI,1.27,WorldBank_WDI,,72.35,5.1,
-LT,LTU,Lithuania,EU & OECD,True,False,2023,24.82,64.89,,,,,1.18,WorldBank_WDI,,72.19999999999999,7.1,40.07
-LT,LTU,Lithuania,EU & OECD,True,False,2024,,,,,,,1.11,WorldBank_WDI,,72.35,5.5,
-LU,LUX,Luxembourg,EU & OECD,True,False,2010,,,972.9545833333333,Eurostat,346.62,Eurostat,1.63,WorldBank_WDI,536.74,40.1,6.1,
-LU,LUX,Luxembourg,EU & OECD,True,False,2011,,,990.4420833333334,Eurostat,352.698,Eurostat,1.52,WorldBank_WDI,527.83,39.849999999999994,6.0,
-LU,LUX,Luxembourg,EU & OECD,True,False,2012,,,1043.35875,Eurostat,368.55,Eurostat,1.57,WorldBank_WDI,515.31,41.45,5.9,
-LU,LUX,Luxembourg,EU & OECD,True,False,2013,,,1051.4358333333332,Eurostat,371.24399999999997,Eurostat,1.55,WorldBank_WDI,517.15,41.5,5.0,
-LU,LUX,Luxembourg,EU & OECD,True,False,2014,,,1069.01375,Eurostat,373.38199999999995,Eurostat,1.5,WorldBank_WDI,505.29,43.5,5.7,
-LU,LUX,Luxembourg,EU & OECD,True,False,2015,,,1071.76875,Eurostat,374.33000000000004,Eurostat,1.47,WorldBank_WDI,493.33,39.349999999999994,7.1,
-LU,LUX,Luxembourg,EU & OECD,True,False,2016,,,1103.655909090909,Eurostat,191.35999999999999,Eurostat,1.41,WorldBank_WDI,480.58,40.6,7.3,
-LU,LUX,Luxembourg,EU & OECD,True,False,2017,,,1115.0731818181819,Eurostat,298.49,Eurostat,1.39,WorldBank_WDI,466.18,40.45,6.5,
-LU,LUX,Luxembourg,EU & OECD,True,False,2018,,,1214.0,WorldBank_WDI,,,1.38,WorldBank_WDI,450.7,41.25,8.2,
-LU,LUX,Luxembourg,EU & OECD,True,False,2019,,,1254.0,WorldBank_WDI,,,1.34,WorldBank_WDI,426.45,44.05,7.8,
-LU,LUX,Luxembourg,EU & OECD,True,False,2020,,,1277.0,WorldBank_WDI,,,1.36,WorldBank_WDI,,44.95,6.5,
-LU,LUX,Luxembourg,EU & OECD,True,False,2021,50.77,68.51,1333.0,WorldBank_WDI,,,1.38,WorldBank_WDI,,47.7,,17.740000000000002
-LU,LUX,Luxembourg,EU & OECD,True,False,2022,,,1371.0,WorldBank_WDI,,,1.31,WorldBank_WDI,,47.650000000000006,8.3,
-LU,LUX,Luxembourg,EU & OECD,True,False,2023,46.42,66.55,1372.0,WorldBank_WDI,,,1.25,WorldBank_WDI,,47.3,6.1,20.129999999999995
-LU,LUX,Luxembourg,EU & OECD,True,False,2024,,,,,,,1.25,WorldBank_WDI,,50.2,7.9,
-LV,LVA,Latvia,EU & OECD,True,False,2010,,,307.0975,Eurostat,197.936,Eurostat,1.36,WorldBank_WDI,568.28,52.1,1.6,
-LV,LVA,Latvia,EU & OECD,True,False,2011,,,306.20916666666665,Eurostat,197.502,Eurostat,1.33,WorldBank_WDI,588.0,54.849999999999994,2.3,
-LV,LVA,Latvia,EU & OECD,True,False,2012,,,302.21583333333336,Eurostat,197.274,Eurostat,1.44,WorldBank_WDI,588.5,57.150000000000006,4.2,
-LV,LVA,Latvia,EU & OECD,True,False,2013,,,305.545,Eurostat,201.922,Eurostat,1.52,WorldBank_WDI,579.98,57.85,3.4,
-LV,LVA,Latvia,EU & OECD,True,False,2014,,,304.31,Eurostat,200.514,Eurostat,1.65,WorldBank_WDI,565.71,59.349999999999994,2.2,
-LV,LVA,Latvia,EU & OECD,True,False,2015,,,336.43600000000004,Eurostat,198.80400000000003,Eurostat,1.7,WorldBank_WDI,569.45,62.400000000000006,2.6,
-LV,LVA,Latvia,EU & OECD,True,False,2016,,,334.07599999999996,Eurostat,321.25,Eurostat,1.74,WorldBank_WDI,571.97,64.30000000000001,4.0,
-LV,LVA,Latvia,EU & OECD,True,False,2017,,,331.435,Eurostat,320.5,Eurostat,1.69,WorldBank_WDI,556.67,65.0,3.5,
-LV,LVA,Latvia,EU & OECD,True,False,2018,,,350.07,Eurostat,330.38,Eurostat,1.6,WorldBank_WDI,549.35,68.0,3.0,
-LV,LVA,Latvia,EU & OECD,True,False,2019,,,353.2938461538461,Eurostat,326.73,Eurostat,1.61,WorldBank_WDI,542.32,69.69999999999999,3.4,
-LV,LVA,Latvia,EU & OECD,True,False,2020,,,347.21384615384613,Eurostat,333.8,WorldBank_WDI,1.55,WorldBank_WDI,,71.45,2.7,
-LV,LVA,Latvia,EU & OECD,True,False,2021,24.95,61.51,439.29999999999995,WorldBank_WDI,335.59999999999997,WorldBank_WDI,1.57,WorldBank_WDI,,70.0,4.5,36.56
-LV,LVA,Latvia,EU & OECD,True,False,2022,,,437.4,WorldBank_WDI,339.8,WorldBank_WDI,1.47,WorldBank_WDI,,71.6,5.6,
-LV,LVA,Latvia,EU & OECD,True,False,2023,22.52,55.88,,,,,1.36,WorldBank_WDI,,73.2,6.2,33.36
-LV,LVA,Latvia,EU & OECD,True,False,2024,,,,,,,1.24,WorldBank_WDI,,74.35,7.1,
-MT,MLT,Malta,EU Only,True,False,2010,,,450.335,Eurostat,237.67999999999998,Eurostat,1.36,WorldBank_WDI,452.1,32.599999999999994,3.0,
-MT,MLT,Malta,EU Only,True,False,2011,,,466.00666666666666,Eurostat,246.52399999999997,Eurostat,1.45,WorldBank_WDI,438.18,33.7,3.0,
-MT,MLT,Malta,EU Only,True,False,2012,,,465.08666666666664,Eurostat,255.08,Eurostat,1.42,WorldBank_WDI,470.68,35.45,2.8,
-MT,MLT,Malta,EU Only,True,False,2013,,,631.5577777777777,Eurostat,265.796,Eurostat,1.36,WorldBank_WDI,477.5,38.1,3.6,
-MT,MLT,Malta,EU Only,True,False,2014,,,687.7755555555555,Eurostat,288.524,Eurostat,1.38,WorldBank_WDI,458.86,40.8,3.4,
-MT,MLT,Malta,EU Only,True,False,2015,,,677.0988888888888,Eurostat,290.57399999999996,Eurostat,1.37,WorldBank_WDI,458.6,43.45,3.3,
-MT,MLT,Malta,EU Only,True,False,2016,,,631.3022222222222,Eurostat,304.774,Eurostat,1.37,WorldBank_WDI,467.11,46.65,3.6,
-MT,MLT,Malta,EU Only,True,False,2017,,,622.51,Eurostat,396.37,Eurostat,1.26,WorldBank_WDI,448.51,47.8,4.8,
-MT,MLT,Malta,EU Only,True,False,2018,,,622.8355555555556,Eurostat,397.21,Eurostat,1.23,WorldBank_WDI,430.84,50.650000000000006,4.2,
-MT,MLT,Malta,EU Only,True,False,2019,,,615.2455555555556,Eurostat,402.59999999999997,WorldBank_WDI,1.14,WorldBank_WDI,,50.45,5.4,
-MT,MLT,Malta,EU Only,True,False,2020,,,657.8933333333333,Eurostat,416.4,WorldBank_WDI,1.14,WorldBank_WDI,,52.5,5.5,
-MT,MLT,Malta,EU Only,True,False,2021,25.62,72.45,838.7,WorldBank_WDI,429.4,WorldBank_WDI,1.13,WorldBank_WDI,,49.8,4.7,46.83
-MT,MLT,Malta,EU Only,True,False,2022,,,834.0,WorldBank_WDI,451.3,WorldBank_WDI,1.08,WorldBank_WDI,,50.849999999999994,4.5,
-MT,MLT,Malta,EU Only,True,False,2023,30.3,71.54,824.4,WorldBank_WDI,,,1.06,WorldBank_WDI,,55.4,7.2,41.24000000000001
-MT,MLT,Malta,EU Only,True,False,2024,,,,,,,1.01,WorldBank_WDI,,57.75,7.4,
-NL,NLD,Netherlands,EU & OECD,True,False,2010,,,1018.1677777777778,Eurostat,349.696,Eurostat,1.79,WorldBank_WDI,420.05,54.2,8.3,
-NL,NLD,Netherlands,EU & OECD,True,False,2011,,,1034.461111111111,Eurostat,357.668,Eurostat,1.76,WorldBank_WDI,404.65,56.7,8.5,
-NL,NLD,Netherlands,EU & OECD,True,False,2012,,,1013.7477777777777,Eurostat,364.572,Eurostat,1.72,WorldBank_WDI,384.0,59.349999999999994,8.8,
-NL,NLD,Netherlands,EU & OECD,True,False,2013,,,985.5322222222223,Eurostat,365.706,Eurostat,1.68,WorldBank_WDI,375.38,61.5,10.1,
-NL,NLD,Netherlands,EU & OECD,True,False,2014,,,1074.6377777777777,Eurostat,145.5925,Eurostat,1.71,WorldBank_WDI,360.65,62.5,11.3,
-NL,NLD,Netherlands,EU & OECD,True,False,2015,,,980.47875,Eurostat,147.715,Eurostat,1.66,WorldBank_WDI,348.98,64.55,11.8,
-NL,NLD,Netherlands,EU & OECD,True,False,2016,,,989.25,Eurostat,353.68,Eurostat,1.66,WorldBank_WDI,341.1,66.1,12.1,
-NL,NLD,Netherlands,EU & OECD,True,False,2017,,,989.85875,Eurostat,360.33,Eurostat,1.62,WorldBank_WDI,327.68,67.7,11.8,
-NL,NLD,Netherlands,EU & OECD,True,False,2018,,,1064.9475,Eurostat,367.22,Eurostat,1.59,WorldBank_WDI,318.43,69.4,11.7,
-NL,NLD,Netherlands,EU & OECD,True,False,2019,,,1035.155,Eurostat,375.45,Eurostat,1.57,WorldBank_WDI,302.1,71.0,12.4,
-NL,NLD,Netherlands,EU & OECD,True,False,2020,,,1054.67375,Eurostat,384.14,Eurostat,1.54,WorldBank_WDI,291.69,72.1,11.6,
-NL,NLD,Netherlands,EU & OECD,True,False,2021,68.37,83.9,1153.0,WorldBank_WDI,387.5,WorldBank_WDI,1.62,WorldBank_WDI,,72.6,18.1,15.530000000000001
-NL,NLD,Netherlands,EU & OECD,True,False,2022,,,1167.0,WorldBank_WDI,387.59999999999997,WorldBank_WDI,1.49,WorldBank_WDI,,74.19999999999999,18.5,
-NL,NLD,Netherlands,EU & OECD,True,False,2023,72.23,86.98,,,,,1.43,WorldBank_WDI,,75.85,18.6,14.75
-NL,NLD,Netherlands,EU & OECD,True,False,2024,,,,,,,1.43,WorldBank_WDI,,76.15,19.3,
-NO,NOR,Norway,OECD Only,False,False,2010,,,1648.5979166666666,Eurostat,490.4,Eurostat,1.95,WorldBank_WDI,430.41,69.65,10.1,
-NO,NOR,Norway,OECD Only,False,False,2011,,,1658.6470833333333,Eurostat,498.296,Eurostat,1.88,WorldBank_WDI,419.5,71.25,10.2,
-NO,NOR,Norway,OECD Only,False,False,2012,,,1667.9775,Eurostat,501.95200000000006,Eurostat,1.85,WorldBank_WDI,397.26,71.85,11.0,
-NO,NOR,Norway,OECD Only,False,False,2013,,,1680.837083333333,Eurostat,507.36799999999994,Eurostat,1.78,WorldBank_WDI,385.86,72.5,11.8,
-NO,NOR,Norway,OECD Only,False,False,2014,,,1695.0979166666666,Eurostat,515.452,Eurostat,1.75,WorldBank_WDI,384.47,73.3,11.4,
-NO,NOR,Norway,OECD Only,False,False,2015,,,1705.6177272727275,Eurostat,526.674,Eurostat,1.72,WorldBank_WDI,376.19,73.9,12.3,
-NO,NOR,Norway,OECD Only,False,False,2016,,,1719.5436363636363,Eurostat,458.23,Eurostat,1.71,WorldBank_WDI,368.27,74.3,11.9,
-NO,NOR,Norway,OECD Only,False,False,2017,,,1738.7181818181818,Eurostat,473.49,Eurostat,1.62,WorldBank_WDI,359.98,73.5,11.6,
-NO,NOR,Norway,OECD Only,False,False,2018,,,1739.5272727272727,Eurostat,485.78,Eurostat,1.56,WorldBank_WDI,352.74,73.15,11.4,
-NO,NOR,Norway,OECD Only,False,False,2019,,,1768.685909090909,Eurostat,496.87,Eurostat,1.53,WorldBank_WDI,346.96,74.0,11.0,
-NO,NOR,Norway,OECD Only,False,False,2020,,,1785.0104545454546,Eurostat,509.75,Eurostat,1.48,WorldBank_WDI,340.58,74.25,9.1,
-NO,NOR,Norway,OECD Only,False,False,2021,63.34,85.08,1822.269090909091,Eurostat,517.96,Eurostat,1.55,WorldBank_WDI,,75.25,11.1,21.739999999999995
-NO,NOR,Norway,OECD Only,False,False,2022,,,1609.0,WorldBank_WDI,490.8,WorldBank_WDI,1.41,WorldBank_WDI,,75.0,12.7,
-NO,NOR,Norway,OECD Only,False,False,2023,68.43,86.65,1651.0000000000002,WorldBank_WDI,497.49999999999994,WorldBank_WDI,1.4,WorldBank_WDI,,74.3,13.9,18.22
-NO,NOR,Norway,OECD Only,False,False,2024,,,,,,,1.45,WorldBank_WDI,,74.19999999999999,13.4,
-PL,POL,Poland,EU & OECD,True,False,2010,,,434.94888888888886,Eurostat,192.31400000000002,Eurostat,1.41,WorldBank_WDI,660.98,32.8,1.0,
-PL,POL,Poland,EU & OECD,True,False,2011,,,435.20666666666665,Eurostat,193.932,Eurostat,1.33,WorldBank_WDI,662.79,35.65,0.8,
-PL,POL,Poland,EU & OECD,True,False,2012,,,545.9433333333333,Eurostat,201.262,Eurostat,1.33,WorldBank_WDI,662.98,37.650000000000006,0.8,
-PL,POL,Poland,EU & OECD,True,False,2013,,,433.94166666666666,Eurostat,195.35000000000002,Eurostat,1.29,WorldBank_WDI,660.84,40.0,0.8,
-PL,POL,Poland,EU & OECD,True,False,2014,,,434.0383333333333,Eurostat,197.142,Eurostat,1.32,WorldBank_WDI,662.7,42.05,1.0,
-PL,POL,Poland,EU & OECD,True,False,2015,,,434.0222222222222,Eurostat,196.992,Eurostat,1.32,WorldBank_WDI,663.47,43.8,0.8,
-PL,POL,Poland,EU & OECD,True,False,2016,,,421.977,Eurostat,241.58,Eurostat,1.39,WorldBank_WDI,664.04,45.55,1.0,
-PL,POL,Poland,EU & OECD,True,False,2017,,,421.7115,Eurostat,237.75,Eurostat,1.48,WorldBank_WDI,662.38,47.8,1.2,
-PL,POL,Poland,EU & OECD,True,False,2018,,,564.4,WorldBank_WDI,234.10000000000002,WorldBank_WDI,1.46,WorldBank_WDI,653.69,48.400000000000006,1.9,
-PL,POL,Poland,EU & OECD,True,False,2019,,,632.5999999999999,WorldBank_WDI,327.9,WorldBank_WDI,1.44,WorldBank_WDI,617.45,48.8,1.7,
-PL,POL,Poland,EU & OECD,True,False,2020,,,625.0,WorldBank_WDI,330.3,WorldBank_WDI,1.39,WorldBank_WDI,618.09,51.1,1.4,
-PL,POL,Poland,EU & OECD,True,False,2021,16.78,53.34,638.6,WorldBank_WDI,341.5,WorldBank_WDI,1.33,WorldBank_WDI,,55.400000000000006,2.0,36.56
-PL,POL,Poland,EU & OECD,True,False,2022,,,632.5,WorldBank_WDI,342.4,WorldBank_WDI,1.29,WorldBank_WDI,,57.05,3.3,
-PL,POL,Poland,EU & OECD,True,False,2023,18.44,56.72,,,403.09999999999997,WorldBank_WDI,1.2,WorldBank_WDI,,58.650000000000006,3.8,38.28
-PL,POL,Poland,EU & OECD,True,False,2024,,,,,,,1.14,WorldBank_WDI,,59.65,4.9,
-PT,PRT,Portugal,EU & OECD,True,False,2010,,,366.88625,Eurostat,227.598,Eurostat,1.39,WorldBank_WDI,337.14,45.4,1.2,
-PT,PRT,Portugal,EU & OECD,True,False,2011,,,403.39833333333337,Eurostat,234.81799999999998,Eurostat,1.35,WorldBank_WDI,337.21,44.4,4.6,
-PT,PRT,Portugal,EU & OECD,True,False,2012,,,371.9675,Eurostat,240.012,Eurostat,1.28,WorldBank_WDI,340.61,43.35,4.1,
-PT,PRT,Portugal,EU & OECD,True,False,2013,,,380.53499999999997,Eurostat,245.96599999999998,Eurostat,1.21,WorldBank_WDI,339.27,44.95,3.9,
-PT,PRT,Portugal,EU & OECD,True,False,2014,,,383.39500000000004,Eurostat,252.17000000000002,Eurostat,1.24,WorldBank_WDI,331.91,47.0,3.9,
-PT,PRT,Portugal,EU & OECD,True,False,2015,,,410.1685714285714,Eurostat,260.72799999999995,Eurostat,1.31,WorldBank_WDI,336.84,49.8,4.1,
-PT,PRT,Portugal,EU & OECD,True,False,2016,,,421.7357142857143,Eurostat,412.60999999999996,Eurostat,1.37,WorldBank_WDI,339.33,51.95,4.3,
-PT,PRT,Portugal,EU & OECD,True,False,2017,,,434.80285714285714,Eurostat,497.47,Eurostat,1.38,WorldBank_WDI,339.34,56.05,4.2,
-PT,PRT,Portugal,EU & OECD,True,False,2018,,,448.88714285714286,Eurostat,515.04,Eurostat,1.42,WorldBank_WDI,344.32,59.150000000000006,5.0,
-PT,PRT,Portugal,EU & OECD,True,False,2019,,,463.35,Eurostat,532.2,Eurostat,1.44,WorldBank_WDI,350.88,60.150000000000006,5.3,
-PT,PRT,Portugal,EU & OECD,True,False,2020,,,480.2214285714286,Eurostat,562.24,Eurostat,1.42,WorldBank_WDI,352.88,60.25,4.7,
-PT,PRT,Portugal,EU & OECD,True,False,2021,26.33,66.43,771.4000000000001,WorldBank_WDI,571.1,WorldBank_WDI,1.35,WorldBank_WDI,,63.85,6.4,40.10000000000001
-PT,PRT,Portugal,EU & OECD,True,False,2022,,,785.2,WorldBank_WDI,585.1,WorldBank_WDI,1.43,WorldBank_WDI,,66.75,6.6,
-PT,PRT,Portugal,EU & OECD,True,False,2023,28.18,67.83,800.9000000000001,WorldBank_WDI,,,1.45,WorldBank_WDI,,68.30000000000001,7.0,39.65
-PT,PRT,Portugal,EU & OECD,True,False,2024,,,,,,,1.41,WorldBank_WDI,,69.5,9.3,
-RO,ROU,Romania,EU Only,True,False,2010,,,366.1485714285714,Eurostat,184.60999999999999,Eurostat,1.59,WorldBank_WDI,665.47,30.15,,
-RO,ROU,Romania,EU Only,True,False,2011,,,368.29523809523806,Eurostat,192.11399999999998,Eurostat,1.47,WorldBank_WDI,650.05,30.25,,
-RO,ROU,Romania,EU Only,True,False,2012,,,375.58761904761906,Eurostat,201.81799999999998,Eurostat,1.52,WorldBank_WDI,659.6,31.75,,
-RO,ROU,Romania,EU Only,True,False,2013,,,367.98875,Eurostat,207.92200000000003,Eurostat,1.46,WorldBank_WDI,667.31,32.45,0.5,
-RO,ROU,Romania,EU Only,True,False,2014,,,377.80750000000006,Eurostat,213.75,Eurostat,1.56,WorldBank_WDI,671.15,33.9,0.3,
-RO,ROU,Romania,EU Only,True,False,2015,,,400.0213636363636,Eurostat,220.92399999999998,Eurostat,1.62,WorldBank_WDI,679.12,33.650000000000006,,
-RO,ROU,Romania,EU Only,True,False,2016,,,428.3918181818182,Eurostat,284.1,Eurostat,1.69,WorldBank_WDI,684.0,36.099999999999994,,
-RO,ROU,Romania,EU Only,True,False,2017,,,444.53999999999996,Eurostat,292.66,Eurostat,1.78,WorldBank_WDI,689.16,37.75,,
-RO,ROU,Romania,EU Only,True,False,2018,,,456.4986363636363,Eurostat,304.68,Eurostat,1.76,WorldBank_WDI,696.78,39.3,,
-RO,ROU,Romania,EU Only,True,False,2019,,,497.6726315789473,Eurostat,318.67,Eurostat,1.77,WorldBank_WDI,705.75,41.099999999999994,0.3,
-RO,ROU,Romania,EU Only,True,False,2020,,,512.5984210526316,Eurostat,331.77,Eurostat,1.8,WorldBank_WDI,709.77,42.45,,
-RO,ROU,Romania,EU Only,True,False,2021,8.93,33.67,810.6999999999999,WorldBank_WDI,348.6,WorldBank_WDI,1.81,WorldBank_WDI,,44.7,2.3,24.740000000000002
-RO,ROU,Romania,EU Only,True,False,2022,,,825.3,WorldBank_WDI,362.5,WorldBank_WDI,1.71,WorldBank_WDI,,47.55,2.7,
-RO,ROU,Romania,EU Only,True,False,2023,10.56,33.54,,,,,1.54,WorldBank_WDI,,52.05,3.6,22.979999999999997
-RO,ROU,Romania,EU Only,True,False,2024,,,,,,,1.39,WorldBank_WDI,,54.05,5.3,
-SE,SWE,Sweden,EU & OECD,True,False,2010,,,1147.2933333333335,Eurostat,369.58399999999995,Eurostat,1.98,WorldBank_WDI,272.61,71.75,16.7,
-SE,SWE,Sweden,EU & OECD,True,False,2011,,,1156.5193333333334,Eurostat,372.034,Eurostat,1.9,WorldBank_WDI,270.04,73.2,17.4,
-SE,SWE,Sweden,EU & OECD,True,False,2012,,,1165.1693333333335,Eurostat,374.706,Eurostat,1.91,WorldBank_WDI,265.67,74.1,18.6,
-SE,SWE,Sweden,EU & OECD,True,False,2013,,,1171.908,Eurostat,376.434,Eurostat,1.89,WorldBank_WDI,259.3,74.8,19.9,
-SE,SWE,Sweden,EU & OECD,True,False,2014,,,1176.3193333333334,Eurostat,377.68,Eurostat,1.88,WorldBank_WDI,253.79,75.44999999999999,20.4,
-SE,SWE,Sweden,EU & OECD,True,False,2015,,,1181.1773333333333,Eurostat,417.58,Eurostat,1.85,WorldBank_WDI,243.94,75.85,20.8,
-SE,SWE,Sweden,EU & OECD,True,False,2016,,,1183.6326666666666,Eurostat,423.43,Eurostat,1.85,WorldBank_WDI,233.89,76.69999999999999,20.9,
-SE,SWE,Sweden,EU & OECD,True,False,2017,,,1184.3146666666667,Eurostat,426.99,Eurostat,1.78,WorldBank_WDI,221.19,77.75,21.8,
-SE,SWE,Sweden,EU & OECD,True,False,2018,,,1187.2226666666668,Eurostat,432.1,Eurostat,1.76,WorldBank_WDI,213.33,79.1,22.4,
-SE,SWE,Sweden,EU & OECD,True,False,2019,,,1189.4766666666667,Eurostat,428.51,Eurostat,1.71,WorldBank_WDI,207.03,78.9,24.9,
-SE,SWE,Sweden,EU & OECD,True,False,2020,,,1704.238,Eurostat,432.2,WorldBank_WDI,1.67,WorldBank_WDI,205.44,79.15,19.1,
-SE,SWE,Sweden,EU & OECD,True,False,2021,48.36,74.44,1167.0,WorldBank_WDI,440.8,WorldBank_WDI,1.67,WorldBank_WDI,,79.2,24.9,26.08
-SE,SWE,Sweden,EU & OECD,True,False,2022,,,,,,,1.53,WorldBank_WDI,,79.25,27.6,
-SE,SWE,Sweden,EU & OECD,True,False,2023,51.14,74.79,,,,,1.45,WorldBank_WDI,,80.2,30.4,23.650000000000006
-SE,SWE,Sweden,EU & OECD,True,False,2024,,,,,,,1.43,WorldBank_WDI,,80.55,31.2,
-SI,SVN,Slovenia,EU & OECD,True,False,2010,,,446.315,Eurostat,246.31799999999998,Eurostat,1.57,WorldBank_WDI,457.24,35.400000000000006,6.4,
-SI,SVN,Slovenia,EU & OECD,True,False,2011,,,453.0461111111111,Eurostat,250.96599999999998,Eurostat,1.56,WorldBank_WDI,462.43,31.95,6.8,
-SI,SVN,Slovenia,EU & OECD,True,False,2012,,,454.4866666666667,Eurostat,248.97599999999997,Eurostat,1.58,WorldBank_WDI,454.46,33.7,6.0,
-SI,SVN,Slovenia,EU & OECD,True,False,2013,,,469.18,Eurostat,255.132,Eurostat,1.55,WorldBank_WDI,455.2,34.45,5.5,
-SI,SVN,Slovenia,EU & OECD,True,False,2014,,,478.1711111111111,Eurostat,264.242,Eurostat,1.58,WorldBank_WDI,453.74,36.6,5.1,
-SI,SVN,Slovenia,EU & OECD,True,False,2015,,,525.0543749999999,Eurostat,270.964,Eurostat,1.57,WorldBank_WDI,451.41,37.8,4.0,
-SI,SVN,Slovenia,EU & OECD,True,False,2016,,,551.244375,Eurostat,301.4,Eurostat,1.58,WorldBank_WDI,448.71,39.55,4.5,
-SI,SVN,Slovenia,EU & OECD,True,False,2017,,,570.759375,Eurostat,310.11,Eurostat,1.62,WorldBank_WDI,449.77,43.849999999999994,5.9,
-SI,SVN,Slovenia,EU & OECD,True,False,2018,,,588.33375,Eurostat,317.81,Eurostat,1.6,WorldBank_WDI,442.79,47.900000000000006,5.9,
-SI,SVN,Slovenia,EU & OECD,True,False,2019,,,603.013125,Eurostat,326.19,Eurostat,1.61,WorldBank_WDI,443.21,49.35,6.0,
-SI,SVN,Slovenia,EU & OECD,True,False,2020,,,621.278125,Eurostat,331.32,Eurostat,1.59,WorldBank_WDI,429.13,50.9,3.9,
-SI,SVN,Slovenia,EU & OECD,True,False,2021,31.55,58.16,1062.0,WorldBank_WDI,333.5,WorldBank_WDI,1.64,WorldBank_WDI,,53.8,10.3,26.609999999999996
-SI,SVN,Slovenia,EU & OECD,True,False,2022,,,1056.0,WorldBank_WDI,336.7,WorldBank_WDI,1.55,WorldBank_WDI,,56.3,13.2,
-SI,SVN,Slovenia,EU & OECD,True,False,2023,25.7,54.74,,,,,1.51,WorldBank_WDI,,55.2,11.4,29.040000000000003
-SI,SVN,Slovenia,EU & OECD,True,False,2024,,,,,,,1.52,WorldBank_WDI,,57.2,13.9,
-SK,SVK,Slovakia,EU & OECD,True,False,2010,,,385.595,Eurostat,224.01799999999997,Eurostat,1.43,WorldBank_WDI,646.4,43.8,0.7,
-SK,SVK,Slovakia,EU & OECD,True,False,2011,,,379.24100000000004,Eurostat,220.18800000000002,Eurostat,1.45,WorldBank_WDI,605.05,44.75,1.3,
-SK,SVK,Slovakia,EU & OECD,True,False,2012,,,368.002,Eurostat,219.44,Eurostat,1.34,WorldBank_WDI,591.08,46.95,1.1,
-SK,SVK,Slovakia,EU & OECD,True,False,2013,,,358.35,Eurostat,217.61999999999998,Eurostat,1.34,WorldBank_WDI,580.34,48.0,1.0,
-SK,SVK,Slovakia,EU & OECD,True,False,2014,,,359.181,Eurostat,220.12599999999998,Eurostat,1.37,WorldBank_WDI,578.52,48.7,1.0,
-SK,SVK,Slovakia,EU & OECD,True,False,2015,,,418.51875,Eurostat,345.13,Eurostat,1.4,WorldBank_WDI,574.73,50.8,0.9,
-SK,SVK,Slovakia,EU & OECD,True,False,2016,,,428.94125,Eurostat,347.35,Eurostat,1.48,WorldBank_WDI,578.4,53.0,1.0,
-SK,SVK,Slovakia,EU & OECD,True,False,2017,,,414.25,Eurostat,342.11,Eurostat,1.52,WorldBank_WDI,582.05,56.35,1.7,
-SK,SVK,Slovakia,EU & OECD,True,False,2018,,,431.03625,Eurostat,352.1,Eurostat,1.54,WorldBank_WDI,569.62,57.45,1.9,
-SK,SVK,Slovakia,EU & OECD,True,False,2019,,,429.0775,Eurostat,356.68,Eurostat,1.57,WorldBank_WDI,576.11,60.25,1.5,
-SK,SVK,Slovakia,EU & OECD,True,False,2020,,,429.36375,Eurostat,366.92,Eurostat,1.59,WorldBank_WDI,568.28,61.7,1.3,
-SK,SVK,Slovakia,EU & OECD,True,False,2021,31.59,64.48,604.8,WorldBank_WDI,368.29999999999995,WorldBank_WDI,1.63,WorldBank_WDI,,62.349999999999994,2.1,32.89
-SK,SVK,Slovakia,EU & OECD,True,False,2022,,,601.4,WorldBank_WDI,369.7,WorldBank_WDI,1.57,WorldBank_WDI,,65.6,8.6,
-SK,SVK,Slovakia,EU & OECD,True,False,2023,29.09,59.89,,,,,1.49,WorldBank_WDI,,67.94999999999999,6.8,30.8
-SK,SVK,Slovakia,EU & OECD,True,False,2024,,,,,,,1.46,WorldBank_WDI,,67.15,8.3,
-UK,GBR,United Kingdom,OECD Only,False,False,2010,,,619.5542857142857,Eurostat,285.874,Eurostat,1.92,WorldBank_WDI,,,13.2,
-UK,GBR,United Kingdom,OECD Only,False,False,2011,,,641.38875,Eurostat,265.25,Eurostat,1.91,WorldBank_WDI,287.66,,9.8,
-UK,GBR,United Kingdom,OECD Only,False,False,2012,,,888.7880000000001,Eurostat,262.754,Eurostat,1.92,WorldBank_WDI,280.75,,10.4,
-UK,GBR,United Kingdom,OECD Only,False,False,2013,,,905.781,Eurostat,263.07399999999996,Eurostat,1.83,WorldBank_WDI,275.68,,10.9,
-UK,GBR,United Kingdom,OECD Only,False,False,2014,,,921.9950000000001,Eurostat,264.794,Eurostat,1.81,WorldBank_WDI,272.94,,10.6,
-UK,GBR,United Kingdom,OECD Only,False,False,2015,,,837.8118181818182,Eurostat,258.73,Eurostat,1.8,WorldBank_WDI,261.06,,10.8,
-UK,GBR,United Kingdom,OECD Only,False,False,2016,,,839.8181818181819,Eurostat,259.018,Eurostat,1.79,WorldBank_WDI,257.48,,9.7,
-UK,GBR,United Kingdom,OECD Only,False,False,2017,,,841.2709090909091,Eurostat,281.1,Eurostat,1.74,WorldBank_WDI,253.7,,9.8,
-UK,GBR,United Kingdom,OECD Only,False,False,2018,,,841.1727272727272,Eurostat,284.05,Eurostat,1.68,WorldBank_WDI,,,9.9,
-UK,GBR,United Kingdom,OECD Only,False,False,2019,,,864.5,WorldBank_WDI,293.2,WorldBank_WDI,1.632,WorldBank_WDI,,,10.5,
-UK,GBR,United Kingdom,OECD Only,False,False,2020,,,892.3,WorldBank_WDI,302.8,WorldBank_WDI,1.571,WorldBank_WDI,,,,
-UK,GBR,United Kingdom,OECD Only,False,False,2021,,,911.5,WorldBank_WDI,316.0,WorldBank_WDI,1.583,WorldBank_WDI,,,,
-UK,GBR,United Kingdom,OECD Only,False,False,2022,,,906.1,WorldBank_WDI,314.29999999999995,WorldBank_WDI,1.56,WorldBank_WDI,,,,
-UK,GBR,United Kingdom,OECD Only,False,False,2023,,,954.9,WorldBank_WDI,330.1,WorldBank_WDI,1.56,WorldBank_WDI,,,,
-UK,GBR,United Kingdom,OECD Only,False,False,2024,,,,,,,1.551,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2010,,,1088.0,WorldBank_WDI,,,1.931,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2011,,,1100.0,WorldBank_WDI,,,1.8945,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2012,,,1103.0,WorldBank_WDI,,,1.8805,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2013,,,1100.0,WorldBank_WDI,,,1.8575,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2014,,,1106.0,WorldBank_WDI,,,1.8625,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2015,,,1117.0,WorldBank_WDI,,,1.8435,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2016,,,1146.0,WorldBank_WDI,,,1.8205,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2017,,,1155.0,WorldBank_WDI,,,1.7655,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2018,,,1159.0,WorldBank_WDI,254.8,WorldBank_WDI,1.7295,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2019,,,1302.0,WorldBank_WDI,348.20000000000005,WorldBank_WDI,1.706,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2020,,,1234.0,WorldBank_WDI,351.79999999999995,WorldBank_WDI,1.6415,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2021,,,1303.0,WorldBank_WDI,357.5,WorldBank_WDI,1.664,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2022,,,1338.0,WorldBank_WDI,368.1,WorldBank_WDI,1.6565,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2023,,,,,,,1.6165,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2024,,,,,,,1.6265,WorldBank_WDI,,,,
+geo_code,iso3_code,country_name,group_category,is_eu27,is_focus_6,year,dig_skills_55_74_pct,dig_skills_25_54_pct,nurses_per_100k,nurses_per_100k_source,doctors_per_100k,doctors_per_100k_source,fertility_rate_tfr,fertility_rate_tfr_source,hospital_beds_per_100k,hospital_beds_per_100k_source,older_emp_rate_55_64_pct,training_rate_55_64_pct,digital_age_gap_pp,dig_skills_series_break
+AT,AUT,Austria,EU & OECD,True,False,2010,,,366.465,Eurostat:hlth_rs_prsns,284.81,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,765.33,Eurostat:hlth_rs_bdsrg,41.75,6.7,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2011,,,371.573,Eurostat:hlth_rs_prsns,288.086,Eurostat:hlth_rs_prsrg,1.43,WorldBank_WDI,767.63,Eurostat:hlth_rs_bdsrg,40.75,6.4,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2012,,,373.479,Eurostat:hlth_rs_prsns,290.762,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,767.39,Eurostat:hlth_rs_bdsrg,42.400000000000006,6.8,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2013,,,343.9718181818182,Eurostat:hlth_rs_prsns,293.836,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,764.46,Eurostat:hlth_rs_bdsrg,44.7,6.7,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2014,,,349.01363636363635,Eurostat:hlth_rs_prsns,297.892,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,758.39,Eurostat:hlth_rs_bdsrg,46.05,7.1,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2015,,,379.731,Eurostat:hlth_rs_prsns,299.87800000000004,Eurostat:hlth_rs_prsrg,1.49,WorldBank_WDI,753.68,Eurostat:hlth_rs_bdsrg,47.55,7.5,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2016,,,378.31,Eurostat:hlth_rs_prsns,284.83000000000004,Eurostat:hlth_rs_prsrg,1.53,WorldBank_WDI,742.14,Eurostat:hlth_rs_bdsrg,50.55,7.8,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2017,,,382.286,Eurostat:hlth_rs_prsns,518.28,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,736.62,Eurostat:hlth_rs_bdsrg,52.55,8.1,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2018,,,382.65500000000003,Eurostat:hlth_rs_prsns,524.14,Eurostat:hlth_rs_prsrg,1.47,WorldBank_WDI,727.16,Eurostat:hlth_rs_bdsrg,55.15,8.5,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2019,,,791.7277272727272,Eurostat:hlth_rs_prsns,531.81,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,718.9,Eurostat:hlth_rs_bdsrg,55.5,7.6,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2020,,,808.7472727272726,Eurostat:hlth_rs_prsns,535.6,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,706.35,Eurostat:hlth_rs_bdsrg,55.5,5.2,,pre_2021_legacy_break
+AT,AUT,Austria,EU & OECD,True,False,2021,45.33,70.38,29.680000000000003,Eurostat:hlth_rs_prsns,543.2,WorldBank_WDI,1.48,WorldBank_WDI,,,56.9,6.8,25.049999999999997,post_2021_digcomp_2_0
+AT,AUT,Austria,EU & OECD,True,False,2022,,,1128.0,WorldBank_WDI,543.2,WorldBank_WDI,1.41,WorldBank_WDI,,,57.5,8.0,,post_2021_digcomp_2_0
+AT,AUT,Austria,EU & OECD,True,False,2023,48.88,72.11,,,551.5,WorldBank_WDI,1.32,WorldBank_WDI,,,58.55,8.8,23.229999999999997,post_2021_digcomp_2_0
+AT,AUT,Austria,EU & OECD,True,False,2024,,,,,,,1.31,WorldBank_WDI,,,59.95,9.5,,post_2021_digcomp_2_0
+BE,BEL,Belgium,EU & OECD,True,False,2010,,,905.8416666666667,Eurostat:hlth_rs_prsns,162.445,Eurostat:hlth_rs_prsrg,1.86,WorldBank_WDI,610.29,Eurostat:hlth_rs_bdsrg,38.25,4.0,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2011,,,939.8475,Eurostat:hlth_rs_prsns,161.135,Eurostat:hlth_rs_prsrg,1.81,WorldBank_WDI,605.03,Eurostat:hlth_rs_bdsrg,39.5,4.0,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2012,,,979.065,Eurostat:hlth_rs_prsns,177.65,Eurostat:hlth_rs_prsrg,1.8,WorldBank_WDI,598.52,Eurostat:hlth_rs_bdsrg,40.45,3.6,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2013,,,1018.84,Eurostat:hlth_rs_prsns,179.71333333333334,Eurostat:hlth_rs_prsrg,1.76,WorldBank_WDI,592.76,Eurostat:hlth_rs_bdsrg,42.900000000000006,3.9,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2014,,,1060.4791666666667,Eurostat:hlth_rs_prsns,185.28,Eurostat:hlth_rs_prsrg,1.74,WorldBank_WDI,585.15,Eurostat:hlth_rs_bdsrg,43.900000000000006,3.8,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2015,,,1150.902857142857,Eurostat:hlth_rs_prsns,188.83,Eurostat:hlth_rs_prsrg,1.7,WorldBank_WDI,583.22,Eurostat:hlth_rs_bdsrg,45.35,4.0,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2016,,,1193.515,Eurostat:hlth_rs_prsns,307.41,Eurostat:hlth_rs_prsrg,1.68,WorldBank_WDI,576.4,Eurostat:hlth_rs_bdsrg,46.8,3.6,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2017,,,1150.4972727272727,Eurostat:hlth_rs_prsns,308.29,Eurostat:hlth_rs_prsrg,1.65,WorldBank_WDI,566.35,Eurostat:hlth_rs_bdsrg,49.8,4.8,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2018,,,1144.146923076923,Eurostat:hlth_rs_prsns,312.96,Eurostat:hlth_rs_prsrg,1.62,WorldBank_WDI,562.24,Eurostat:hlth_rs_bdsrg,51.45,4.4,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2019,,,862.2033333333334,Eurostat:hlth_rs_prsns,316.33,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,556.72,Eurostat:hlth_rs_bdsrg,53.25,4.0,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2020,,,1278.975,Eurostat:hlth_rs_prsns,321.88,Eurostat:hlth_rs_prsrg,1.55,WorldBank_WDI,554.11,Eurostat:hlth_rs_bdsrg,54.3,3.7,,pre_2021_legacy_break
+BE,BEL,Belgium,EU & OECD,True,False,2021,34.1,62.95,1311.13,Eurostat:hlth_rs_prsns,353.7,WorldBank_WDI,1.6,WorldBank_WDI,550.18,Eurostat:hlth_rs_bdsrg,55.8,5.4,28.85,post_2021_digcomp_2_0
+BE,BEL,Belgium,EU & OECD,True,False,2022,,,,,357.4,WorldBank_WDI,1.53,WorldBank_WDI,,,57.7,5.9,,post_2021_digcomp_2_0
+BE,BEL,Belgium,EU & OECD,True,False,2023,44.6,66.23,,,,,1.47,WorldBank_WDI,,,58.849999999999994,6.0,21.630000000000003,post_2021_digcomp_2_0
+BE,BEL,Belgium,EU & OECD,True,False,2024,,,,,,,1.44,WorldBank_WDI,,,60.45,9.1,,post_2021_digcomp_2_0
+BG,BGR,Bulgaria,EU Only,True,False,2010,,,271.8957142857143,Eurostat:hlth_rs_prsns,239.2525,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,661.66,Eurostat:hlth_rs_bdsrg,46.650000000000006,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2011,,,271.91142857142853,Eurostat:hlth_rs_prsns,242.895,Eurostat:hlth_rs_prsrg,1.51,WorldBank_WDI,644.92,Eurostat:hlth_rs_bdsrg,46.35,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2012,,,277.06142857142856,Eurostat:hlth_rs_prsns,246.1975,Eurostat:hlth_rs_prsrg,1.5,WorldBank_WDI,661.22,Eurostat:hlth_rs_bdsrg,48.0,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2013,,,281.1657142857143,Eurostat:hlth_rs_prsns,252.255,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,681.64,Eurostat:hlth_rs_bdsrg,50.4,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2014,,,266.1722222222222,Eurostat:hlth_rs_prsns,251.12,Eurostat:hlth_rs_prsrg,1.62,WorldBank_WDI,712.98,Eurostat:hlth_rs_bdsrg,52.95,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2015,,,269.2688888888889,Eurostat:hlth_rs_prsns,253.665,Eurostat:hlth_rs_prsrg,1.64,WorldBank_WDI,723.5,Eurostat:hlth_rs_bdsrg,55.05,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2016,,,268.67,Eurostat:hlth_rs_prsns,410.66,Eurostat:hlth_rs_prsrg,1.67,WorldBank_WDI,726.95,Eurostat:hlth_rs_bdsrg,56.25,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2017,,,270.09444444444443,Eurostat:hlth_rs_prsns,418.4,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,745.4,Eurostat:hlth_rs_bdsrg,59.55,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2018,,,269.3744444444444,Eurostat:hlth_rs_prsns,421.71,Eurostat:hlth_rs_prsrg,1.73,WorldBank_WDI,756.91,Eurostat:hlth_rs_bdsrg,61.7,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2019,,,272.18888888888887,Eurostat:hlth_rs_prsns,423.6,Eurostat:hlth_rs_prsrg,1.79,WorldBank_WDI,774.07,Eurostat:hlth_rs_bdsrg,65.15,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2020,,,262.4922222222222,Eurostat:hlth_rs_prsns,426.61,Eurostat:hlth_rs_prsrg,1.77,WorldBank_WDI,779.92,Eurostat:hlth_rs_bdsrg,65.15,,,pre_2021_legacy_break
+BG,BGR,Bulgaria,EU Only,True,False,2021,12.67,39.06,55.43,Eurostat:hlth_rs_prsns,429.6,WorldBank_WDI,1.8,WorldBank_WDI,,,66.35,,26.39,post_2021_digcomp_2_0
+BG,BGR,Bulgaria,EU Only,True,False,2022,,,470.4,WorldBank_WDI,432.8,WorldBank_WDI,1.78,WorldBank_WDI,,,69.55,,,post_2021_digcomp_2_0
+BG,BGR,Bulgaria,EU Only,True,False,2023,15.31,46.1,420.4,WorldBank_WDI,,,1.81,WorldBank_WDI,,,70.8,0.3,30.79,post_2021_digcomp_2_0
+BG,BGR,Bulgaria,EU Only,True,False,2024,,,,,,,1.72,WorldBank_WDI,,,71.05000000000001,0.6,,post_2021_digcomp_2_0
+CH,CHE,Switzerland,OECD Only,False,False,2010,,,1020.8433333333334,Eurostat:hlth_rs_prsns,529.515,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,519.14,Eurostat:hlth_rs_bdsrg,67.4,22.4,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2011,,,1049.1122222222223,Eurostat:hlth_rs_prsns,544.575,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,504.74,Eurostat:hlth_rs_bdsrg,68.65,21.7,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2012,,,1075.878888888889,Eurostat:hlth_rs_prsns,556.4225,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,497.48,Eurostat:hlth_rs_bdsrg,69.4,21.5,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2013,,,1094.9888888888888,Eurostat:hlth_rs_prsns,569.31,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,484.98,Eurostat:hlth_rs_bdsrg,70.44999999999999,21.8,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2014,,,1107.1888888888889,Eurostat:hlth_rs_prsns,576.12,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,473.39,Eurostat:hlth_rs_bdsrg,70.4,23.6,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2015,,,1175.96875,Eurostat:hlth_rs_prsns,587.8375,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,473.0,Eurostat:hlth_rs_bdsrg,71.75,23.7,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2016,,,1201.47,Eurostat:hlth_rs_prsns,425.06,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,468.8,Eurostat:hlth_rs_bdsrg,72.9,24.3,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2017,,,1211.2125,Eurostat:hlth_rs_prsns,429.78,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,465.34,Eurostat:hlth_rs_bdsrg,73.65,23.9,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2018,,,1229.57375,Eurostat:hlth_rs_prsns,433.86,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,462.76,Eurostat:hlth_rs_bdsrg,74.1,23.6,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2019,,,1251.08125,Eurostat:hlth_rs_prsns,434.97,Eurostat:hlth_rs_prsrg,1.48,WorldBank_WDI,459.34,Eurostat:hlth_rs_bdsrg,74.5,24.3,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2020,,,1278.815,Eurostat:hlth_rs_prsns,440.52,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,449.74,Eurostat:hlth_rs_bdsrg,75.0,18.9,,pre_2021_legacy_break
+CH,CHE,Switzerland,OECD Only,False,False,2021,64.94,82.81,1873.0,WorldBank_WDI,445.51,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,,,74.4,14.8,17.870000000000005,post_2021_digcomp_2_0
+CH,CHE,Switzerland,OECD Only,False,False,2022,,,1876.0000000000002,WorldBank_WDI,447.70000000000005,WorldBank_WDI,1.39,WorldBank_WDI,,,74.85,14.0,,post_2021_digcomp_2_0
+CH,CHE,Switzerland,OECD Only,False,False,2023,64.99,82.43,,,,,1.33,WorldBank_WDI,,,76.2,19.3,17.440000000000012,post_2021_digcomp_2_0
+CH,CHE,Switzerland,OECD Only,False,False,2024,,,,,,,1.29,WorldBank_WDI,,,76.44999999999999,19.3,,post_2021_digcomp_2_0
+CY,CYP,Cyprus,EU Only,True,False,2010,,,321.34,Eurostat:hlth_rs_prsns,103.32000000000001,Eurostat:hlth_rs_prsrg,1.434,WorldBank_WDI,356.62,Eurostat:hlth_rs_bdsrg,57.7,3.5,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2011,,,328.9644444444445,Eurostat:hlth_rs_prsns,105.30250000000001,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,351.17,Eurostat:hlth_rs_bdsrg,56.2,4.0,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2012,,,321.5733333333333,Eurostat:hlth_rs_prsns,107.27,Eurostat:hlth_rs_prsrg,1.382,WorldBank_WDI,346.09,Eurostat:hlth_rs_bdsrg,53.400000000000006,3.1,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2013,,,338.745,Eurostat:hlth_rs_prsns,192.03199999999998,Eurostat:hlth_rs_prsrg,1.304,WorldBank_WDI,340.86,Eurostat:hlth_rs_bdsrg,53.1,3.3,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2014,,,348.48277777777776,Eurostat:hlth_rs_prsns,213.37199999999999,Eurostat:hlth_rs_prsrg,1.312,WorldBank_WDI,341.58,Eurostat:hlth_rs_bdsrg,51.45,2.8,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2015,,,366.1694444444445,Eurostat:hlth_rs_prsns,237.996,Eurostat:hlth_rs_prsrg,1.323,WorldBank_WDI,341.53,Eurostat:hlth_rs_bdsrg,52.95,3.5,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2016,,,368.08833333333337,Eurostat:hlth_rs_prsns,376.84,Eurostat:hlth_rs_prsrg,1.357,WorldBank_WDI,342.67,Eurostat:hlth_rs_bdsrg,55.6,3.2,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2017,,,377.68388888888893,Eurostat:hlth_rs_prsns,386.84,Eurostat:hlth_rs_prsrg,1.323,WorldBank_WDI,329.6,Eurostat:hlth_rs_bdsrg,57.65,2.9,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2018,,,380.8016666666667,Eurostat:hlth_rs_prsns,407.32,Eurostat:hlth_rs_prsrg,1.319,WorldBank_WDI,318.25,Eurostat:hlth_rs_bdsrg,62.8,2.9,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2019,,,382.7927777777778,Eurostat:hlth_rs_prsns,427.23,Eurostat:hlth_rs_prsrg,1.33,WorldBank_WDI,311.47,Eurostat:hlth_rs_bdsrg,63.099999999999994,2.6,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2020,,,385.0,WorldBank_WDI,319.7,WorldBank_WDI,1.361,WorldBank_WDI,,,62.400000000000006,1.3,,pre_2021_legacy_break
+CY,CYP,Cyprus,EU Only,True,False,2021,21.85,58.35,378.7,WorldBank_WDI,335.5,WorldBank_WDI,1.392,WorldBank_WDI,,,64.05000000000001,4.1,36.5,post_2021_digcomp_2_0
+CY,CYP,Cyprus,EU Only,True,False,2022,,,389.40000000000003,WorldBank_WDI,355.6,WorldBank_WDI,1.393,WorldBank_WDI,,,66.5,5.4,,post_2021_digcomp_2_0
+CY,CYP,Cyprus,EU Only,True,False,2023,18.39,59.63,,,,,1.389,WorldBank_WDI,,,68.30000000000001,4.8,41.24,post_2021_digcomp_2_0
+CY,CYP,Cyprus,EU Only,True,False,2024,,,,,,,1.38,WorldBank_WDI,,,71.05000000000001,6.2,,post_2021_digcomp_2_0
+CZ,CZE,Czechia,EU & OECD,True,False,2010,,,634.3199999999999,Eurostat:hlth_rs_prsns,282.2,Eurostat:hlth_rs_prsrg,1.51,WorldBank_WDI,729.52,Eurostat:hlth_rs_bdsrg,48.1,2.6,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2011,,,640.1036363636363,Eurostat:hlth_rs_prsns,282.562,Eurostat:hlth_rs_prsrg,1.43,WorldBank_WDI,706.32,Eurostat:hlth_rs_bdsrg,49.150000000000006,5.1,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2012,,,629.5354545454546,Eurostat:hlth_rs_prsns,284.45,Eurostat:hlth_rs_prsrg,1.45,WorldBank_WDI,693.02,Eurostat:hlth_rs_bdsrg,50.849999999999994,4.8,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2013,,,631.1727272727272,Eurostat:hlth_rs_prsns,283.696,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,670.16,Eurostat:hlth_rs_bdsrg,53.2,4.5,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2014,,,631.2154545454546,Eurostat:hlth_rs_prsns,262.945,Eurostat:hlth_rs_prsrg,1.53,WorldBank_WDI,667.63,Eurostat:hlth_rs_bdsrg,55.4,4.4,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2015,,,669.4100000000001,Eurostat:hlth_rs_prsns,267.28000000000003,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,666.72,Eurostat:hlth_rs_bdsrg,56.75,3.7,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2016,,,707.8689999999999,Eurostat:hlth_rs_prsns,401.94,WorldBank_WDI,1.63,WorldBank_WDI,666.45,Eurostat:hlth_rs_bdsrg,59.65,4.1,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2017,,,600.54125,Eurostat:hlth_rs_prsns,406.76,WorldBank_WDI,1.69,WorldBank_WDI,662.74,Eurostat:hlth_rs_bdsrg,62.85,4.7,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2018,,,603.03,Eurostat:hlth_rs_prsns,403.76,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,661.82,Eurostat:hlth_rs_bdsrg,65.8,4.1,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2019,,,605.73375,Eurostat:hlth_rs_prsns,406.67,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,658.04,Eurostat:hlth_rs_bdsrg,67.35,4.3,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2020,,,613.8887500000001,Eurostat:hlth_rs_prsns,409.67,Eurostat:hlth_rs_prsrg,1.74,WorldBank_WDI,649.81,Eurostat:hlth_rs_bdsrg,68.9,2.8,,pre_2021_legacy_break
+CZ,CZE,Czechia,EU & OECD,True,False,2021,32.45,70.58,933.9000000000001,WorldBank_WDI,424.6,WorldBank_WDI,1.83,WorldBank_WDI,,,70.69999999999999,2.9,38.129999999999995,post_2021_digcomp_2_0
+CZ,CZE,Czechia,EU & OECD,True,False,2022,,,952.9999999999999,WorldBank_WDI,435.20000000000005,WorldBank_WDI,1.64,WorldBank_WDI,,,73.65,5.7,,post_2021_digcomp_2_0
+CZ,CZE,Czechia,EU & OECD,True,False,2023,42.11,79.7,,,,,1.46,WorldBank_WDI,,,74.8,6.1,37.59,post_2021_digcomp_2_0
+CZ,CZE,Czechia,EU & OECD,True,False,2024,,,,,,,1.36,WorldBank_WDI,,,77.75,7.0,,post_2021_digcomp_2_0
+DE,DEU,Germany,Focus Cohort,True,True,2010,,,781.16,Eurostat:hlth_rs_prsns,390.97200000000004,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,832.56,Eurostat:hlth_rs_bdsrg,59.15,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2011,,,835.2528571428572,Eurostat:hlth_rs_prsns,400.83599999999996,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,837.84,Eurostat:hlth_rs_bdsrg,61.05,2.9,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2012,,,800.1141666666667,Eurostat:hlth_rs_prsns,406.24,Eurostat:hlth_rs_prsrg,1.41,WorldBank_WDI,833.62,Eurostat:hlth_rs_bdsrg,62.45,2.9,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2013,,,868.7021428571428,Eurostat:hlth_rs_prsns,418.15,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,827.77,Eurostat:hlth_rs_bdsrg,64.45,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2014,,,840.7183333333334,Eurostat:hlth_rs_prsns,478.1375,Eurostat:hlth_rs_prsrg,1.47,WorldBank_WDI,822.82,Eurostat:hlth_rs_bdsrg,66.19999999999999,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2015,,,896.3714285714286,Eurostat:hlth_rs_prsns,481.5825,Eurostat:hlth_rs_prsrg,1.5,WorldBank_WDI,813.31,Eurostat:hlth_rs_bdsrg,66.7,3.1,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2016,,,858.7458333333334,Eurostat:hlth_rs_prsns,418.65,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,806.26,Eurostat:hlth_rs_bdsrg,68.85,3.4,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2017,,,932.2521428571429,Eurostat:hlth_rs_prsns,424.88,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,800.23,Eurostat:hlth_rs_bdsrg,70.30000000000001,3.3,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2018,,,896.2991666666667,Eurostat:hlth_rs_prsns,431.09,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,798.35,Eurostat:hlth_rs_bdsrg,71.45,3.2,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2019,,,977.5621428571429,Eurostat:hlth_rs_prsns,439.39,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,791.48,Eurostat:hlth_rs_bdsrg,72.6,3.3,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2020,,,1062.399,Eurostat:hlth_rs_prsns,446.76,Eurostat:hlth_rs_prsrg,1.53,WorldBank_WDI,781.76,Eurostat:hlth_rs_bdsrg,71.75,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2021,36.18,55.9,1226.0,WorldBank_WDI,450.3,WorldBank_WDI,1.58,WorldBank_WDI,,,73.0,3.0,19.72,post_2021_digcomp_2_0
+DE,DEU,Germany,Focus Cohort,True,True,2022,,,1225.0,WorldBank_WDI,453.4,WorldBank_WDI,1.455,WorldBank_WDI,,,74.35,3.4,,post_2021_digcomp_2_0
+DE,DEU,Germany,Focus Cohort,True,True,2023,39.48,60.22,,,,,1.39,WorldBank_WDI,,,75.4,3.6,20.740000000000002,post_2021_digcomp_2_0
+DE,DEU,Germany,Focus Cohort,True,True,2024,,,,,,,1.36,WorldBank_WDI,,,75.9,4.4,,post_2021_digcomp_2_0
+DK,DNK,Denmark,EU & OECD,True,False,2010,,,1089.6825000000001,Eurostat:hlth_rs_prsns,451.172,Eurostat:hlth_rs_prsrg,1.87,WorldBank_WDI,349.79,Eurostat:hlth_rs_bdsrg,57.2,25.1,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2011,,,1088.4720833333333,Eurostat:hlth_rs_prsns,457.31000000000006,Eurostat:hlth_rs_prsrg,1.75,WorldBank_WDI,312.95,Eurostat:hlth_rs_bdsrg,58.7,24.0,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2012,,,1095.42125,Eurostat:hlth_rs_prsns,465.48400000000004,Eurostat:hlth_rs_prsrg,1.73,WorldBank_WDI,,,59.7,23.9,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2013,,,1100.9216666666666,Eurostat:hlth_rs_prsns,470.57,Eurostat:hlth_rs_prsrg,1.67,WorldBank_WDI,307.06,Eurostat:hlth_rs_bdsrg,60.5,22.9,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2014,,,1125.139090909091,Eurostat:hlth_rs_prsns,475.95,Eurostat:hlth_rs_prsrg,1.69,WorldBank_WDI,268.88,Eurostat:hlth_rs_bdsrg,62.35,23.8,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2015,,,1131.935,Eurostat:hlth_rs_prsns,392.93,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,253.01,Eurostat:hlth_rs_bdsrg,64.45,23.7,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2016,,,1140.7586363636365,Eurostat:hlth_rs_prsns,399.82,Eurostat:hlth_rs_prsrg,1.79,WorldBank_WDI,259.62,Eurostat:hlth_rs_bdsrg,67.19999999999999,20.3,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2017,,,1147.6518181818183,Eurostat:hlth_rs_prsns,410.89,Eurostat:hlth_rs_prsrg,1.75,WorldBank_WDI,260.83,Eurostat:hlth_rs_bdsrg,69.5,18.7,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2018,,,1154.580909090909,Eurostat:hlth_rs_prsns,419.44,Eurostat:hlth_rs_prsrg,1.73,WorldBank_WDI,0.0,Eurostat:hlth_rs_bdsrg,70.5,16.3,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2019,,,1155.2177272727274,Eurostat:hlth_rs_prsns,425.06,Eurostat:hlth_rs_prsrg,1.7,WorldBank_WDI,259.29,Eurostat:hlth_rs_bdsrg,72.55,18.3,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2020,,,1202.0,WorldBank_WDI,437.7,WorldBank_WDI,1.68,WorldBank_WDI,259.14,Eurostat:hlth_rs_bdsrg,73.0,13.6,,pre_2021_legacy_break
+DK,DNK,Denmark,EU & OECD,True,False,2021,51.71,75.59,1219.0,WorldBank_WDI,449.8,WorldBank_WDI,1.72,WorldBank_WDI,252.73,Eurostat:hlth_rs_bdsrg,73.8,15.3,23.880000000000003,post_2021_digcomp_2_0
+DK,DNK,Denmark,EU & OECD,True,False,2022,,,,,,,1.55,WorldBank_WDI,,,74.0,21.2,,post_2021_digcomp_2_0
+DK,DNK,Denmark,EU & OECD,True,False,2023,55.39,75.72,,,,,1.5,WorldBank_WDI,,,75.35,24.2,20.33,post_2021_digcomp_2_0
+DK,DNK,Denmark,EU & OECD,True,False,2024,,,,,,,1.47,WorldBank_WDI,,,76.5,25.6,,post_2021_digcomp_2_0
+EE,EST,Estonia,EU & OECD,True,False,2010,,,498.73066666666665,Eurostat:hlth_rs_prsns,227.824,Eurostat:hlth_rs_prsrg,1.72,WorldBank_WDI,527.39,Eurostat:hlth_rs_bdsrg,59.05,4.7,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2011,,,514.112,Eurostat:hlth_rs_prsns,231.336,Eurostat:hlth_rs_prsrg,1.61,WorldBank_WDI,535.92,Eurostat:hlth_rs_bdsrg,61.3,4.7,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2012,,,518.3893333333333,Eurostat:hlth_rs_prsns,231.10399999999998,Eurostat:hlth_rs_prsrg,1.56,WorldBank_WDI,552.58,Eurostat:hlth_rs_bdsrg,62.8,5.6,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2013,,,507.73400000000004,Eurostat:hlth_rs_prsns,221.95800000000003,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,490.29,Eurostat:hlth_rs_bdsrg,64.6,5.3,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2014,,,521.024,Eurostat:hlth_rs_prsns,225.43200000000002,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,489.53,Eurostat:hlth_rs_bdsrg,65.85,4.8,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2015,,,557.4164285714286,Eurostat:hlth_rs_prsns,234.77200000000002,Eurostat:hlth_rs_prsrg,1.58,WorldBank_WDI,482.13,Eurostat:hlth_rs_bdsrg,66.19999999999999,4.5,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2016,,,567.985,Eurostat:hlth_rs_prsns,345.65,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,468.62,Eurostat:hlth_rs_bdsrg,67.95,9.3,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2017,,,579.1935714285714,Eurostat:hlth_rs_prsns,346.82,Eurostat:hlth_rs_prsrg,1.59,WorldBank_WDI,460.61,Eurostat:hlth_rs_bdsrg,70.0,8.6,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2018,,,589.5342857142857,Eurostat:hlth_rs_prsns,348.34,Eurostat:hlth_rs_prsrg,1.67,WorldBank_WDI,453.49,Eurostat:hlth_rs_bdsrg,70.4,10.4,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2019,,,595.1049999999999,Eurostat:hlth_rs_prsns,346.9,Eurostat:hlth_rs_prsrg,1.66,WorldBank_WDI,453.01,Eurostat:hlth_rs_bdsrg,73.4,10.6,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2020,,,608.902142857143,Eurostat:hlth_rs_prsns,347.90000000000003,WorldBank_WDI,1.58,WorldBank_WDI,,,73.9,8.9,,pre_2021_legacy_break
+EE,EST,Estonia,EU & OECD,True,False,2021,27.69,68.26,744.5266666666666,Eurostat:hlth_rs_prsns,343.0,WorldBank_WDI,1.61,WorldBank_WDI,,,74.1,10.5,40.57000000000001,post_2021_digcomp_2_0
+EE,EST,Estonia,EU & OECD,True,False,2022,,,696.1999999999999,WorldBank_WDI,346.9,WorldBank_WDI,1.41,WorldBank_WDI,,,75.55000000000001,11.4,,post_2021_digcomp_2_0
+EE,EST,Estonia,EU & OECD,True,False,2023,34.45,73.47,665.8000000000001,WorldBank_WDI,,,1.31,WorldBank_WDI,,,78.3,15.0,39.019999999999996,post_2021_digcomp_2_0
+EE,EST,Estonia,EU & OECD,True,False,2024,,,,,,,1.18,WorldBank_WDI,,,78.30000000000001,16.4,,post_2021_digcomp_2_0
+EL,GRC,Greece,EU & OECD,True,False,2010,,,208.40555555555557,Eurostat:hlth_rs_prsns,244.484,Eurostat:hlth_rs_prsrg,1.48,WorldBank_WDI,448.04,Eurostat:hlth_rs_bdsrg,43.650000000000006,0.5,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2011,,,208.36333333333334,Eurostat:hlth_rs_prsns,246.098,Eurostat:hlth_rs_prsrg,1.4,WorldBank_WDI,447.48,Eurostat:hlth_rs_bdsrg,41.15,0.4,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2012,,,200.72333333333333,Eurostat:hlth_rs_prsns,244.27000000000004,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,444.54,Eurostat:hlth_rs_bdsrg,39.05,0.7,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2013,,,197.07666666666668,Eurostat:hlth_rs_prsns,245.35399999999998,Eurostat:hlth_rs_prsrg,1.29,WorldBank_WDI,424.16,Eurostat:hlth_rs_bdsrg,38.8,0.6,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2014,,,194.18222222222224,Eurostat:hlth_rs_prsns,245.81,Eurostat:hlth_rs_prsrg,1.3,WorldBank_WDI,423.78,Eurostat:hlth_rs_bdsrg,37.45,0.5,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2015,,,209.08625,Eurostat:hlth_rs_prsns,245.82,Eurostat:hlth_rs_prsrg,1.33,WorldBank_WDI,424.6,Eurostat:hlth_rs_bdsrg,37.95,0.5,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2016,,,212.27,Eurostat:hlth_rs_prsns,612.21,Eurostat:hlth_rs_prsrg,1.38,WorldBank_WDI,420.13,Eurostat:hlth_rs_bdsrg,40.45,0.9,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2017,,,215.97625,Eurostat:hlth_rs_prsns,606.62,Eurostat:hlth_rs_prsrg,1.35,WorldBank_WDI,420.91,Eurostat:hlth_rs_bdsrg,42.400000000000006,1.2,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2018,,,219.945,Eurostat:hlth_rs_prsns,610.4,Eurostat:hlth_rs_prsrg,1.35,WorldBank_WDI,419.77,Eurostat:hlth_rs_bdsrg,44.55,1.2,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2019,,,220.74875,Eurostat:hlth_rs_prsns,616.12,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,418.01,Eurostat:hlth_rs_bdsrg,46.349999999999994,0.8,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2020,,,392.7,WorldBank_WDI,618.46,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,,,45.85,0.8,,pre_2021_legacy_break
+EL,GRC,Greece,EU & OECD,True,False,2021,21.9,65.33,403.4,WorldBank_WDI,636.5999999999999,WorldBank_WDI,1.43,WorldBank_WDI,,,51.349999999999994,0.7,43.43,post_2021_digcomp_2_0
+EL,GRC,Greece,EU & OECD,True,False,2022,,,411.4,WorldBank_WDI,657.5999999999999,WorldBank_WDI,1.32,WorldBank_WDI,,,54.5,0.7,,post_2021_digcomp_2_0
+EL,GRC,Greece,EU & OECD,True,False,2023,24.22,64.63,,,,,1.26,WorldBank_WDI,,,56.1,0.9,40.41,post_2021_digcomp_2_0
+EL,GRC,Greece,EU & OECD,True,False,2024,,,,,,,1.24,WorldBank_WDI,,,59.5,1.3,,post_2021_digcomp_2_0
+ES,ESP,Spain,EU & OECD,True,False,2010,,,515.671875,Eurostat:hlth_rs_prsns,232.97199999999998,Eurostat:hlth_rs_prsrg,1.37,WorldBank_WDI,311.21,Eurostat:hlth_rs_bdsrg,47.1,5.1,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2011,,,527.41625,Eurostat:hlth_rs_prsns,237.36800000000002,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,304.63,Eurostat:hlth_rs_bdsrg,48.45,5.0,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2012,,,521.703125,Eurostat:hlth_rs_prsns,239.208,Eurostat:hlth_rs_prsrg,1.32,WorldBank_WDI,299.09,Eurostat:hlth_rs_bdsrg,48.7,5.2,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2013,,,511.55,Eurostat:hlth_rs_prsns,238.724,Eurostat:hlth_rs_prsrg,1.27,WorldBank_WDI,296.34,Eurostat:hlth_rs_bdsrg,48.650000000000006,5.3,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2014,,,508.96375,Eurostat:hlth_rs_prsns,241.02599999999998,Eurostat:hlth_rs_prsrg,1.32,WorldBank_WDI,296.63,Eurostat:hlth_rs_bdsrg,49.849999999999994,4.0,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2015,,,460.14071428571424,Eurostat:hlth_rs_prsns,247.002,Eurostat:hlth_rs_prsrg,1.33,WorldBank_WDI,297.92,Eurostat:hlth_rs_bdsrg,52.25,4.0,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2016,,,473.2692857142857,Eurostat:hlth_rs_prsns,382.35,Eurostat:hlth_rs_prsrg,1.33,WorldBank_WDI,296.59,Eurostat:hlth_rs_bdsrg,54.150000000000006,3.7,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2017,,,489.54285714285714,Eurostat:hlth_rs_prsns,387.68,Eurostat:hlth_rs_prsrg,1.31,WorldBank_WDI,297.43,Eurostat:hlth_rs_bdsrg,55.05,4.1,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2018,,,503.5414285714286,Eurostat:hlth_rs_prsns,402.08,Eurostat:hlth_rs_prsrg,1.26,WorldBank_WDI,297.15,Eurostat:hlth_rs_bdsrg,56.35,4.7,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2019,,,512.7485714285714,Eurostat:hlth_rs_prsns,440.36,Eurostat:hlth_rs_prsrg,1.23,WorldBank_WDI,294.6,Eurostat:hlth_rs_bdsrg,57.7,4.8,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2020,,,529.61,Eurostat:hlth_rs_prsns,457.96,Eurostat:hlth_rs_prsrg,1.18,WorldBank_WDI,295.64,Eurostat:hlth_rs_bdsrg,58.6,4.9,,pre_2021_legacy_break
+ES,ESP,Spain,EU & OECD,True,False,2021,40.57,72.99,650.1999999999999,WorldBank_WDI,445.7,WorldBank_WDI,1.18,WorldBank_WDI,,,60.1,6.9,32.419999999999995,post_2021_digcomp_2_0
+ES,ESP,Spain,EU & OECD,True,False,2022,,,640.6,WorldBank_WDI,429.4,WorldBank_WDI,1.16,WorldBank_WDI,,,61.550000000000004,7.9,,post_2021_digcomp_2_0
+ES,ESP,Spain,EU & OECD,True,False,2023,44.98,74.67,,,,,1.12,WorldBank_WDI,,,63.3,8.9,29.690000000000005,post_2021_digcomp_2_0
+ES,ESP,Spain,EU & OECD,True,False,2024,,,,,,,1.1,WorldBank_WDI,,,64.7,8.8,,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2010,,,605.6925861992945,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,269.6405,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.5834814814814815,Derived_EU27_Mean:WorldBank_WDI,536.5655555555555,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,46.42962962962962,5.278260869565218,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2011,,,617.7469858238469,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,273.784962962963,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.541851851851852,Derived_EU27_Mean:WorldBank_WDI,530.3811111111111,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,47.11296296296296,5.4750000000000005,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2012,,,623.5954203476564,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,276.62770370370373,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.544888888888889,Derived_EU27_Mean:WorldBank_WDI,535.4753846153847,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,48.19814814814816,5.388,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2013,,,628.7870236900075,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,280.7417901234568,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.5182962962962963,Derived_EU27_Mean:WorldBank_WDI,519.6425925925926,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,49.538888888888884,5.584615384615384,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2014,,,639.1509123474768,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,278.15844444444446,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.541925925925926,Derived_EU27_Mean:WorldBank_WDI,513.937037037037,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,50.979629629629635,5.904,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2015,,,664.2686822318627,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,284.78985185185184,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.5467777777777778,Derived_EU27_Mean:WorldBank_WDI,510.08,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,52.553703703703704,6.308333333333334,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2016,,,675.0162532739894,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,356.60201851851855,Derived_EU27_Mean_Mixed,1.5695185185185185,Derived_EU27_Mean:WorldBank_WDI,505.5503703703704,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,54.53148148148148,6.367999999999999,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2017,,,684.4488418089112,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,378.81148148148145,Derived_EU27_Mean_Mixed,1.5560370370370369,Derived_EU27_Mean:WorldBank_WDI,499.1118518518519,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,56.49444444444444,6.891666666666667,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2018,,,700.2823860254971,Derived_EU27_Mean_Mixed,387.82,Derived_EU27_Mean_Mixed,1.5432962962962962,Derived_EU27_Mean:WorldBank_WDI,484.73629629629625,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,58.51481481481482,6.916,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2019,,,713.8067485272741,Derived_EU27_Mean_Mixed,398.32192307692304,Derived_EU27_Mean_Mixed,1.5262962962962963,Derived_EU27_Mean:WorldBank_WDI,492.97076923076924,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,59.88148148148148,6.888461538461538,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2020,,,769.5902289588525,Derived_EU27_Mean_Mixed,398.78038461538466,Derived_EU27_Mean_Mixed,1.5092962962962961,Derived_EU27_Mean:WorldBank_WDI,500.3719047619047,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,60.6462962962963,5.744,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2021,34.23148148148148,65.38407407407408,787.3279344729344,Derived_EU27_Mean_Mixed,408.6334615384615,Derived_EU27_Mean_Mixed,1.5415555555555556,Derived_EU27_Mean:WorldBank_WDI,401.455,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,62.196296296296296,7.1160000000000005,31.152592592592594,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2022,,,811.7727272727273,Derived_EU27_Mean:WorldBank_WDI,411.004347826087,Derived_EU27_Mean:WorldBank_WDI,1.4554814814814816,Derived_EU27_Mean:WorldBank_WDI,,Missing,64.08333333333333,8.323076923076924,,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2023,35.985925925925926,66.8711111111111,926.9166666666666,Derived_EU27_Mean:WorldBank_WDI,447.3666666666666,Derived_EU27_Mean:WorldBank_WDI,1.3921851851851852,Derived_EU27_Mean:WorldBank_WDI,,Missing,65.60740740740741,8.74074074074074,30.885185185185183,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2024,,,,Missing,,Missing,1.3455555555555554,Derived_EU27_Mean:WorldBank_WDI,,Missing,66.91111111111111,9.833333333333334,,post_2021_digcomp_2_0
+FI,FIN,Finland,EU & OECD,True,False,2010,,,1504.7555555555555,Eurostat:hlth_rs_prsns,355.37399999999997,Eurostat:hlth_rs_prsrg,1.87,WorldBank_WDI,585.38,Eurostat:hlth_rs_bdsrg,57.4,13.0,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2011,,,1525.6455555555556,Eurostat:hlth_rs_prsns,362.506,Eurostat:hlth_rs_prsrg,1.83,WorldBank_WDI,552.14,Eurostat:hlth_rs_bdsrg,58.1,13.5,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2012,,,1547.93,Eurostat:hlth_rs_prsns,325.05,Eurostat:hlth_rs_prsrg,1.8,WorldBank_WDI,529.83,Eurostat:hlth_rs_bdsrg,59.45,14.1,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2013,,,1369.2068421052631,Eurostat:hlth_rs_prsns,330.98,Eurostat:hlth_rs_prsrg,1.75,WorldBank_WDI,487.21,Eurostat:hlth_rs_bdsrg,60.0,14.6,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2014,,,1372.2852631578946,Eurostat:hlth_rs_prsns,338.07,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,453.01,Eurostat:hlth_rs_bdsrg,60.8,15.3,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2015,,,1569.9061538461538,Eurostat:hlth_rs_prsns,341.11,Eurostat:hlth_rs_prsrg,1.65,WorldBank_WDI,435.33,Eurostat:hlth_rs_bdsrg,61.7,15.6,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2016,,,1585.533846153846,Eurostat:hlth_rs_prsns,341.67,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,397.34,Eurostat:hlth_rs_bdsrg,63.099999999999994,16.5,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2017,,,1615.5646153846153,Eurostat:hlth_rs_prsns,346.05,Eurostat:hlth_rs_prsrg,1.49,WorldBank_WDI,328.09,Eurostat:hlth_rs_bdsrg,64.35,17.7,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2018,,,1657.8023076923077,Eurostat:hlth_rs_prsns,348.02,Eurostat:hlth_rs_prsrg,1.41,WorldBank_WDI,320.66,Eurostat:hlth_rs_bdsrg,67.0,18.8,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2019,,,1465.9366666666665,Eurostat:hlth_rs_prsns,356.59999999999997,WorldBank_WDI,1.35,WorldBank_WDI,330.36,Eurostat:hlth_rs_bdsrg,68.25,19.3,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2020,,,1487.96,Eurostat:hlth_rs_prsns,361.0,WorldBank_WDI,1.37,WorldBank_WDI,282.81,Eurostat:hlth_rs_bdsrg,69.3,17.0,,pre_2021_legacy_break
+FI,FIN,Finland,EU & OECD,True,False,2021,60.31,88.48,1401.0,WorldBank_WDI,360.9,WorldBank_WDI,1.46,WorldBank_WDI,,,71.05,18.6,28.17,post_2021_digcomp_2_0
+FI,FIN,Finland,EU & OECD,True,False,2022,,,,,,,1.32,WorldBank_WDI,,,74.0,15.3,,post_2021_digcomp_2_0
+FI,FIN,Finland,EU & OECD,True,False,2023,62.24,92.06,,,,,1.26,WorldBank_WDI,,,74.5,15.7,29.82,post_2021_digcomp_2_0
+FI,FIN,Finland,EU & OECD,True,False,2024,,,,,,,1.25,WorldBank_WDI,,,74.7,18.8,,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2010,,,879.5655555555555,Eurostat:hlth_rs_prsns,298.716,Eurostat:hlth_rs_prsrg,2.03,WorldBank_WDI,642.88,Eurostat:hlth_rs_bdsrg,42.3,2.0,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2011,,,817.1949999999999,Eurostat:hlth_rs_prsns,304.51200000000006,Eurostat:hlth_rs_prsrg,2.01,WorldBank_WDI,635.99,Eurostat:hlth_rs_bdsrg,44.05,2.4,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2012,,,830.233,Eurostat:hlth_rs_prsns,313.488,Eurostat:hlth_rs_prsrg,2.01,WorldBank_WDI,633.94,Eurostat:hlth_rs_bdsrg,47.349999999999994,2.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2013,,,846.512,Eurostat:hlth_rs_prsns,319.696,Eurostat:hlth_rs_prsrg,1.99,WorldBank_WDI,627.18,Eurostat:hlth_rs_bdsrg,48.7,11.8,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2014,,,871.5440000000001,Eurostat:hlth_rs_prsns,325.836,Eurostat:hlth_rs_prsrg,2.0,WorldBank_WDI,619.68,Eurostat:hlth_rs_bdsrg,50.150000000000006,12.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2015,,,883.275,Eurostat:hlth_rs_prsns,333.02799999999996,Eurostat:hlth_rs_prsrg,1.96,WorldBank_WDI,613.46,Eurostat:hlth_rs_bdsrg,52.1,12.8,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2016,,,934.3499999999999,Eurostat:hlth_rs_prsns,391.39750000000004,Eurostat:hlth_rs_prsrg,1.92,WorldBank_WDI,605.85,Eurostat:hlth_rs_bdsrg,53.150000000000006,13.0,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2017,,,969.0922222222222,Eurostat:hlth_rs_prsns,334.6,Eurostat:hlth_rs_prsrg,1.89,WorldBank_WDI,597.54,Eurostat:hlth_rs_bdsrg,54.45,13.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2018,,,998.2555555555555,Eurostat:hlth_rs_prsns,333.77,Eurostat:hlth_rs_prsrg,1.87,WorldBank_WDI,589.66,Eurostat:hlth_rs_bdsrg,55.55,13.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2019,,,1016.0966666666666,Eurostat:hlth_rs_prsns,336.4,Eurostat:hlth_rs_prsrg,1.86,WorldBank_WDI,583.79,Eurostat:hlth_rs_bdsrg,56.5,14.3,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2020,,,1010.5255555555555,Eurostat:hlth_rs_prsns,337.06,Eurostat:hlth_rs_prsrg,1.82,WorldBank_WDI,574.74,Eurostat:hlth_rs_bdsrg,56.900000000000006,8.4,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2021,42.93,69.22,942.2,WorldBank_WDI,326.4,WorldBank_WDI,1.83,WorldBank_WDI,,,57.9,5.6,26.29,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2022,,,,,328.1,WorldBank_WDI,1.78,WorldBank_WDI,,,58.599999999999994,8.0,,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2023,41.76,66.34,,,,,1.66,WorldBank_WDI,,,60.15,9.3,24.580000000000005,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2024,,,,,,,1.61,WorldBank_WDI,,,62.05,9.7,,post_2021_digcomp_2_0
+HR,HRV,Croatia,EU Only,True,False,2010,,,319.398,Eurostat:hlth_rs_prsns,213.584,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,577.96,Eurostat:hlth_rs_bdsrg,40.05,,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2011,,,324.822,Eurostat:hlth_rs_prsns,218.14600000000002,Eurostat:hlth_rs_prsrg,1.41,WorldBank_WDI,595.08,Eurostat:hlth_rs_bdsrg,39.75,,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2012,,,333.38800000000003,Eurostat:hlth_rs_prsns,222.71600000000004,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,588.63,Eurostat:hlth_rs_bdsrg,39.7,0.3,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2013,,,342.884,Eurostat:hlth_rs_prsns,226.68400000000003,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,586.04,Eurostat:hlth_rs_bdsrg,39.849999999999994,0.2,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2014,,,345.161,Eurostat:hlth_rs_prsns,230.342,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,590.62,Eurostat:hlth_rs_bdsrg,38.75,,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2015,,,411.19818181818187,Eurostat:hlth_rs_prsns,233.17,Eurostat:hlth_rs_prsrg,1.41,WorldBank_WDI,556.3,Eurostat:hlth_rs_bdsrg,41.5,,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2016,,,440.87454545454545,Eurostat:hlth_rs_prsns,323.65,Eurostat:hlth_rs_prsrg,1.43,WorldBank_WDI,549.25,Eurostat:hlth_rs_bdsrg,39.75,0.3,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2017,,,451.58090909090913,Eurostat:hlth_rs_prsns,336.21,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,553.97,Eurostat:hlth_rs_bdsrg,41.45,,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2018,,,464.66,Eurostat:hlth_rs_prsns,344.06,Eurostat:hlth_rs_prsrg,1.47,WorldBank_WDI,561.25,Eurostat:hlth_rs_bdsrg,43.2,0.4,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2019,,,478.8109090909091,Eurostat:hlth_rs_prsns,351.89,Eurostat:hlth_rs_prsrg,1.47,WorldBank_WDI,566.48,Eurostat:hlth_rs_bdsrg,44.3,0.5,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2020,,,488.40090909090907,Eurostat:hlth_rs_prsns,351.29,Eurostat:hlth_rs_prsrg,1.48,WorldBank_WDI,564.86,Eurostat:hlth_rs_bdsrg,46.55,0.4,,pre_2021_legacy_break
+HR,HRV,Croatia,EU Only,True,False,2021,31.04,80.12,366.44,Eurostat:hlth_rs_prsns,373.4,WorldBank_WDI,1.62,WorldBank_WDI,,,50.150000000000006,1.5,49.080000000000005,post_2021_digcomp_2_0
+HR,HRV,Croatia,EU Only,True,False,2022,,,799.9,WorldBank_WDI,390.9,WorldBank_WDI,1.53,WorldBank_WDI,,,52.55,1.6,,post_2021_digcomp_2_0
+HR,HRV,Croatia,EU Only,True,False,2023,27.26,74.35,,,,,1.46,WorldBank_WDI,,,52.8,2.4,47.08999999999999,post_2021_digcomp_2_0
+HR,HRV,Croatia,EU Only,True,False,2024,,,,,,,1.46,WorldBank_WDI,,,54.8,2.8,,post_2021_digcomp_2_0
+HU,HUN,Hungary,EU & OECD,True,False,2010,,,415.9533333333333,Eurostat:hlth_rs_prsns,213.42600000000002,Eurostat:hlth_rs_prsrg,1.25,WorldBank_WDI,718.18,Eurostat:hlth_rs_bdsrg,35.05,0.3,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2011,,,425.12666666666667,Eurostat:hlth_rs_prsns,215.22200000000004,Eurostat:hlth_rs_prsrg,1.23,WorldBank_WDI,719.65,Eurostat:hlth_rs_bdsrg,37.05,0.5,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2012,,,430.2877777777778,Eurostat:hlth_rs_prsns,220.558,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,700.07,Eurostat:hlth_rs_bdsrg,37.8,0.6,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2013,,,537.4693333333333,Eurostat:hlth_rs_prsns,229.83800000000002,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,703.73,Eurostat:hlth_rs_bdsrg,39.55,0.6,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2014,,,548.972,Eurostat:hlth_rs_prsns,232.856,Eurostat:hlth_rs_prsrg,1.45,WorldBank_WDI,698.43,Eurostat:hlth_rs_bdsrg,43.2,1.1,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2015,,,581.01,Eurostat:hlth_rs_prsns,227.85,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,699.41,Eurostat:hlth_rs_bdsrg,46.7,3.1,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2016,,,586.0185714285715,Eurostat:hlth_rs_prsns,321.12,Eurostat:hlth_rs_prsrg,1.55,WorldBank_WDI,700.15,Eurostat:hlth_rs_bdsrg,50.95,3.1,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2017,,,599.0114285714286,Eurostat:hlth_rs_prsns,332.48,Eurostat:hlth_rs_prsrg,1.56,WorldBank_WDI,701.9,Eurostat:hlth_rs_bdsrg,52.650000000000006,2.8,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2018,,,611.2671428571429,Eurostat:hlth_rs_prsns,338.37,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,695.07,Eurostat:hlth_rs_bdsrg,55.3,2.6,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2019,,,619.7664285714285,Eurostat:hlth_rs_prsns,349.37,Eurostat:hlth_rs_prsrg,1.58,WorldBank_WDI,690.75,Eurostat:hlth_rs_bdsrg,57.55,2.5,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2020,,,623.9114285714286,Eurostat:hlth_rs_prsns,313.32,Eurostat:hlth_rs_prsrg,1.61,WorldBank_WDI,674.4,Eurostat:hlth_rs_bdsrg,60.6,1.9,,pre_2021_legacy_break
+HU,HUN,Hungary,EU & OECD,True,False,2021,26.71,57.49,645.23,Eurostat:hlth_rs_prsns,329.9,WorldBank_WDI,1.63,WorldBank_WDI,,,63.95,2.8,30.78,post_2021_digcomp_2_0
+HU,HUN,Hungary,EU & OECD,True,False,2022,,,566.5,WorldBank_WDI,345.6,WorldBank_WDI,1.57,WorldBank_WDI,,,66.65,4.6,,post_2021_digcomp_2_0
+HU,HUN,Hungary,EU & OECD,True,False,2023,36.01,67.92,,,,,1.55,WorldBank_WDI,,,70.4,6.4,31.910000000000004,post_2021_digcomp_2_0
+HU,HUN,Hungary,EU & OECD,True,False,2024,,,,,,,1.41,WorldBank_WDI,,,71.7,8.4,,post_2021_digcomp_2_0
+IE,IRL,Ireland,EU & OECD,True,False,2010,,,845.6775,Eurostat:hlth_rs_prsns,399.74399999999997,Eurostat:hlth_rs_prsrg,2.05,WorldBank_WDI,272.67,Eurostat:hlth_rs_bdsrg,52.6,3.4,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2011,,,846.1218181818182,Eurostat:hlth_rs_prsns,400.25,Eurostat:hlth_rs_prsrg,2.03,WorldBank_WDI,262.18,Eurostat:hlth_rs_bdsrg,52.8,3.3,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2012,,,817.69875,Eurostat:hlth_rs_prsns,397.992,Eurostat:hlth_rs_prsrg,1.98,WorldBank_WDI,254.2,Eurostat:hlth_rs_bdsrg,52.150000000000006,3.3,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2013,,,797.0125,Eurostat:hlth_rs_prsns,392.93600000000004,Eurostat:hlth_rs_prsrg,1.93,WorldBank_WDI,256.0,Eurostat:hlth_rs_bdsrg,54.3,3.6,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2014,,,777.33375,Eurostat:hlth_rs_prsns,384.636,Eurostat:hlth_rs_prsrg,1.89,WorldBank_WDI,257.4,Eurostat:hlth_rs_bdsrg,55.400000000000006,3.2,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2015,,,782.62625,Eurostat:hlth_rs_prsns,385.36800000000005,Eurostat:hlth_rs_prsrg,1.85,WorldBank_WDI,292.01,Eurostat:hlth_rs_bdsrg,57.75,2.9,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2016,,,809.4642857142857,Eurostat:hlth_rs_prsns,395.188,Eurostat:hlth_rs_prsrg,1.81,WorldBank_WDI,295.94,Eurostat:hlth_rs_bdsrg,58.7,3.0,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2017,,,951.467,Eurostat:hlth_rs_prsns,325.75,Eurostat:hlth_rs_prsrg,1.76,WorldBank_WDI,297.02,Eurostat:hlth_rs_bdsrg,60.099999999999994,5.2,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2018,,,878.35,Eurostat:hlth_rs_prsns,327.94,Eurostat:hlth_rs_prsrg,1.74,WorldBank_WDI,297.39,Eurostat:hlth_rs_bdsrg,61.7,8.3,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2019,,,1007.809,Eurostat:hlth_rs_prsns,331.68,Eurostat:hlth_rs_prsrg,1.69,WorldBank_WDI,288.04,Eurostat:hlth_rs_bdsrg,62.85,8.6,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2020,,,1089.8614285714286,Eurostat:hlth_rs_prsns,347.09,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,290.3,Eurostat:hlth_rs_bdsrg,62.05,6.9,,pre_2021_legacy_break
+IE,IRL,Ireland,EU & OECD,True,False,2021,55.14,79.76,1016.7792307692307,Eurostat:hlth_rs_prsns,404.56,Eurostat:hlth_rs_prsrg,1.72,WorldBank_WDI,,,64.7,7.7,24.620000000000005,post_2021_digcomp_2_0
+IE,IRL,Ireland,EU & OECD,True,False,2022,,,1409.0,WorldBank_WDI,336.2,WorldBank_WDI,1.51,WorldBank_WDI,,,68.05000000000001,7.6,,post_2021_digcomp_2_0
+IE,IRL,Ireland,EU & OECD,True,False,2023,47.05,85.24,1478.0,WorldBank_WDI,387.5,WorldBank_WDI,1.5,WorldBank_WDI,,,68.80000000000001,8.1,38.19,post_2021_digcomp_2_0
+IE,IRL,Ireland,EU & OECD,True,False,2024,,,,,,,1.47,WorldBank_WDI,,,69.15,10.0,,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2010,,,406.9988888888889,Eurostat:hlth_rs_prsns,318.83000000000004,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,364.35,Eurostat:hlth_rs_bdsrg,36.900000000000006,2.5,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2011,,,490.252,Eurostat:hlth_rs_prsns,326.4375,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,351.73,Eurostat:hlth_rs_bdsrg,38.3,2.4,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2012,,,513.6666666666666,Eurostat:hlth_rs_prsns,323.85249999999996,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,342.16,Eurostat:hlth_rs_bdsrg,41.0,3.0,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2013,,,581.0134782608695,Eurostat:hlth_rs_prsns,278.69,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,331.17,Eurostat:hlth_rs_bdsrg,43.5,2.9,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2014,,,598.1065217391305,Eurostat:hlth_rs_prsns,283.815,Eurostat:hlth_rs_prsrg,1.38,WorldBank_WDI,321.09,Eurostat:hlth_rs_bdsrg,47.25,4.5,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2015,,,591.8695454545455,Eurostat:hlth_rs_prsns,286.8675,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,319.55,Eurostat:hlth_rs_bdsrg,49.25,4.0,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2016,,,613.675909090909,Eurostat:hlth_rs_prsns,286.645,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,317.21,Eurostat:hlth_rs_bdsrg,51.45,5.1,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2017,,,627.615,Eurostat:hlth_rs_prsns,398.95,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,318.07,Eurostat:hlth_rs_bdsrg,53.5,4.8,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2018,,,632.8281818181817,Eurostat:hlth_rs_prsns,399.5,Eurostat:hlth_rs_prsrg,1.31,WorldBank_WDI,315.46,Eurostat:hlth_rs_bdsrg,55.25,5.0,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2019,,,643.8727272727273,Eurostat:hlth_rs_prsns,405.07,Eurostat:hlth_rs_prsrg,1.27,WorldBank_WDI,316.28,Eurostat:hlth_rs_bdsrg,55.75,4.8,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2020,,,644.4018181818182,Eurostat:hlth_rs_prsns,398.79,Eurostat:hlth_rs_prsrg,1.24,WorldBank_WDI,317.35,Eurostat:hlth_rs_bdsrg,54.849999999999994,3.9,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2021,28.56,53.96,480.71166666666664,Eurostat:hlth_rs_prsns,412.51,Eurostat:hlth_rs_prsrg,1.25,WorldBank_WDI,,,54.95,6.1,25.400000000000002,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2022,,,675.5,WorldBank_WDI,419.09999999999997,WorldBank_WDI,1.24,WorldBank_WDI,,,56.4,5.7,,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2023,30.09,53.78,,,,,1.21,WorldBank_WDI,,,58.7,7.3,23.69,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2024,,,,,,,1.18,WorldBank_WDI,,,60.15,6.8,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2010,,,1030.0,WorldBank_WDI,221.20000000000002,WorldBank_WDI,1.39,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2011,,,,,,,1.39,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2012,,,1073.0,WorldBank_WDI,228.29999999999998,WorldBank_WDI,1.41,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2013,,,,,,,1.43,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2014,,,1118.0,WorldBank_WDI,235.4,WorldBank_WDI,1.42,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2015,,,,,,,1.45,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2016,,,1157.0,WorldBank_WDI,242.3,WorldBank_WDI,1.44,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2017,,,,,,,1.43,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2018,,,1198.0,WorldBank_WDI,248.5,WorldBank_WDI,1.42,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2019,,,,,,,1.36,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2020,,,1235.0,WorldBank_WDI,259.2,WorldBank_WDI,1.33,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2021,,,,,,,1.3,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2022,,,1298.0,WorldBank_WDI,264.9,WorldBank_WDI,1.26,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2023,,,,,,,1.2,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2024,,,,,,,1.15,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+LT,LTU,Lithuania,EU & OECD,True,False,2010,,,492.0961111111111,Eurostat:hlth_rs_prsns,284.794,Eurostat:hlth_rs_prsrg,1.5,WorldBank_WDI,716.43,Eurostat:hlth_rs_bdsrg,52.4,,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2011,,,531.1633333333333,Eurostat:hlth_rs_prsns,293.748,Eurostat:hlth_rs_prsrg,1.55,WorldBank_WDI,743.4,Eurostat:hlth_rs_bdsrg,54.1,2.1,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2012,,,541.2412499999999,Eurostat:hlth_rs_prsns,300.966,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,744.57,Eurostat:hlth_rs_bdsrg,55.2,1.9,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2013,,,547.2975,Eurostat:hlth_rs_prsns,301.824,Eurostat:hlth_rs_prsrg,1.59,WorldBank_WDI,731.25,Eurostat:hlth_rs_bdsrg,56.75,2.3,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2014,,,553.6320833333333,Eurostat:hlth_rs_prsns,304.636,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,726.38,Eurostat:hlth_rs_bdsrg,59.6,2.4,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2015,,,590.1922727272727,Eurostat:hlth_rs_prsns,308.43600000000004,Eurostat:hlth_rs_prsrg,1.63,WorldBank_WDI,696.61,Eurostat:hlth_rs_bdsrg,63.3,3.1,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2016,,,591.8336363636364,Eurostat:hlth_rs_prsns,446.69,Eurostat:hlth_rs_prsrg,1.63,WorldBank_WDI,669.16,Eurostat:hlth_rs_bdsrg,67.3,3.2,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2017,,,590.8127272727272,Eurostat:hlth_rs_prsns,455.63,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,655.78,Eurostat:hlth_rs_bdsrg,68.69999999999999,3.5,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2018,,,592.320909090909,Eurostat:hlth_rs_prsns,459.78,Eurostat:hlth_rs_prsrg,1.53,WorldBank_WDI,643.4,Eurostat:hlth_rs_bdsrg,71.15,4.3,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2019,,,591.5768181818182,Eurostat:hlth_rs_prsns,456.96,Eurostat:hlth_rs_prsrg,1.43,WorldBank_WDI,634.65,Eurostat:hlth_rs_bdsrg,70.9,4.1,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2020,,,579.68,Eurostat:hlth_rs_prsns,448.41,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,601.34,Eurostat:hlth_rs_bdsrg,71.3,4.2,,pre_2021_legacy_break
+LT,LTU,Lithuania,EU & OECD,True,False,2021,21.86,60.06,635.0266666666666,Eurostat:hlth_rs_prsns,448.50000000000006,WorldBank_WDI,1.36,WorldBank_WDI,,,71.05,4.7,38.2,post_2021_digcomp_2_0
+LT,LTU,Lithuania,EU & OECD,True,False,2022,,,784.3,WorldBank_WDI,446.6,WorldBank_WDI,1.27,WorldBank_WDI,,,72.35,5.1,,post_2021_digcomp_2_0
+LT,LTU,Lithuania,EU & OECD,True,False,2023,24.82,64.89,,,,,1.18,WorldBank_WDI,,,72.19999999999999,7.1,40.07,post_2021_digcomp_2_0
+LT,LTU,Lithuania,EU & OECD,True,False,2024,,,,,,,1.11,WorldBank_WDI,,,72.35,5.5,,post_2021_digcomp_2_0
+LU,LUX,Luxembourg,EU & OECD,True,False,2010,,,972.9545833333333,Eurostat:hlth_rs_prsns,346.62,Eurostat:hlth_rs_prsrg,1.63,WorldBank_WDI,536.74,Eurostat:hlth_rs_bdsrg,40.1,6.1,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2011,,,990.4420833333334,Eurostat:hlth_rs_prsns,352.698,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,527.83,Eurostat:hlth_rs_bdsrg,39.849999999999994,6.0,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2012,,,1043.35875,Eurostat:hlth_rs_prsns,368.55,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,515.31,Eurostat:hlth_rs_bdsrg,41.45,5.9,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2013,,,1051.4358333333332,Eurostat:hlth_rs_prsns,371.24399999999997,Eurostat:hlth_rs_prsrg,1.55,WorldBank_WDI,517.15,Eurostat:hlth_rs_bdsrg,41.5,5.0,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2014,,,1069.01375,Eurostat:hlth_rs_prsns,373.38199999999995,Eurostat:hlth_rs_prsrg,1.5,WorldBank_WDI,505.29,Eurostat:hlth_rs_bdsrg,43.5,5.7,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2015,,,1071.76875,Eurostat:hlth_rs_prsns,374.33000000000004,Eurostat:hlth_rs_prsrg,1.47,WorldBank_WDI,493.33,Eurostat:hlth_rs_bdsrg,39.349999999999994,7.1,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2016,,,1103.655909090909,Eurostat:hlth_rs_prsns,191.35999999999999,Eurostat:hlth_rs_prsrg,1.41,WorldBank_WDI,480.58,Eurostat:hlth_rs_bdsrg,40.6,7.3,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2017,,,1115.0731818181819,Eurostat:hlth_rs_prsns,298.49,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,466.18,Eurostat:hlth_rs_bdsrg,40.45,6.5,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2018,,,1214.0,WorldBank_WDI,,,1.38,WorldBank_WDI,450.7,Eurostat:hlth_rs_bdsrg,41.25,8.2,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2019,,,1254.0,WorldBank_WDI,,,1.34,WorldBank_WDI,426.45,Eurostat:hlth_rs_bdsrg,44.05,7.8,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2020,,,1277.0,WorldBank_WDI,,,1.36,WorldBank_WDI,,,44.95,6.5,,pre_2021_legacy_break
+LU,LUX,Luxembourg,EU & OECD,True,False,2021,50.77,68.51,1333.0,WorldBank_WDI,,,1.38,WorldBank_WDI,,,47.7,,17.740000000000002,post_2021_digcomp_2_0
+LU,LUX,Luxembourg,EU & OECD,True,False,2022,,,1371.0,WorldBank_WDI,,,1.31,WorldBank_WDI,,,47.650000000000006,8.3,,post_2021_digcomp_2_0
+LU,LUX,Luxembourg,EU & OECD,True,False,2023,46.42,66.55,1372.0,WorldBank_WDI,,,1.25,WorldBank_WDI,,,47.3,6.1,20.129999999999995,post_2021_digcomp_2_0
+LU,LUX,Luxembourg,EU & OECD,True,False,2024,,,,,,,1.25,WorldBank_WDI,,,50.2,7.9,,post_2021_digcomp_2_0
+LV,LVA,Latvia,EU & OECD,True,False,2010,,,307.0975,Eurostat:hlth_rs_prsns,197.936,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,568.28,Eurostat:hlth_rs_bdsrg,52.1,1.6,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2011,,,306.20916666666665,Eurostat:hlth_rs_prsns,197.502,Eurostat:hlth_rs_prsrg,1.33,WorldBank_WDI,588.0,Eurostat:hlth_rs_bdsrg,54.849999999999994,2.3,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2012,,,302.21583333333336,Eurostat:hlth_rs_prsns,197.274,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,588.5,Eurostat:hlth_rs_bdsrg,57.150000000000006,4.2,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2013,,,305.545,Eurostat:hlth_rs_prsns,201.922,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,579.98,Eurostat:hlth_rs_bdsrg,57.85,3.4,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2014,,,304.31,Eurostat:hlth_rs_prsns,200.514,Eurostat:hlth_rs_prsrg,1.65,WorldBank_WDI,565.71,Eurostat:hlth_rs_bdsrg,59.349999999999994,2.2,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2015,,,336.43600000000004,Eurostat:hlth_rs_prsns,198.80400000000003,Eurostat:hlth_rs_prsrg,1.7,WorldBank_WDI,569.45,Eurostat:hlth_rs_bdsrg,62.400000000000006,2.6,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2016,,,334.07599999999996,Eurostat:hlth_rs_prsns,321.25,Eurostat:hlth_rs_prsrg,1.74,WorldBank_WDI,571.97,Eurostat:hlth_rs_bdsrg,64.30000000000001,4.0,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2017,,,331.435,Eurostat:hlth_rs_prsns,320.5,Eurostat:hlth_rs_prsrg,1.69,WorldBank_WDI,556.67,Eurostat:hlth_rs_bdsrg,65.0,3.5,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2018,,,350.07,Eurostat:hlth_rs_prsns,330.38,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,549.35,Eurostat:hlth_rs_bdsrg,68.0,3.0,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2019,,,353.2938461538461,Eurostat:hlth_rs_prsns,326.73,Eurostat:hlth_rs_prsrg,1.61,WorldBank_WDI,542.32,Eurostat:hlth_rs_bdsrg,69.69999999999999,3.4,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2020,,,347.21384615384613,Eurostat:hlth_rs_prsns,333.8,WorldBank_WDI,1.55,WorldBank_WDI,,,71.45,2.7,,pre_2021_legacy_break
+LV,LVA,Latvia,EU & OECD,True,False,2021,24.95,61.51,439.29999999999995,WorldBank_WDI,335.59999999999997,WorldBank_WDI,1.57,WorldBank_WDI,,,70.0,4.5,36.56,post_2021_digcomp_2_0
+LV,LVA,Latvia,EU & OECD,True,False,2022,,,437.4,WorldBank_WDI,339.8,WorldBank_WDI,1.47,WorldBank_WDI,,,71.6,5.6,,post_2021_digcomp_2_0
+LV,LVA,Latvia,EU & OECD,True,False,2023,22.52,55.88,,,,,1.36,WorldBank_WDI,,,73.2,6.2,33.36,post_2021_digcomp_2_0
+LV,LVA,Latvia,EU & OECD,True,False,2024,,,,,,,1.24,WorldBank_WDI,,,74.35,7.1,,post_2021_digcomp_2_0
+MT,MLT,Malta,EU Only,True,False,2010,,,450.335,Eurostat:hlth_rs_prsns,237.67999999999998,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,452.1,Eurostat:hlth_rs_bdsrg,32.599999999999994,3.0,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2011,,,466.00666666666666,Eurostat:hlth_rs_prsns,246.52399999999997,Eurostat:hlth_rs_prsrg,1.45,WorldBank_WDI,438.18,Eurostat:hlth_rs_bdsrg,33.7,3.0,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2012,,,465.08666666666664,Eurostat:hlth_rs_prsns,255.08,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,470.68,Eurostat:hlth_rs_bdsrg,35.45,2.8,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2013,,,631.5577777777777,Eurostat:hlth_rs_prsns,265.796,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,477.5,Eurostat:hlth_rs_bdsrg,38.1,3.6,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2014,,,687.7755555555555,Eurostat:hlth_rs_prsns,288.524,Eurostat:hlth_rs_prsrg,1.38,WorldBank_WDI,458.86,Eurostat:hlth_rs_bdsrg,40.8,3.4,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2015,,,677.0988888888888,Eurostat:hlth_rs_prsns,290.57399999999996,Eurostat:hlth_rs_prsrg,1.37,WorldBank_WDI,458.6,Eurostat:hlth_rs_bdsrg,43.45,3.3,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2016,,,631.3022222222222,Eurostat:hlth_rs_prsns,304.774,Eurostat:hlth_rs_prsrg,1.37,WorldBank_WDI,467.11,Eurostat:hlth_rs_bdsrg,46.65,3.6,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2017,,,622.51,Eurostat:hlth_rs_prsns,396.37,Eurostat:hlth_rs_prsrg,1.26,WorldBank_WDI,448.51,Eurostat:hlth_rs_bdsrg,47.8,4.8,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2018,,,622.8355555555556,Eurostat:hlth_rs_prsns,397.21,Eurostat:hlth_rs_prsrg,1.23,WorldBank_WDI,430.84,Eurostat:hlth_rs_bdsrg,50.650000000000006,4.2,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2019,,,615.2455555555556,Eurostat:hlth_rs_prsns,402.59999999999997,WorldBank_WDI,1.14,WorldBank_WDI,,,50.45,5.4,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2020,,,657.8933333333333,Eurostat:hlth_rs_prsns,416.4,WorldBank_WDI,1.14,WorldBank_WDI,,,52.5,5.5,,pre_2021_legacy_break
+MT,MLT,Malta,EU Only,True,False,2021,25.62,72.45,838.7,WorldBank_WDI,429.4,WorldBank_WDI,1.13,WorldBank_WDI,,,49.8,4.7,46.83,post_2021_digcomp_2_0
+MT,MLT,Malta,EU Only,True,False,2022,,,834.0,WorldBank_WDI,451.3,WorldBank_WDI,1.08,WorldBank_WDI,,,50.849999999999994,4.5,,post_2021_digcomp_2_0
+MT,MLT,Malta,EU Only,True,False,2023,30.3,71.54,824.4,WorldBank_WDI,,,1.06,WorldBank_WDI,,,55.4,7.2,41.24000000000001,post_2021_digcomp_2_0
+MT,MLT,Malta,EU Only,True,False,2024,,,,,,,1.01,WorldBank_WDI,,,57.75,7.4,,post_2021_digcomp_2_0
+NL,NLD,Netherlands,EU & OECD,True,False,2010,,,1018.1677777777778,Eurostat:hlth_rs_prsns,349.696,Eurostat:hlth_rs_prsrg,1.79,WorldBank_WDI,420.05,Eurostat:hlth_rs_bdsrg,54.2,8.3,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2011,,,1034.461111111111,Eurostat:hlth_rs_prsns,357.668,Eurostat:hlth_rs_prsrg,1.76,WorldBank_WDI,404.65,Eurostat:hlth_rs_bdsrg,56.7,8.5,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2012,,,1013.7477777777777,Eurostat:hlth_rs_prsns,364.572,Eurostat:hlth_rs_prsrg,1.72,WorldBank_WDI,384.0,Eurostat:hlth_rs_bdsrg,59.349999999999994,8.8,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2013,,,985.5322222222223,Eurostat:hlth_rs_prsns,365.706,Eurostat:hlth_rs_prsrg,1.68,WorldBank_WDI,375.38,Eurostat:hlth_rs_bdsrg,61.5,10.1,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2014,,,1074.6377777777777,Eurostat:hlth_rs_prsns,145.5925,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,360.65,Eurostat:hlth_rs_bdsrg,62.5,11.3,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2015,,,980.47875,Eurostat:hlth_rs_prsns,147.715,Eurostat:hlth_rs_prsrg,1.66,WorldBank_WDI,348.98,Eurostat:hlth_rs_bdsrg,64.55,11.8,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2016,,,989.25,Eurostat:hlth_rs_prsns,353.68,Eurostat:hlth_rs_prsrg,1.66,WorldBank_WDI,341.1,Eurostat:hlth_rs_bdsrg,66.1,12.1,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2017,,,989.85875,Eurostat:hlth_rs_prsns,360.33,Eurostat:hlth_rs_prsrg,1.62,WorldBank_WDI,327.68,Eurostat:hlth_rs_bdsrg,67.7,11.8,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2018,,,1064.9475,Eurostat:hlth_rs_prsns,367.22,Eurostat:hlth_rs_prsrg,1.59,WorldBank_WDI,318.43,Eurostat:hlth_rs_bdsrg,69.4,11.7,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2019,,,1035.155,Eurostat:hlth_rs_prsns,375.45,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,302.1,Eurostat:hlth_rs_bdsrg,71.0,12.4,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2020,,,1054.67375,Eurostat:hlth_rs_prsns,384.14,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,291.69,Eurostat:hlth_rs_bdsrg,72.1,11.6,,pre_2021_legacy_break
+NL,NLD,Netherlands,EU & OECD,True,False,2021,68.37,83.9,1153.0,WorldBank_WDI,387.5,WorldBank_WDI,1.62,WorldBank_WDI,,,72.6,18.1,15.530000000000001,post_2021_digcomp_2_0
+NL,NLD,Netherlands,EU & OECD,True,False,2022,,,1167.0,WorldBank_WDI,387.59999999999997,WorldBank_WDI,1.49,WorldBank_WDI,,,74.19999999999999,18.5,,post_2021_digcomp_2_0
+NL,NLD,Netherlands,EU & OECD,True,False,2023,72.23,86.98,,,,,1.43,WorldBank_WDI,,,75.85,18.6,14.75,post_2021_digcomp_2_0
+NL,NLD,Netherlands,EU & OECD,True,False,2024,,,,,,,1.43,WorldBank_WDI,,,76.15,19.3,,post_2021_digcomp_2_0
+NO,NOR,Norway,OECD Only,False,False,2010,,,1648.5979166666666,Eurostat:hlth_rs_prsns,490.4,Eurostat:hlth_rs_prsrg,1.95,WorldBank_WDI,430.41,Eurostat:hlth_rs_bdsrg,69.65,10.1,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2011,,,1658.6470833333333,Eurostat:hlth_rs_prsns,498.296,Eurostat:hlth_rs_prsrg,1.88,WorldBank_WDI,419.5,Eurostat:hlth_rs_bdsrg,71.25,10.2,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2012,,,1667.9775,Eurostat:hlth_rs_prsns,501.95200000000006,Eurostat:hlth_rs_prsrg,1.85,WorldBank_WDI,397.26,Eurostat:hlth_rs_bdsrg,71.85,11.0,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2013,,,1680.837083333333,Eurostat:hlth_rs_prsns,507.36799999999994,Eurostat:hlth_rs_prsrg,1.78,WorldBank_WDI,385.86,Eurostat:hlth_rs_bdsrg,72.5,11.8,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2014,,,1695.0979166666666,Eurostat:hlth_rs_prsns,515.452,Eurostat:hlth_rs_prsrg,1.75,WorldBank_WDI,384.47,Eurostat:hlth_rs_bdsrg,73.3,11.4,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2015,,,1705.6177272727275,Eurostat:hlth_rs_prsns,526.674,Eurostat:hlth_rs_prsrg,1.72,WorldBank_WDI,376.19,Eurostat:hlth_rs_bdsrg,73.9,12.3,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2016,,,1719.5436363636363,Eurostat:hlth_rs_prsns,458.23,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,368.27,Eurostat:hlth_rs_bdsrg,74.3,11.9,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2017,,,1738.7181818181818,Eurostat:hlth_rs_prsns,473.49,Eurostat:hlth_rs_prsrg,1.62,WorldBank_WDI,359.98,Eurostat:hlth_rs_bdsrg,73.5,11.6,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2018,,,1739.5272727272727,Eurostat:hlth_rs_prsns,485.78,Eurostat:hlth_rs_prsrg,1.56,WorldBank_WDI,352.74,Eurostat:hlth_rs_bdsrg,73.15,11.4,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2019,,,1768.685909090909,Eurostat:hlth_rs_prsns,496.87,Eurostat:hlth_rs_prsrg,1.53,WorldBank_WDI,346.96,Eurostat:hlth_rs_bdsrg,74.0,11.0,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2020,,,1785.0104545454546,Eurostat:hlth_rs_prsns,509.75,Eurostat:hlth_rs_prsrg,1.48,WorldBank_WDI,340.58,Eurostat:hlth_rs_bdsrg,74.25,9.1,,pre_2021_legacy_break
+NO,NOR,Norway,OECD Only,False,False,2021,63.34,85.08,1822.269090909091,Eurostat:hlth_rs_prsns,517.96,Eurostat:hlth_rs_prsrg,1.55,WorldBank_WDI,,,75.25,11.1,21.739999999999995,post_2021_digcomp_2_0
+NO,NOR,Norway,OECD Only,False,False,2022,,,1609.0,WorldBank_WDI,490.8,WorldBank_WDI,1.41,WorldBank_WDI,,,75.0,12.7,,post_2021_digcomp_2_0
+NO,NOR,Norway,OECD Only,False,False,2023,68.43,86.65,1651.0000000000002,WorldBank_WDI,497.49999999999994,WorldBank_WDI,1.4,WorldBank_WDI,,,74.3,13.9,18.22,post_2021_digcomp_2_0
+NO,NOR,Norway,OECD Only,False,False,2024,,,,,,,1.45,WorldBank_WDI,,,74.19999999999999,13.4,,post_2021_digcomp_2_0
+PL,POL,Poland,EU & OECD,True,False,2010,,,434.94888888888886,Eurostat:hlth_rs_prsns,192.31400000000002,Eurostat:hlth_rs_prsrg,1.41,WorldBank_WDI,660.98,Eurostat:hlth_rs_bdsrg,32.8,1.0,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2011,,,435.20666666666665,Eurostat:hlth_rs_prsns,193.932,Eurostat:hlth_rs_prsrg,1.33,WorldBank_WDI,662.79,Eurostat:hlth_rs_bdsrg,35.65,0.8,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2012,,,545.9433333333333,Eurostat:hlth_rs_prsns,201.262,Eurostat:hlth_rs_prsrg,1.33,WorldBank_WDI,662.98,Eurostat:hlth_rs_bdsrg,37.650000000000006,0.8,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2013,,,433.94166666666666,Eurostat:hlth_rs_prsns,195.35000000000002,Eurostat:hlth_rs_prsrg,1.29,WorldBank_WDI,660.84,Eurostat:hlth_rs_bdsrg,40.0,0.8,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2014,,,434.0383333333333,Eurostat:hlth_rs_prsns,197.142,Eurostat:hlth_rs_prsrg,1.32,WorldBank_WDI,662.7,Eurostat:hlth_rs_bdsrg,42.05,1.0,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2015,,,434.0222222222222,Eurostat:hlth_rs_prsns,196.992,Eurostat:hlth_rs_prsrg,1.32,WorldBank_WDI,663.47,Eurostat:hlth_rs_bdsrg,43.8,0.8,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2016,,,421.977,Eurostat:hlth_rs_prsns,241.58,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,664.04,Eurostat:hlth_rs_bdsrg,45.55,1.0,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2017,,,421.7115,Eurostat:hlth_rs_prsns,237.75,Eurostat:hlth_rs_prsrg,1.48,WorldBank_WDI,662.38,Eurostat:hlth_rs_bdsrg,47.8,1.2,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2018,,,564.4,WorldBank_WDI,234.10000000000002,WorldBank_WDI,1.46,WorldBank_WDI,653.69,Eurostat:hlth_rs_bdsrg,48.400000000000006,1.9,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2019,,,632.5999999999999,WorldBank_WDI,327.9,WorldBank_WDI,1.44,WorldBank_WDI,617.45,Eurostat:hlth_rs_bdsrg,48.8,1.7,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2020,,,625.0,WorldBank_WDI,330.3,WorldBank_WDI,1.39,WorldBank_WDI,618.09,Eurostat:hlth_rs_bdsrg,51.1,1.4,,pre_2021_legacy_break
+PL,POL,Poland,EU & OECD,True,False,2021,16.78,53.34,638.6,WorldBank_WDI,341.5,WorldBank_WDI,1.33,WorldBank_WDI,,,55.400000000000006,2.0,36.56,post_2021_digcomp_2_0
+PL,POL,Poland,EU & OECD,True,False,2022,,,632.5,WorldBank_WDI,342.4,WorldBank_WDI,1.29,WorldBank_WDI,,,57.05,3.3,,post_2021_digcomp_2_0
+PL,POL,Poland,EU & OECD,True,False,2023,18.44,56.72,,,403.09999999999997,WorldBank_WDI,1.2,WorldBank_WDI,,,58.650000000000006,3.8,38.28,post_2021_digcomp_2_0
+PL,POL,Poland,EU & OECD,True,False,2024,,,,,,,1.14,WorldBank_WDI,,,59.65,4.9,,post_2021_digcomp_2_0
+PT,PRT,Portugal,EU & OECD,True,False,2010,,,366.88625,Eurostat:hlth_rs_prsns,227.598,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,337.14,Eurostat:hlth_rs_bdsrg,45.4,1.2,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2011,,,403.39833333333337,Eurostat:hlth_rs_prsns,234.81799999999998,Eurostat:hlth_rs_prsrg,1.35,WorldBank_WDI,337.21,Eurostat:hlth_rs_bdsrg,44.4,4.6,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2012,,,371.9675,Eurostat:hlth_rs_prsns,240.012,Eurostat:hlth_rs_prsrg,1.28,WorldBank_WDI,340.61,Eurostat:hlth_rs_bdsrg,43.35,4.1,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2013,,,380.53499999999997,Eurostat:hlth_rs_prsns,245.96599999999998,Eurostat:hlth_rs_prsrg,1.21,WorldBank_WDI,339.27,Eurostat:hlth_rs_bdsrg,44.95,3.9,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2014,,,383.39500000000004,Eurostat:hlth_rs_prsns,252.17000000000002,Eurostat:hlth_rs_prsrg,1.24,WorldBank_WDI,331.91,Eurostat:hlth_rs_bdsrg,47.0,3.9,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2015,,,410.1685714285714,Eurostat:hlth_rs_prsns,260.72799999999995,Eurostat:hlth_rs_prsrg,1.31,WorldBank_WDI,336.84,Eurostat:hlth_rs_bdsrg,49.8,4.1,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2016,,,421.7357142857143,Eurostat:hlth_rs_prsns,412.60999999999996,Eurostat:hlth_rs_prsrg,1.37,WorldBank_WDI,339.33,Eurostat:hlth_rs_bdsrg,51.95,4.3,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2017,,,434.80285714285714,Eurostat:hlth_rs_prsns,497.47,Eurostat:hlth_rs_prsrg,1.38,WorldBank_WDI,339.34,Eurostat:hlth_rs_bdsrg,56.05,4.2,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2018,,,448.88714285714286,Eurostat:hlth_rs_prsns,515.04,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,344.32,Eurostat:hlth_rs_bdsrg,59.150000000000006,5.0,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2019,,,463.35,Eurostat:hlth_rs_prsns,532.2,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,350.88,Eurostat:hlth_rs_bdsrg,60.150000000000006,5.3,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2020,,,480.2214285714286,Eurostat:hlth_rs_prsns,562.24,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,352.88,Eurostat:hlth_rs_bdsrg,60.25,4.7,,pre_2021_legacy_break
+PT,PRT,Portugal,EU & OECD,True,False,2021,26.33,66.43,771.4000000000001,WorldBank_WDI,571.1,WorldBank_WDI,1.35,WorldBank_WDI,,,63.85,6.4,40.10000000000001,post_2021_digcomp_2_0
+PT,PRT,Portugal,EU & OECD,True,False,2022,,,785.2,WorldBank_WDI,585.1,WorldBank_WDI,1.43,WorldBank_WDI,,,66.75,6.6,,post_2021_digcomp_2_0
+PT,PRT,Portugal,EU & OECD,True,False,2023,28.18,67.83,800.9000000000001,WorldBank_WDI,,,1.45,WorldBank_WDI,,,68.30000000000001,7.0,39.65,post_2021_digcomp_2_0
+PT,PRT,Portugal,EU & OECD,True,False,2024,,,,,,,1.41,WorldBank_WDI,,,69.5,9.3,,post_2021_digcomp_2_0
+RO,ROU,Romania,EU Only,True,False,2010,,,366.1485714285714,Eurostat:hlth_rs_prsns,184.60999999999999,Eurostat:hlth_rs_prsrg,1.59,WorldBank_WDI,665.47,Eurostat:hlth_rs_bdsrg,30.15,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2011,,,368.29523809523806,Eurostat:hlth_rs_prsns,192.11399999999998,Eurostat:hlth_rs_prsrg,1.47,WorldBank_WDI,650.05,Eurostat:hlth_rs_bdsrg,30.25,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2012,,,375.58761904761906,Eurostat:hlth_rs_prsns,201.81799999999998,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,659.6,Eurostat:hlth_rs_bdsrg,31.75,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2013,,,367.98875,Eurostat:hlth_rs_prsns,207.92200000000003,Eurostat:hlth_rs_prsrg,1.46,WorldBank_WDI,667.31,Eurostat:hlth_rs_bdsrg,32.45,0.5,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2014,,,377.80750000000006,Eurostat:hlth_rs_prsns,213.75,Eurostat:hlth_rs_prsrg,1.56,WorldBank_WDI,671.15,Eurostat:hlth_rs_bdsrg,33.9,0.3,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2015,,,400.0213636363636,Eurostat:hlth_rs_prsns,220.92399999999998,Eurostat:hlth_rs_prsrg,1.62,WorldBank_WDI,679.12,Eurostat:hlth_rs_bdsrg,33.650000000000006,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2016,,,428.3918181818182,Eurostat:hlth_rs_prsns,284.1,Eurostat:hlth_rs_prsrg,1.69,WorldBank_WDI,684.0,Eurostat:hlth_rs_bdsrg,36.099999999999994,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2017,,,444.53999999999996,Eurostat:hlth_rs_prsns,292.66,Eurostat:hlth_rs_prsrg,1.78,WorldBank_WDI,689.16,Eurostat:hlth_rs_bdsrg,37.75,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2018,,,456.4986363636363,Eurostat:hlth_rs_prsns,304.68,Eurostat:hlth_rs_prsrg,1.76,WorldBank_WDI,696.78,Eurostat:hlth_rs_bdsrg,39.3,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2019,,,497.6726315789473,Eurostat:hlth_rs_prsns,318.67,Eurostat:hlth_rs_prsrg,1.77,WorldBank_WDI,705.75,Eurostat:hlth_rs_bdsrg,41.099999999999994,0.3,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2020,,,512.5984210526316,Eurostat:hlth_rs_prsns,331.77,Eurostat:hlth_rs_prsrg,1.8,WorldBank_WDI,709.77,Eurostat:hlth_rs_bdsrg,42.45,,,pre_2021_legacy_break
+RO,ROU,Romania,EU Only,True,False,2021,8.93,33.67,810.6999999999999,WorldBank_WDI,348.6,WorldBank_WDI,1.81,WorldBank_WDI,,,44.7,2.3,24.740000000000002,post_2021_digcomp_2_0
+RO,ROU,Romania,EU Only,True,False,2022,,,825.3,WorldBank_WDI,362.5,WorldBank_WDI,1.71,WorldBank_WDI,,,47.55,2.7,,post_2021_digcomp_2_0
+RO,ROU,Romania,EU Only,True,False,2023,10.56,33.54,,,,,1.54,WorldBank_WDI,,,52.05,3.6,22.979999999999997,post_2021_digcomp_2_0
+RO,ROU,Romania,EU Only,True,False,2024,,,,,,,1.39,WorldBank_WDI,,,54.05,5.3,,post_2021_digcomp_2_0
+SE,SWE,Sweden,EU & OECD,True,False,2010,,,1147.2933333333335,Eurostat:hlth_rs_prsns,369.58399999999995,Eurostat:hlth_rs_prsrg,1.98,WorldBank_WDI,272.61,Eurostat:hlth_rs_bdsrg,71.75,16.7,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2011,,,1156.5193333333334,Eurostat:hlth_rs_prsns,372.034,Eurostat:hlth_rs_prsrg,1.9,WorldBank_WDI,270.04,Eurostat:hlth_rs_bdsrg,73.2,17.4,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2012,,,1165.1693333333335,Eurostat:hlth_rs_prsns,374.706,Eurostat:hlth_rs_prsrg,1.91,WorldBank_WDI,265.67,Eurostat:hlth_rs_bdsrg,74.1,18.6,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2013,,,1171.908,Eurostat:hlth_rs_prsns,376.434,Eurostat:hlth_rs_prsrg,1.89,WorldBank_WDI,259.3,Eurostat:hlth_rs_bdsrg,74.8,19.9,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2014,,,1176.3193333333334,Eurostat:hlth_rs_prsns,377.68,Eurostat:hlth_rs_prsrg,1.88,WorldBank_WDI,253.79,Eurostat:hlth_rs_bdsrg,75.44999999999999,20.4,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2015,,,1181.1773333333333,Eurostat:hlth_rs_prsns,417.58,Eurostat:hlth_rs_prsrg,1.85,WorldBank_WDI,243.94,Eurostat:hlth_rs_bdsrg,75.85,20.8,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2016,,,1183.6326666666666,Eurostat:hlth_rs_prsns,423.43,Eurostat:hlth_rs_prsrg,1.85,WorldBank_WDI,233.89,Eurostat:hlth_rs_bdsrg,76.69999999999999,20.9,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2017,,,1184.3146666666667,Eurostat:hlth_rs_prsns,426.99,Eurostat:hlth_rs_prsrg,1.78,WorldBank_WDI,221.19,Eurostat:hlth_rs_bdsrg,77.75,21.8,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2018,,,1187.2226666666668,Eurostat:hlth_rs_prsns,432.1,Eurostat:hlth_rs_prsrg,1.76,WorldBank_WDI,213.33,Eurostat:hlth_rs_bdsrg,79.1,22.4,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2019,,,1189.4766666666667,Eurostat:hlth_rs_prsns,428.51,Eurostat:hlth_rs_prsrg,1.71,WorldBank_WDI,207.03,Eurostat:hlth_rs_bdsrg,78.9,24.9,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2020,,,1704.238,Eurostat:hlth_rs_prsns,432.2,WorldBank_WDI,1.67,WorldBank_WDI,205.44,Eurostat:hlth_rs_bdsrg,79.15,19.1,,pre_2021_legacy_break
+SE,SWE,Sweden,EU & OECD,True,False,2021,48.36,74.44,1167.0,WorldBank_WDI,440.8,WorldBank_WDI,1.67,WorldBank_WDI,,,79.2,24.9,26.08,post_2021_digcomp_2_0
+SE,SWE,Sweden,EU & OECD,True,False,2022,,,,,,,1.53,WorldBank_WDI,,,79.25,27.6,,post_2021_digcomp_2_0
+SE,SWE,Sweden,EU & OECD,True,False,2023,51.14,74.79,,,,,1.45,WorldBank_WDI,,,80.2,30.4,23.650000000000006,post_2021_digcomp_2_0
+SE,SWE,Sweden,EU & OECD,True,False,2024,,,,,,,1.43,WorldBank_WDI,,,80.55,31.2,,post_2021_digcomp_2_0
+SI,SVN,Slovenia,EU & OECD,True,False,2010,,,446.315,Eurostat:hlth_rs_prsns,246.31799999999998,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,457.24,Eurostat:hlth_rs_bdsrg,35.400000000000006,6.4,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2011,,,453.0461111111111,Eurostat:hlth_rs_prsns,250.96599999999998,Eurostat:hlth_rs_prsrg,1.56,WorldBank_WDI,462.43,Eurostat:hlth_rs_bdsrg,31.95,6.8,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2012,,,454.4866666666667,Eurostat:hlth_rs_prsns,248.97599999999997,Eurostat:hlth_rs_prsrg,1.58,WorldBank_WDI,454.46,Eurostat:hlth_rs_bdsrg,33.7,6.0,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2013,,,469.18,Eurostat:hlth_rs_prsns,255.132,Eurostat:hlth_rs_prsrg,1.55,WorldBank_WDI,455.2,Eurostat:hlth_rs_bdsrg,34.45,5.5,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2014,,,478.1711111111111,Eurostat:hlth_rs_prsns,264.242,Eurostat:hlth_rs_prsrg,1.58,WorldBank_WDI,453.74,Eurostat:hlth_rs_bdsrg,36.6,5.1,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2015,,,525.0543749999999,Eurostat:hlth_rs_prsns,270.964,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,451.41,Eurostat:hlth_rs_bdsrg,37.8,4.0,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2016,,,551.244375,Eurostat:hlth_rs_prsns,301.4,Eurostat:hlth_rs_prsrg,1.58,WorldBank_WDI,448.71,Eurostat:hlth_rs_bdsrg,39.55,4.5,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2017,,,570.759375,Eurostat:hlth_rs_prsns,310.11,Eurostat:hlth_rs_prsrg,1.62,WorldBank_WDI,449.77,Eurostat:hlth_rs_bdsrg,43.849999999999994,5.9,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2018,,,588.33375,Eurostat:hlth_rs_prsns,317.81,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,442.79,Eurostat:hlth_rs_bdsrg,47.900000000000006,5.9,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2019,,,603.013125,Eurostat:hlth_rs_prsns,326.19,Eurostat:hlth_rs_prsrg,1.61,WorldBank_WDI,443.21,Eurostat:hlth_rs_bdsrg,49.35,6.0,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2020,,,621.278125,Eurostat:hlth_rs_prsns,331.32,Eurostat:hlth_rs_prsrg,1.59,WorldBank_WDI,429.13,Eurostat:hlth_rs_bdsrg,50.9,3.9,,pre_2021_legacy_break
+SI,SVN,Slovenia,EU & OECD,True,False,2021,31.55,58.16,1062.0,WorldBank_WDI,333.5,WorldBank_WDI,1.64,WorldBank_WDI,,,53.8,10.3,26.609999999999996,post_2021_digcomp_2_0
+SI,SVN,Slovenia,EU & OECD,True,False,2022,,,1056.0,WorldBank_WDI,336.7,WorldBank_WDI,1.55,WorldBank_WDI,,,56.3,13.2,,post_2021_digcomp_2_0
+SI,SVN,Slovenia,EU & OECD,True,False,2023,25.7,54.74,,,,,1.51,WorldBank_WDI,,,55.2,11.4,29.040000000000003,post_2021_digcomp_2_0
+SI,SVN,Slovenia,EU & OECD,True,False,2024,,,,,,,1.52,WorldBank_WDI,,,57.2,13.9,,post_2021_digcomp_2_0
+SK,SVK,Slovakia,EU & OECD,True,False,2010,,,385.595,Eurostat:hlth_rs_prsns,224.01799999999997,Eurostat:hlth_rs_prsrg,1.43,WorldBank_WDI,646.4,Eurostat:hlth_rs_bdsrg,43.8,0.7,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2011,,,379.24100000000004,Eurostat:hlth_rs_prsns,220.18800000000002,Eurostat:hlth_rs_prsrg,1.45,WorldBank_WDI,605.05,Eurostat:hlth_rs_bdsrg,44.75,1.3,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2012,,,368.002,Eurostat:hlth_rs_prsns,219.44,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,591.08,Eurostat:hlth_rs_bdsrg,46.95,1.1,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2013,,,358.35,Eurostat:hlth_rs_prsns,217.61999999999998,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,580.34,Eurostat:hlth_rs_bdsrg,48.0,1.0,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2014,,,359.181,Eurostat:hlth_rs_prsns,220.12599999999998,Eurostat:hlth_rs_prsrg,1.37,WorldBank_WDI,578.52,Eurostat:hlth_rs_bdsrg,48.7,1.0,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2015,,,418.51875,Eurostat:hlth_rs_prsns,345.13,Eurostat:hlth_rs_prsrg,1.4,WorldBank_WDI,574.73,Eurostat:hlth_rs_bdsrg,50.8,0.9,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2016,,,428.94125,Eurostat:hlth_rs_prsns,347.35,Eurostat:hlth_rs_prsrg,1.48,WorldBank_WDI,578.4,Eurostat:hlth_rs_bdsrg,53.0,1.0,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2017,,,414.25,Eurostat:hlth_rs_prsns,342.11,Eurostat:hlth_rs_prsrg,1.52,WorldBank_WDI,582.05,Eurostat:hlth_rs_bdsrg,56.35,1.7,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2018,,,431.03625,Eurostat:hlth_rs_prsns,352.1,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,569.62,Eurostat:hlth_rs_bdsrg,57.45,1.9,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2019,,,429.0775,Eurostat:hlth_rs_prsns,356.68,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,576.11,Eurostat:hlth_rs_bdsrg,60.25,1.5,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2020,,,429.36375,Eurostat:hlth_rs_prsns,366.92,Eurostat:hlth_rs_prsrg,1.59,WorldBank_WDI,568.28,Eurostat:hlth_rs_bdsrg,61.7,1.3,,pre_2021_legacy_break
+SK,SVK,Slovakia,EU & OECD,True,False,2021,31.59,64.48,604.8,WorldBank_WDI,368.29999999999995,WorldBank_WDI,1.63,WorldBank_WDI,,,62.349999999999994,2.1,32.89,post_2021_digcomp_2_0
+SK,SVK,Slovakia,EU & OECD,True,False,2022,,,601.4,WorldBank_WDI,369.7,WorldBank_WDI,1.57,WorldBank_WDI,,,65.6,8.6,,post_2021_digcomp_2_0
+SK,SVK,Slovakia,EU & OECD,True,False,2023,29.09,59.89,,,,,1.49,WorldBank_WDI,,,67.94999999999999,6.8,30.8,post_2021_digcomp_2_0
+SK,SVK,Slovakia,EU & OECD,True,False,2024,,,,,,,1.46,WorldBank_WDI,,,67.15,8.3,,post_2021_digcomp_2_0
+UK,GBR,United Kingdom,OECD Only,False,False,2010,,,619.5542857142857,Eurostat:hlth_rs_prsns,285.874,Eurostat:hlth_rs_prsrg,1.92,WorldBank_WDI,,,,13.2,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2011,,,641.38875,Eurostat:hlth_rs_prsns,265.25,Eurostat:hlth_rs_prsrg,1.91,WorldBank_WDI,287.66,Eurostat:hlth_rs_bdsrg,,9.8,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2012,,,888.7880000000001,Eurostat:hlth_rs_prsns,262.754,Eurostat:hlth_rs_prsrg,1.92,WorldBank_WDI,280.75,Eurostat:hlth_rs_bdsrg,,10.4,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2013,,,905.781,Eurostat:hlth_rs_prsns,263.07399999999996,Eurostat:hlth_rs_prsrg,1.83,WorldBank_WDI,275.68,Eurostat:hlth_rs_bdsrg,,10.9,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2014,,,921.9950000000001,Eurostat:hlth_rs_prsns,264.794,Eurostat:hlth_rs_prsrg,1.81,WorldBank_WDI,272.94,Eurostat:hlth_rs_bdsrg,,10.6,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2015,,,837.8118181818182,Eurostat:hlth_rs_prsns,258.73,Eurostat:hlth_rs_prsrg,1.8,WorldBank_WDI,261.06,Eurostat:hlth_rs_bdsrg,,10.8,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2016,,,839.8181818181819,Eurostat:hlth_rs_prsns,259.018,Eurostat:hlth_rs_prsrg,1.79,WorldBank_WDI,257.48,Eurostat:hlth_rs_bdsrg,,9.7,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2017,,,841.2709090909091,Eurostat:hlth_rs_prsns,281.1,Eurostat:hlth_rs_prsrg,1.74,WorldBank_WDI,253.7,Eurostat:hlth_rs_bdsrg,,9.8,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2018,,,841.1727272727272,Eurostat:hlth_rs_prsns,284.05,Eurostat:hlth_rs_prsrg,1.68,WorldBank_WDI,,,,9.9,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2019,,,864.5,WorldBank_WDI,293.2,WorldBank_WDI,1.632,WorldBank_WDI,,,,10.5,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2020,,,892.3,WorldBank_WDI,302.8,WorldBank_WDI,1.571,WorldBank_WDI,,,,,,pre_2021_legacy_break
+UK,GBR,United Kingdom,OECD Only,False,False,2021,,,911.5,WorldBank_WDI,316.0,WorldBank_WDI,1.583,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+UK,GBR,United Kingdom,OECD Only,False,False,2022,,,906.1,WorldBank_WDI,314.29999999999995,WorldBank_WDI,1.56,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+UK,GBR,United Kingdom,OECD Only,False,False,2023,,,954.9,WorldBank_WDI,330.1,WorldBank_WDI,1.56,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+UK,GBR,United Kingdom,OECD Only,False,False,2024,,,,,,,1.551,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2010,,,1088.0,WorldBank_WDI,,,1.931,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2011,,,1100.0,WorldBank_WDI,,,1.8945,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2012,,,1103.0,WorldBank_WDI,,,1.8805,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2013,,,1100.0,WorldBank_WDI,,,1.8575,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2014,,,1106.0,WorldBank_WDI,,,1.8625,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2015,,,1117.0,WorldBank_WDI,,,1.8435,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2016,,,1146.0,WorldBank_WDI,,,1.8205,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2017,,,1155.0,WorldBank_WDI,,,1.7655,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2018,,,1159.0,WorldBank_WDI,254.8,WorldBank_WDI,1.7295,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2019,,,1302.0,WorldBank_WDI,348.20000000000005,WorldBank_WDI,1.706,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2020,,,1234.0,WorldBank_WDI,351.79999999999995,WorldBank_WDI,1.6415,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2021,,,1303.0,WorldBank_WDI,357.5,WorldBank_WDI,1.664,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2022,,,1338.0,WorldBank_WDI,368.1,WorldBank_WDI,1.6565,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2023,,,,,,,1.6165,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2024,,,,,,,1.6265,WorldBank_WDI,,,,,,post_2021_digcomp_2_0

@@ -1,91 +1,91 @@
-geo_code,iso3_code,country_name,group_category,is_eu27,is_focus_6,year,dig_skills_55_74_pct,dig_skills_25_54_pct,nurses_per_100k,nurses_per_100k_source,doctors_per_100k,doctors_per_100k_source,fertility_rate_tfr,fertility_rate_tfr_source,hospital_beds_per_100k,older_emp_rate_55_64_pct,training_rate_55_64_pct,digital_age_gap_pp
-DE,DEU,Germany,Focus Cohort,True,True,2010,,,781.16,Eurostat,390.97200000000004,Eurostat,1.39,WorldBank_WDI,832.56,59.15,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2011,,,835.2528571428572,Eurostat,400.83599999999996,Eurostat,1.39,WorldBank_WDI,837.84,61.05,2.9,
-DE,DEU,Germany,Focus Cohort,True,True,2012,,,800.1141666666667,Eurostat,406.24,Eurostat,1.41,WorldBank_WDI,833.62,62.45,2.9,
-DE,DEU,Germany,Focus Cohort,True,True,2013,,,868.7021428571428,Eurostat,418.15,Eurostat,1.42,WorldBank_WDI,827.77,64.45,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2014,,,840.7183333333334,Eurostat,478.1375,Eurostat,1.47,WorldBank_WDI,822.82,66.19999999999999,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2015,,,896.3714285714286,Eurostat,481.5825,Eurostat,1.5,WorldBank_WDI,813.31,66.7,3.1,
-DE,DEU,Germany,Focus Cohort,True,True,2016,,,858.7458333333334,Eurostat,418.65,Eurostat,1.6,WorldBank_WDI,806.26,68.85,3.4,
-DE,DEU,Germany,Focus Cohort,True,True,2017,,,932.2521428571429,Eurostat,424.88,Eurostat,1.57,WorldBank_WDI,800.23,70.30000000000001,3.3,
-DE,DEU,Germany,Focus Cohort,True,True,2018,,,896.2991666666667,Eurostat,431.09,Eurostat,1.57,WorldBank_WDI,798.35,71.45,3.2,
-DE,DEU,Germany,Focus Cohort,True,True,2019,,,977.5621428571429,Eurostat,439.39,Eurostat,1.54,WorldBank_WDI,791.48,72.6,3.3,
-DE,DEU,Germany,Focus Cohort,True,True,2020,,,1062.399,Eurostat,446.76,Eurostat,1.53,WorldBank_WDI,781.76,71.75,3.0,
-DE,DEU,Germany,Focus Cohort,True,True,2021,36.18,55.9,1226.0,WorldBank_WDI,450.3,WorldBank_WDI,1.58,WorldBank_WDI,,73.0,3.0,19.72
-DE,DEU,Germany,Focus Cohort,True,True,2022,,,1225.0,WorldBank_WDI,453.4,WorldBank_WDI,1.455,WorldBank_WDI,,74.35,3.4,
-DE,DEU,Germany,Focus Cohort,True,True,2023,39.48,60.22,,,,,1.39,WorldBank_WDI,,75.4,3.6,20.740000000000002
-DE,DEU,Germany,Focus Cohort,True,True,2024,,,,,,,1.36,WorldBank_WDI,,75.9,4.4,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2010,,,605.6925861992945,Derived_EU27_Mean,269.6405,Derived_EU27_Mean,1.5834814814814815,Derived_EU27_Mean,536.5655555555555,46.42962962962962,5.278260869565218,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2011,,,617.7469858238469,Derived_EU27_Mean,273.784962962963,Derived_EU27_Mean,1.541851851851852,Derived_EU27_Mean,530.3811111111111,47.11296296296296,5.4750000000000005,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2012,,,623.5954203476564,Derived_EU27_Mean,276.62770370370373,Derived_EU27_Mean,1.544888888888889,Derived_EU27_Mean,535.4753846153847,48.19814814814816,5.388,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2013,,,628.7870236900075,Derived_EU27_Mean,280.7417901234568,Derived_EU27_Mean,1.5182962962962963,Derived_EU27_Mean,519.6425925925926,49.538888888888884,5.584615384615384,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2014,,,639.1509123474768,Derived_EU27_Mean,278.15844444444446,Derived_EU27_Mean,1.541925925925926,Derived_EU27_Mean,513.937037037037,50.979629629629635,5.904,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2015,,,664.2686822318627,Derived_EU27_Mean,284.78985185185184,Derived_EU27_Mean,1.5467777777777778,Derived_EU27_Mean,510.08,52.553703703703704,6.308333333333334,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2016,,,675.0162532739894,Derived_EU27_Mean,356.60201851851855,Derived_EU27_Mean,1.5695185185185185,Derived_EU27_Mean,505.5503703703704,54.53148148148148,6.367999999999999,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2017,,,684.4488418089112,Derived_EU27_Mean,378.81148148148145,Derived_EU27_Mean,1.5560370370370369,Derived_EU27_Mean,499.1118518518519,56.49444444444444,6.891666666666667,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2018,,,700.2823860254971,Derived_EU27_Mean,387.82,Derived_EU27_Mean,1.5432962962962962,Derived_EU27_Mean,484.73629629629625,58.51481481481482,6.916,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2019,,,713.8067485272741,Derived_EU27_Mean,398.32192307692304,Derived_EU27_Mean,1.5262962962962963,Derived_EU27_Mean,492.97076923076924,59.88148148148148,6.888461538461538,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2020,,,769.5902289588525,Derived_EU27_Mean,398.78038461538466,Derived_EU27_Mean,1.5092962962962961,Derived_EU27_Mean,500.3719047619047,60.6462962962963,5.744,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2021,34.23148148148148,65.38407407407408,787.3279344729344,Derived_EU27_Mean,408.6334615384615,Derived_EU27_Mean,1.5415555555555556,Derived_EU27_Mean,401.455,62.196296296296296,7.1160000000000005,31.152592592592594
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2022,,,811.7727272727273,Derived_EU27_Mean,411.004347826087,Derived_EU27_Mean,1.4554814814814816,Derived_EU27_Mean,,64.08333333333333,8.323076923076924,
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2023,35.985925925925926,66.8711111111111,926.9166666666666,Derived_EU27_Mean,447.3666666666666,Derived_EU27_Mean,1.3921851851851852,Derived_EU27_Mean,,65.60740740740741,8.74074074074074,30.885185185185183
-EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2024,,,,Derived_EU27_Mean,,Derived_EU27_Mean,1.3455555555555554,Derived_EU27_Mean,,66.91111111111111,9.833333333333334,
-FR,FRA,France,Focus Cohort,True,True,2010,,,879.5655555555555,Eurostat,298.716,Eurostat,2.03,WorldBank_WDI,642.88,42.3,2.0,
-FR,FRA,France,Focus Cohort,True,True,2011,,,817.1949999999999,Eurostat,304.51200000000006,Eurostat,2.01,WorldBank_WDI,635.99,44.05,2.4,
-FR,FRA,France,Focus Cohort,True,True,2012,,,830.233,Eurostat,313.488,Eurostat,2.01,WorldBank_WDI,633.94,47.349999999999994,2.6,
-FR,FRA,France,Focus Cohort,True,True,2013,,,846.512,Eurostat,319.696,Eurostat,1.99,WorldBank_WDI,627.18,48.7,11.8,
-FR,FRA,France,Focus Cohort,True,True,2014,,,871.5440000000001,Eurostat,325.836,Eurostat,2.0,WorldBank_WDI,619.68,50.150000000000006,12.6,
-FR,FRA,France,Focus Cohort,True,True,2015,,,883.275,Eurostat,333.02799999999996,Eurostat,1.96,WorldBank_WDI,613.46,52.1,12.8,
-FR,FRA,France,Focus Cohort,True,True,2016,,,934.3499999999999,Eurostat,391.39750000000004,Eurostat,1.92,WorldBank_WDI,605.85,53.150000000000006,13.0,
-FR,FRA,France,Focus Cohort,True,True,2017,,,969.0922222222222,Eurostat,334.6,Eurostat,1.89,WorldBank_WDI,597.54,54.45,13.6,
-FR,FRA,France,Focus Cohort,True,True,2018,,,998.2555555555555,Eurostat,333.77,Eurostat,1.87,WorldBank_WDI,589.66,55.55,13.6,
-FR,FRA,France,Focus Cohort,True,True,2019,,,1016.0966666666666,Eurostat,336.4,Eurostat,1.86,WorldBank_WDI,583.79,56.5,14.3,
-FR,FRA,France,Focus Cohort,True,True,2020,,,1010.5255555555555,Eurostat,337.06,Eurostat,1.82,WorldBank_WDI,574.74,56.900000000000006,8.4,
-FR,FRA,France,Focus Cohort,True,True,2021,42.93,69.22,942.2,WorldBank_WDI,326.4,WorldBank_WDI,1.83,WorldBank_WDI,,57.9,5.6,26.29
-FR,FRA,France,Focus Cohort,True,True,2022,,,,,328.1,WorldBank_WDI,1.78,WorldBank_WDI,,58.599999999999994,8.0,
-FR,FRA,France,Focus Cohort,True,True,2023,41.76,66.34,,,,,1.66,WorldBank_WDI,,60.15,9.3,24.580000000000005
-FR,FRA,France,Focus Cohort,True,True,2024,,,,,,,1.61,WorldBank_WDI,,62.05,9.7,
-IT,ITA,Italy,Focus Cohort,True,True,2010,,,406.9988888888889,Eurostat,318.83000000000004,Eurostat,1.44,WorldBank_WDI,364.35,36.900000000000006,2.5,
-IT,ITA,Italy,Focus Cohort,True,True,2011,,,490.252,Eurostat,326.4375,Eurostat,1.42,WorldBank_WDI,351.73,38.3,2.4,
-IT,ITA,Italy,Focus Cohort,True,True,2012,,,513.6666666666666,Eurostat,323.85249999999996,Eurostat,1.42,WorldBank_WDI,342.16,41.0,3.0,
-IT,ITA,Italy,Focus Cohort,True,True,2013,,,581.0134782608695,Eurostat,278.69,Eurostat,1.39,WorldBank_WDI,331.17,43.5,2.9,
-IT,ITA,Italy,Focus Cohort,True,True,2014,,,598.1065217391305,Eurostat,283.815,Eurostat,1.38,WorldBank_WDI,321.09,47.25,4.5,
-IT,ITA,Italy,Focus Cohort,True,True,2015,,,591.8695454545455,Eurostat,286.8675,Eurostat,1.36,WorldBank_WDI,319.55,49.25,4.0,
-IT,ITA,Italy,Focus Cohort,True,True,2016,,,613.675909090909,Eurostat,286.645,Eurostat,1.36,WorldBank_WDI,317.21,51.45,5.1,
-IT,ITA,Italy,Focus Cohort,True,True,2017,,,627.615,Eurostat,398.95,Eurostat,1.34,WorldBank_WDI,318.07,53.5,4.8,
-IT,ITA,Italy,Focus Cohort,True,True,2018,,,632.8281818181817,Eurostat,399.5,Eurostat,1.31,WorldBank_WDI,315.46,55.25,5.0,
-IT,ITA,Italy,Focus Cohort,True,True,2019,,,643.8727272727273,Eurostat,405.07,Eurostat,1.27,WorldBank_WDI,316.28,55.75,4.8,
-IT,ITA,Italy,Focus Cohort,True,True,2020,,,644.4018181818182,Eurostat,398.79,Eurostat,1.24,WorldBank_WDI,317.35,54.849999999999994,3.9,
-IT,ITA,Italy,Focus Cohort,True,True,2021,28.56,53.96,480.71166666666664,Eurostat,412.51,Eurostat,1.25,WorldBank_WDI,,54.95,6.1,25.400000000000002
-IT,ITA,Italy,Focus Cohort,True,True,2022,,,675.5,WorldBank_WDI,419.09999999999997,WorldBank_WDI,1.24,WorldBank_WDI,,56.4,5.7,
-IT,ITA,Italy,Focus Cohort,True,True,2023,30.09,53.78,,,,,1.21,WorldBank_WDI,,58.7,7.3,23.69
-IT,ITA,Italy,Focus Cohort,True,True,2024,,,,,,,1.18,WorldBank_WDI,,60.15,6.8,
-JP,JPN,Japan,Focus Cohort,False,True,2010,,,1030.0,WorldBank_WDI,221.20000000000002,WorldBank_WDI,1.39,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2011,,,,,,,1.39,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2012,,,1073.0,WorldBank_WDI,228.29999999999998,WorldBank_WDI,1.41,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2013,,,,,,,1.43,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2014,,,1118.0,WorldBank_WDI,235.4,WorldBank_WDI,1.42,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2015,,,,,,,1.45,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2016,,,1157.0,WorldBank_WDI,242.3,WorldBank_WDI,1.44,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2017,,,,,,,1.43,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2018,,,1198.0,WorldBank_WDI,248.5,WorldBank_WDI,1.42,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2019,,,,,,,1.36,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2020,,,1235.0,WorldBank_WDI,259.2,WorldBank_WDI,1.33,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2021,,,,,,,1.3,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2022,,,1298.0,WorldBank_WDI,264.9,WorldBank_WDI,1.26,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2023,,,,,,,1.2,WorldBank_WDI,,,,
-JP,JPN,Japan,Focus Cohort,False,True,2024,,,,,,,1.15,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2010,,,1088.0,WorldBank_WDI,,,1.931,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2011,,,1100.0,WorldBank_WDI,,,1.8945,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2012,,,1103.0,WorldBank_WDI,,,1.8805,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2013,,,1100.0,WorldBank_WDI,,,1.8575,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2014,,,1106.0,WorldBank_WDI,,,1.8625,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2015,,,1117.0,WorldBank_WDI,,,1.8435,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2016,,,1146.0,WorldBank_WDI,,,1.8205,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2017,,,1155.0,WorldBank_WDI,,,1.7655,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2018,,,1159.0,WorldBank_WDI,254.8,WorldBank_WDI,1.7295,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2019,,,1302.0,WorldBank_WDI,348.20000000000005,WorldBank_WDI,1.706,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2020,,,1234.0,WorldBank_WDI,351.79999999999995,WorldBank_WDI,1.6415,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2021,,,1303.0,WorldBank_WDI,357.5,WorldBank_WDI,1.664,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2022,,,1338.0,WorldBank_WDI,368.1,WorldBank_WDI,1.6565,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2023,,,,,,,1.6165,WorldBank_WDI,,,,
-US,USA,United States,Focus Cohort,False,True,2024,,,,,,,1.6265,WorldBank_WDI,,,,
+geo_code,iso3_code,country_name,group_category,is_eu27,is_focus_6,year,dig_skills_55_74_pct,dig_skills_25_54_pct,nurses_per_100k,nurses_per_100k_source,doctors_per_100k,doctors_per_100k_source,fertility_rate_tfr,fertility_rate_tfr_source,hospital_beds_per_100k,hospital_beds_per_100k_source,older_emp_rate_55_64_pct,training_rate_55_64_pct,digital_age_gap_pp,dig_skills_series_break
+DE,DEU,Germany,Focus Cohort,True,True,2010,,,781.16,Eurostat:hlth_rs_prsns,390.97200000000004,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,832.56,Eurostat:hlth_rs_bdsrg,59.15,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2011,,,835.2528571428572,Eurostat:hlth_rs_prsns,400.83599999999996,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,837.84,Eurostat:hlth_rs_bdsrg,61.05,2.9,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2012,,,800.1141666666667,Eurostat:hlth_rs_prsns,406.24,Eurostat:hlth_rs_prsrg,1.41,WorldBank_WDI,833.62,Eurostat:hlth_rs_bdsrg,62.45,2.9,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2013,,,868.7021428571428,Eurostat:hlth_rs_prsns,418.15,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,827.77,Eurostat:hlth_rs_bdsrg,64.45,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2014,,,840.7183333333334,Eurostat:hlth_rs_prsns,478.1375,Eurostat:hlth_rs_prsrg,1.47,WorldBank_WDI,822.82,Eurostat:hlth_rs_bdsrg,66.19999999999999,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2015,,,896.3714285714286,Eurostat:hlth_rs_prsns,481.5825,Eurostat:hlth_rs_prsrg,1.5,WorldBank_WDI,813.31,Eurostat:hlth_rs_bdsrg,66.7,3.1,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2016,,,858.7458333333334,Eurostat:hlth_rs_prsns,418.65,Eurostat:hlth_rs_prsrg,1.6,WorldBank_WDI,806.26,Eurostat:hlth_rs_bdsrg,68.85,3.4,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2017,,,932.2521428571429,Eurostat:hlth_rs_prsns,424.88,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,800.23,Eurostat:hlth_rs_bdsrg,70.30000000000001,3.3,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2018,,,896.2991666666667,Eurostat:hlth_rs_prsns,431.09,Eurostat:hlth_rs_prsrg,1.57,WorldBank_WDI,798.35,Eurostat:hlth_rs_bdsrg,71.45,3.2,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2019,,,977.5621428571429,Eurostat:hlth_rs_prsns,439.39,Eurostat:hlth_rs_prsrg,1.54,WorldBank_WDI,791.48,Eurostat:hlth_rs_bdsrg,72.6,3.3,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2020,,,1062.399,Eurostat:hlth_rs_prsns,446.76,Eurostat:hlth_rs_prsrg,1.53,WorldBank_WDI,781.76,Eurostat:hlth_rs_bdsrg,71.75,3.0,,pre_2021_legacy_break
+DE,DEU,Germany,Focus Cohort,True,True,2021,36.18,55.9,1226.0,WorldBank_WDI,450.3,WorldBank_WDI,1.58,WorldBank_WDI,,,73.0,3.0,19.72,post_2021_digcomp_2_0
+DE,DEU,Germany,Focus Cohort,True,True,2022,,,1225.0,WorldBank_WDI,453.4,WorldBank_WDI,1.455,WorldBank_WDI,,,74.35,3.4,,post_2021_digcomp_2_0
+DE,DEU,Germany,Focus Cohort,True,True,2023,39.48,60.22,,,,,1.39,WorldBank_WDI,,,75.4,3.6,20.740000000000002,post_2021_digcomp_2_0
+DE,DEU,Germany,Focus Cohort,True,True,2024,,,,,,,1.36,WorldBank_WDI,,,75.9,4.4,,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2010,,,605.6925861992945,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,269.6405,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.5834814814814815,Derived_EU27_Mean:WorldBank_WDI,536.5655555555555,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,46.42962962962962,5.278260869565218,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2011,,,617.7469858238469,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,273.784962962963,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.541851851851852,Derived_EU27_Mean:WorldBank_WDI,530.3811111111111,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,47.11296296296296,5.4750000000000005,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2012,,,623.5954203476564,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,276.62770370370373,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.544888888888889,Derived_EU27_Mean:WorldBank_WDI,535.4753846153847,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,48.19814814814816,5.388,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2013,,,628.7870236900075,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,280.7417901234568,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.5182962962962963,Derived_EU27_Mean:WorldBank_WDI,519.6425925925926,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,49.538888888888884,5.584615384615384,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2014,,,639.1509123474768,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,278.15844444444446,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.541925925925926,Derived_EU27_Mean:WorldBank_WDI,513.937037037037,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,50.979629629629635,5.904,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2015,,,664.2686822318627,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,284.78985185185184,Derived_EU27_Mean:Eurostat:hlth_rs_prsrg,1.5467777777777778,Derived_EU27_Mean:WorldBank_WDI,510.08,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,52.553703703703704,6.308333333333334,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2016,,,675.0162532739894,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,356.60201851851855,Derived_EU27_Mean_Mixed,1.5695185185185185,Derived_EU27_Mean:WorldBank_WDI,505.5503703703704,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,54.53148148148148,6.367999999999999,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2017,,,684.4488418089112,Derived_EU27_Mean:Eurostat:hlth_rs_prsns,378.81148148148145,Derived_EU27_Mean_Mixed,1.5560370370370369,Derived_EU27_Mean:WorldBank_WDI,499.1118518518519,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,56.49444444444444,6.891666666666667,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2018,,,700.2823860254971,Derived_EU27_Mean_Mixed,387.82,Derived_EU27_Mean_Mixed,1.5432962962962962,Derived_EU27_Mean:WorldBank_WDI,484.73629629629625,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,58.51481481481482,6.916,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2019,,,713.8067485272741,Derived_EU27_Mean_Mixed,398.32192307692304,Derived_EU27_Mean_Mixed,1.5262962962962963,Derived_EU27_Mean:WorldBank_WDI,492.97076923076924,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,59.88148148148148,6.888461538461538,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2020,,,769.5902289588525,Derived_EU27_Mean_Mixed,398.78038461538466,Derived_EU27_Mean_Mixed,1.5092962962962961,Derived_EU27_Mean:WorldBank_WDI,500.3719047619047,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,60.6462962962963,5.744,,pre_2021_legacy_break
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2021,34.23148148148148,65.38407407407408,787.3279344729344,Derived_EU27_Mean_Mixed,408.6334615384615,Derived_EU27_Mean_Mixed,1.5415555555555556,Derived_EU27_Mean:WorldBank_WDI,401.455,Derived_EU27_Mean:Eurostat:hlth_rs_bdsrg,62.196296296296296,7.1160000000000005,31.152592592592594,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2022,,,811.7727272727273,Derived_EU27_Mean:WorldBank_WDI,411.004347826087,Derived_EU27_Mean:WorldBank_WDI,1.4554814814814816,Derived_EU27_Mean:WorldBank_WDI,,Missing,64.08333333333333,8.323076923076924,,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2023,35.985925925925926,66.8711111111111,926.9166666666666,Derived_EU27_Mean:WorldBank_WDI,447.3666666666666,Derived_EU27_Mean:WorldBank_WDI,1.3921851851851852,Derived_EU27_Mean:WorldBank_WDI,,Missing,65.60740740740741,8.74074074074074,30.885185185185183,post_2021_digcomp_2_0
+EU27_AVG,EU27,EU-27 Average,Benchmark Aggregate,True,True,2024,,,,Missing,,Missing,1.3455555555555554,Derived_EU27_Mean:WorldBank_WDI,,Missing,66.91111111111111,9.833333333333334,,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2010,,,879.5655555555555,Eurostat:hlth_rs_prsns,298.716,Eurostat:hlth_rs_prsrg,2.03,WorldBank_WDI,642.88,Eurostat:hlth_rs_bdsrg,42.3,2.0,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2011,,,817.1949999999999,Eurostat:hlth_rs_prsns,304.51200000000006,Eurostat:hlth_rs_prsrg,2.01,WorldBank_WDI,635.99,Eurostat:hlth_rs_bdsrg,44.05,2.4,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2012,,,830.233,Eurostat:hlth_rs_prsns,313.488,Eurostat:hlth_rs_prsrg,2.01,WorldBank_WDI,633.94,Eurostat:hlth_rs_bdsrg,47.349999999999994,2.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2013,,,846.512,Eurostat:hlth_rs_prsns,319.696,Eurostat:hlth_rs_prsrg,1.99,WorldBank_WDI,627.18,Eurostat:hlth_rs_bdsrg,48.7,11.8,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2014,,,871.5440000000001,Eurostat:hlth_rs_prsns,325.836,Eurostat:hlth_rs_prsrg,2.0,WorldBank_WDI,619.68,Eurostat:hlth_rs_bdsrg,50.150000000000006,12.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2015,,,883.275,Eurostat:hlth_rs_prsns,333.02799999999996,Eurostat:hlth_rs_prsrg,1.96,WorldBank_WDI,613.46,Eurostat:hlth_rs_bdsrg,52.1,12.8,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2016,,,934.3499999999999,Eurostat:hlth_rs_prsns,391.39750000000004,Eurostat:hlth_rs_prsrg,1.92,WorldBank_WDI,605.85,Eurostat:hlth_rs_bdsrg,53.150000000000006,13.0,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2017,,,969.0922222222222,Eurostat:hlth_rs_prsns,334.6,Eurostat:hlth_rs_prsrg,1.89,WorldBank_WDI,597.54,Eurostat:hlth_rs_bdsrg,54.45,13.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2018,,,998.2555555555555,Eurostat:hlth_rs_prsns,333.77,Eurostat:hlth_rs_prsrg,1.87,WorldBank_WDI,589.66,Eurostat:hlth_rs_bdsrg,55.55,13.6,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2019,,,1016.0966666666666,Eurostat:hlth_rs_prsns,336.4,Eurostat:hlth_rs_prsrg,1.86,WorldBank_WDI,583.79,Eurostat:hlth_rs_bdsrg,56.5,14.3,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2020,,,1010.5255555555555,Eurostat:hlth_rs_prsns,337.06,Eurostat:hlth_rs_prsrg,1.82,WorldBank_WDI,574.74,Eurostat:hlth_rs_bdsrg,56.900000000000006,8.4,,pre_2021_legacy_break
+FR,FRA,France,Focus Cohort,True,True,2021,42.93,69.22,942.2,WorldBank_WDI,326.4,WorldBank_WDI,1.83,WorldBank_WDI,,,57.9,5.6,26.29,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2022,,,,,328.1,WorldBank_WDI,1.78,WorldBank_WDI,,,58.599999999999994,8.0,,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2023,41.76,66.34,,,,,1.66,WorldBank_WDI,,,60.15,9.3,24.580000000000005,post_2021_digcomp_2_0
+FR,FRA,France,Focus Cohort,True,True,2024,,,,,,,1.61,WorldBank_WDI,,,62.05,9.7,,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2010,,,406.9988888888889,Eurostat:hlth_rs_prsns,318.83000000000004,Eurostat:hlth_rs_prsrg,1.44,WorldBank_WDI,364.35,Eurostat:hlth_rs_bdsrg,36.900000000000006,2.5,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2011,,,490.252,Eurostat:hlth_rs_prsns,326.4375,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,351.73,Eurostat:hlth_rs_bdsrg,38.3,2.4,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2012,,,513.6666666666666,Eurostat:hlth_rs_prsns,323.85249999999996,Eurostat:hlth_rs_prsrg,1.42,WorldBank_WDI,342.16,Eurostat:hlth_rs_bdsrg,41.0,3.0,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2013,,,581.0134782608695,Eurostat:hlth_rs_prsns,278.69,Eurostat:hlth_rs_prsrg,1.39,WorldBank_WDI,331.17,Eurostat:hlth_rs_bdsrg,43.5,2.9,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2014,,,598.1065217391305,Eurostat:hlth_rs_prsns,283.815,Eurostat:hlth_rs_prsrg,1.38,WorldBank_WDI,321.09,Eurostat:hlth_rs_bdsrg,47.25,4.5,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2015,,,591.8695454545455,Eurostat:hlth_rs_prsns,286.8675,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,319.55,Eurostat:hlth_rs_bdsrg,49.25,4.0,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2016,,,613.675909090909,Eurostat:hlth_rs_prsns,286.645,Eurostat:hlth_rs_prsrg,1.36,WorldBank_WDI,317.21,Eurostat:hlth_rs_bdsrg,51.45,5.1,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2017,,,627.615,Eurostat:hlth_rs_prsns,398.95,Eurostat:hlth_rs_prsrg,1.34,WorldBank_WDI,318.07,Eurostat:hlth_rs_bdsrg,53.5,4.8,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2018,,,632.8281818181817,Eurostat:hlth_rs_prsns,399.5,Eurostat:hlth_rs_prsrg,1.31,WorldBank_WDI,315.46,Eurostat:hlth_rs_bdsrg,55.25,5.0,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2019,,,643.8727272727273,Eurostat:hlth_rs_prsns,405.07,Eurostat:hlth_rs_prsrg,1.27,WorldBank_WDI,316.28,Eurostat:hlth_rs_bdsrg,55.75,4.8,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2020,,,644.4018181818182,Eurostat:hlth_rs_prsns,398.79,Eurostat:hlth_rs_prsrg,1.24,WorldBank_WDI,317.35,Eurostat:hlth_rs_bdsrg,54.849999999999994,3.9,,pre_2021_legacy_break
+IT,ITA,Italy,Focus Cohort,True,True,2021,28.56,53.96,480.71166666666664,Eurostat:hlth_rs_prsns,412.51,Eurostat:hlth_rs_prsrg,1.25,WorldBank_WDI,,,54.95,6.1,25.400000000000002,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2022,,,675.5,WorldBank_WDI,419.09999999999997,WorldBank_WDI,1.24,WorldBank_WDI,,,56.4,5.7,,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2023,30.09,53.78,,,,,1.21,WorldBank_WDI,,,58.7,7.3,23.69,post_2021_digcomp_2_0
+IT,ITA,Italy,Focus Cohort,True,True,2024,,,,,,,1.18,WorldBank_WDI,,,60.15,6.8,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2010,,,1030.0,WorldBank_WDI,221.20000000000002,WorldBank_WDI,1.39,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2011,,,,,,,1.39,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2012,,,1073.0,WorldBank_WDI,228.29999999999998,WorldBank_WDI,1.41,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2013,,,,,,,1.43,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2014,,,1118.0,WorldBank_WDI,235.4,WorldBank_WDI,1.42,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2015,,,,,,,1.45,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2016,,,1157.0,WorldBank_WDI,242.3,WorldBank_WDI,1.44,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2017,,,,,,,1.43,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2018,,,1198.0,WorldBank_WDI,248.5,WorldBank_WDI,1.42,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2019,,,,,,,1.36,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2020,,,1235.0,WorldBank_WDI,259.2,WorldBank_WDI,1.33,WorldBank_WDI,,,,,,pre_2021_legacy_break
+JP,JPN,Japan,Focus Cohort,False,True,2021,,,,,,,1.3,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2022,,,1298.0,WorldBank_WDI,264.9,WorldBank_WDI,1.26,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2023,,,,,,,1.2,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+JP,JPN,Japan,Focus Cohort,False,True,2024,,,,,,,1.15,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2010,,,1088.0,WorldBank_WDI,,,1.931,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2011,,,1100.0,WorldBank_WDI,,,1.8945,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2012,,,1103.0,WorldBank_WDI,,,1.8805,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2013,,,1100.0,WorldBank_WDI,,,1.8575,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2014,,,1106.0,WorldBank_WDI,,,1.8625,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2015,,,1117.0,WorldBank_WDI,,,1.8435,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2016,,,1146.0,WorldBank_WDI,,,1.8205,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2017,,,1155.0,WorldBank_WDI,,,1.7655,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2018,,,1159.0,WorldBank_WDI,254.8,WorldBank_WDI,1.7295,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2019,,,1302.0,WorldBank_WDI,348.20000000000005,WorldBank_WDI,1.706,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2020,,,1234.0,WorldBank_WDI,351.79999999999995,WorldBank_WDI,1.6415,WorldBank_WDI,,,,,,pre_2021_legacy_break
+US,USA,United States,Focus Cohort,False,True,2021,,,1303.0,WorldBank_WDI,357.5,WorldBank_WDI,1.664,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2022,,,1338.0,WorldBank_WDI,368.1,WorldBank_WDI,1.6565,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2023,,,,,,,1.6165,WorldBank_WDI,,,,,,post_2021_digcomp_2_0
+US,USA,United States,Focus Cohort,False,True,2024,,,,,,,1.6265,WorldBank_WDI,,,,,,post_2021_digcomp_2_0

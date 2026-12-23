@@ -44,20 +44,52 @@ df <- raw_df %>%
     is.na(group_category) | group_category != "Benchmark Aggregate"
   )
 
+# Log provenance breakdown for auditability
+source_cols <- intersect(
+  c(
+    "nurses_per_100k_source",
+    "doctors_per_100k_source",
+    "fertility_rate_tfr_source",
+    "hospital_beds_per_100k_source"
+  ),
+  names(df)
+)
+if (length(source_cols) > 0) {
+  message("INFO: Estimation sample source provenance counts:")
+  for (sc in source_cols) {
+    tbl <- table(df[[sc]], useNA = "ifany")
+    message("  ", sc, ": ", paste(names(tbl), as.integer(tbl), sep = "=", collapse = ", "))
+  }
+}
+
+# Restrict digital-skills TWFE models to post-2021 DigComp 2.0 observations
+# when the series-break flag is present to avoid conflating legacy series.
+if ("dig_skills_series_break" %in% names(df)) {
+  df_dig <- df %>% dplyr::filter(dig_skills_series_break == "post_2021_digcomp_2_0")
+  dig_window_note <- "post-2021 DigComp 2.0 window (2021–2024)"
+} else {
+  df_dig <- df
+  warning(
+    "Column 'dig_skills_series_break' not found; Models (1)–(2) use full 2010–2024 panel.",
+    call. = FALSE
+  )
+  dig_window_note <- "2010–2024 panel (series-break flag absent)"
+}
+
 # ------------------------------------------------------------------------------
 # CORE TABLE 5.1 SPECIFICATIONS (COMPATIBLE WITH EXISTING CHAPTER 5 STRUCTURE)
 # ------------------------------------------------------------------------------
 # Model 1: Older-Adult Digital Skills (55–74) & Older-Worker Employment / Training
 m1_dig_emp <- feols(
   dig_skills_55_74_pct ~ older_emp_rate_55_64_pct + training_rate_55_64_pct | geo_code + year,
-  data = df,
+  data = df_dig,
   cluster = ~geo_code
 )
 
 # Model 2: Older-Worker Employment (55–64) & Digital Skills / Training
 m2_emp_dig <- feols(
   older_emp_rate_55_64_pct ~ dig_skills_55_74_pct + training_rate_55_64_pct | geo_code + year,
-  data = df,
+  data = df_dig,
   cluster = ~geo_code
 )
 
@@ -96,11 +128,11 @@ n_obs_vec <- vapply(models_list, function(m) as.character(nobs(m)), character(1)
 table_notes <- list(
   "Standard errors clustered by country in parentheses. * p < 0.1, ** p < 0.05, *** p < 0.01.",
   sprintf(
-    "Panel window 2010–2024 excluding derived EU27_AVG aggregate rows; effective N by model: (1) %s, (2) %s, (3) %s, (4) %s, with country and year fixed effects.",
-    n_obs_vec[1], n_obs_vec[2], n_obs_vec[3], n_obs_vec[4]
+    "Panel window 2010–2024 (Models 1–2 restricted to %s) excluding derived EU27_AVG aggregate rows; effective N by model: (1) %s, (2) %s, (3) %s, (4) %s, with country and year fixed effects.",
+    dig_window_note, n_obs_vec[1], n_obs_vec[2], n_obs_vec[3], n_obs_vec[4]
   ),
   "Estimates capture within-country conditional associations, not structural causality.",
-  "Sources: Marco Crapanzano's elaboration on Eurostat (isoc_sk_dskl_i21, hlth_rs_prsns, hlth_rs_bdsrg, lfsi_emp_a, trng_lfse_01) and World Bank WDI harmonization."
+  "Sources: Marco Crapanzano's elaboration on Eurostat (isoc_sk_dskl_i21, hlth_rs_prsns / hlth_res, hlth_rs_bdsrg / hlth_res, lfsi_emp_a, trng_lfse_01) harmonized with World Bank WDI fallbacks (SH.MED.NUMW.P3)."
 )
 
 for (ext in c("md", "tex")) {
@@ -133,9 +165,10 @@ if (has_docs && has_tfr) {
     cluster = ~geo_code
   )
   supp_models <- list(
-    "(1) Doctors/100k"      = m5_docs_fe,
-    "(2) Fertility (TFR)"   = m6_tfr_fe
+    "(1) Doctors/100k"    = m5_docs_fe,
+    "(2) Fertility (TFR)" = m6_tfr_fe
   )
+  supp_n <- vapply(supp_models, function(m) as.character(nobs(m)), character(1))
   supp_labels <- c(
     "older_emp_rate_55_64_pct" = "Older-Worker Employment Rate 55–64 (%)",
     "fertility_rate_tfr"       = "Total Fertility Rate (births per woman)",
@@ -150,7 +183,8 @@ if (has_docs && has_tfr) {
       title = "Table 5.2 (Supplementary): Physician Density and Fertility Rate Panel Regressions (2010–2024)",
       notes = list(
         "Standard errors clustered by country in parentheses; EU27_AVG aggregate rows excluded.",
-        "Sources: Eurostat health workforce series harmonized with World Bank WDI (SH.MED.PHYS.ZS, SP.DYN.TFRT.IN)."
+        sprintf("Effective N by model: (1) %s, (2) %s; within-country conditional associations only.", supp_n[1], supp_n[2]),
+        "Sources: Eurostat health workforce series (hlth_rs_prsrg / hlth_res, demo_frate) harmonized with World Bank WDI (SH.MED.PHYS.ZS, SP.DYN.TFRT.IN)."
       ),
       output = file.path(out_dir, paste0("table_ch5_doctors_fertility_regressions.", ext))
     )

@@ -29,7 +29,10 @@
 | Standard errors clustered by country in parentheses; EU27_AVG aggregate rows     |
 | excluded.                                                                        |
 +=========================================+==================+=====================+
-| Sources: Eurostat health workforce series harmonized with World Bank WDI         |
-| (SH.MED.PHYS.ZS, SP.DYN.TFRT.IN).                                                |
+| Effective N by model: (1) 373, (2) 407; within-country conditional associations  |
+| only.                                                                            |
++=========================================+==================+=====================+
+| Sources: Eurostat health workforce series (hlth_rs_prsrg / hlth_res,             |
+| demo_frate) harmonized with World Bank WDI (SH.MED.PHYS.ZS, SP.DYN.TFRT.IN).     |
 +=========================================+==================+=====================+
 Table: Table 5.2 (Supplementary): Physician Density and Fertility Rate Panel Regressions (2010–2024)
